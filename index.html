@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>San Lorenzo 2027</title>
+  <meta name="description" content="Guía viva de San Lorenzo: qué está pasando ahora, el mapa, la semana y tu propio San Lorenzo." />
+  <meta name="theme-color" content="#0C563A" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main id="app">
+    <p class="estado-vacio">Cargando…</p>
+  </main>
+
+  <nav class="bottom-nav" id="nav"></nav>
+
+  <script>
+    // Si se abre el archivo con doble clic (file://) el navegador bloquea
+    // los módulos de JavaScript por seguridad y la app se queda muda en
+    // "Cargando…" para siempre. Avisamos aquí en vez de dejarlo colgado.
+    if (location.protocol === 'file:') {
+      document.getElementById('app').innerHTML = `
+        <div class="titulo-pantalla">Esto no se abre con doble clic</div>
+        <p class="estado-vacio" style="padding-top:0">
+          Los navegadores bloquean esta app cuando se abre directamente desde
+          un archivo. Súbela a
+          <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">netlify.com/drop</a>
+          (arrastra la carpeta, sin cuenta) o sírvela en local con
+          <code>python3 -m http.server</code> — más detalle en el README.
+        </p>`;
+    }
+  </script>
+  <script type="module" src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

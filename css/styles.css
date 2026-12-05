@@ -1,0 +1,378 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Paleta — Manual de Identidad Básica, San Lorenzo 2027 */
+  --verde-laurentino: #0C563A;
+  --albahaca: #A6BF68;
+  --papel-marfil: #F3F1E8;
+  --carbon: #17211B;
+  --blanco: #FFFFFF;
+  --piedra: #D4DBD2;
+
+  --font-text: 'Inter', system-ui, sans-serif;
+  --font-mono: 'DejaVu Sans Mono', 'Courier New', monospace;
+
+  --r-lg: 28px;
+  --r-md: 22px;
+  --r-sm: 14px;
+  --r-pill: 999px;
+  --nav-height: 72px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--papel-marfil);
+  color: var(--carbon);
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  padding-bottom: calc(var(--nav-height) + 28px + env(safe-area-inset-bottom, 0px));
+}
+
+a { color: var(--verde-laurentino); }
+.icono { display: block; flex-shrink: 0; }
+
+main#app {
+  padding: 18px 16px 8px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* ---------- Tipografía de pantalla ---------- */
+.titulo-pantalla {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 4px 0 2px;
+}
+
+.subtitulo-pantalla {
+  font-size: 0.9rem;
+  color: #5c6a5e;
+  margin: 0 0 18px;
+}
+
+/* ---------- CTA hero (píldora grande) ---------- */
+.cta-hero {
+  background: var(--albahaca);
+  border-radius: var(--r-lg);
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-text);
+}
+
+.cta-hero .texto h2 {
+  margin: 0 0 4px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--carbon);
+  letter-spacing: -0.01em;
+}
+
+.cta-hero .texto p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #2c3a26;
+  opacity: 0.8;
+}
+
+.cta-hero .flecha-circulo {
+  background: var(--carbon);
+  color: var(--papel-marfil);
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ---------- Fila de estadísticas ---------- */
+.stats-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  border-radius: var(--r-md);
+  padding: 18px;
+  min-height: 108px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stat-card.oscura {
+  background: var(--verde-laurentino);
+  color: var(--papel-marfil);
+}
+
+.stat-card.clara {
+  background: var(--blanco);
+  color: var(--carbon);
+  border: 1px solid var(--piedra);
+}
+
+.stat-card .numero {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.stat-card .numero .sub { font-size: 1.1rem; opacity: 0.6; font-weight: 700; }
+
+.stat-card .etiqueta {
+  font-size: 0.82rem;
+  margin-top: 10px;
+  opacity: 0.85;
+}
+
+/* ---------- Secciones ---------- */
+.seccion-titulo {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 4px 0 2px;
+  letter-spacing: -0.01em;
+}
+
+.seccion-subtitulo {
+  font-size: 0.82rem;
+  color: #5c6a5e;
+  margin: 0 0 12px;
+}
+
+/* ---------- Chips de categoría (scroll horizontal) ---------- */
+.explora-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 2px 2px 14px;
+  margin: 0 -2px;
+  scrollbar-width: none;
+}
+.explora-scroll::-webkit-scrollbar { display: none; }
+
+.chip-categoria {
+  flex: 0 0 auto;
+  width: 132px;
+  height: 152px;
+  border-radius: var(--r-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border: none;
+  font-family: var(--font-text);
+  text-align: left;
+}
+
+.chip-categoria .icono-circulo {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.chip-categoria .nombre {
+  font-weight: 700;
+  font-size: 0.95rem;
+  position: relative;
+  z-index: 1;
+}
+
+.chip-categoria .mancha {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.chip-categoria.tono-oscuro { background: var(--verde-laurentino); color: var(--papel-marfil); }
+.chip-categoria.tono-claro { background: var(--albahaca); color: var(--carbon); }
+.chip-categoria.tono-claro .icono-circulo { background: rgba(23, 33, 27, 0.14); }
+.chip-categoria.tono-carbon { background: var(--carbon); color: var(--papel-marfil); }
+
+.chip-categoria.activo { outline: 2.5px solid var(--carbon); outline-offset: 2px; }
+
+/* ---------- Tarjetas de acto ---------- */
+.card {
+  background: var(--blanco);
+  border: 1px solid var(--piedra);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+
+.card .hora {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--verde-laurentino);
+  font-weight: 700;
+}
+
+.card h3 {
+  margin: 4px 0 6px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.card .meta {
+  font-size: 0.82rem;
+  color: #4b564e;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--piedra);
+  color: var(--carbon);
+}
+
+.badge.confirmado { background: var(--albahaca); color: var(--verde-laurentino); }
+.badge.pendiente { background: var(--piedra); }
+.badge.suspendido { background: #e7c7c2; color: #7a2a1f; }
+.badge.modificado { background: #f3e2a9; color: #6b5411; }
+
+.accion-tarjeta {
+  margin-top: 10px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--verde-laurentino);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-text);
+}
+
+.accion-tarjeta.quitar { color: #a33d2c; }
+
+.estado-vacio {
+  text-align: center;
+  color: #6b7a6e;
+  padding: 48px 16px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Selector de día (tira de letras) ---------- */
+.dias-semana {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.dias-semana button {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-sm);
+  border: none;
+  background: none;
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #5c6a5e;
+  cursor: pointer;
+}
+
+.dias-semana button.active {
+  background: var(--verde-laurentino);
+  color: var(--papel-marfil);
+}
+
+/* ---------- Mapa ---------- */
+#mapa-lienzo {
+  width: 100%;
+  height: 58vh;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--piedra);
+}
+
+.aviso {
+  background: var(--piedra);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  font-size: 0.85rem;
+  margin-bottom: 18px;
+  color: #2b3a2e;
+}
+
+/* ---------- Navegación inferior (píldora flotante) ---------- */
+nav.bottom-nav {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  height: var(--nav-height);
+  background: var(--carbon);
+  border-radius: var(--r-pill);
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  gap: 4px;
+  z-index: 10;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+nav.bottom-nav button {
+  flex: 1;
+  height: 100%;
+  border: none;
+  background: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-family: var(--font-text);
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #9aa79b;
+  cursor: pointer;
+  border-radius: var(--r-pill);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+nav.bottom-nav button.active {
+  background: var(--albahaca);
+  color: var(--carbon);
+}

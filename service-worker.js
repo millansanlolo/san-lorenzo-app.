@@ -1,0 +1,41 @@
+// Cache mínimo para que la app abra sin conexión una vez visitada.
+// No cachea llamadas a Supabase ni a los tiles del mapa — solo el
+// esqueleto de la propia app.
+const CACHE = 'san-lorenzo-v1';
+const ARCHIVOS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './css/styles.css',
+  './js/app.js',
+  './js/config.js',
+  './js/data.js',
+  './js/sample-data.js',
+  './js/supabase-client.js',
+  './js/screens/hoy.js',
+  './js/screens/semana.js',
+  './js/screens/mapa.js',
+  './js/screens/mi-san-lorenzo.js',
+  './js/screens/guia.js',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ARCHIVOS)));
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((claves) => Promise.all(claves.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
+  if (url.origin !== location.origin) return; // deja pasar Supabase, CDNs, tiles del mapa
+  event.respondWith(
+    caches.match(event.request).then((cacheada) => cacheada || fetch(event.request))
+  );
+});

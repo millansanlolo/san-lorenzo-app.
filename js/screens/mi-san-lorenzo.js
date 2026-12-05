@@ -1,0 +1,40 @@
+import { fetchActos, getFavoritos, toggleFavorito } from '../data.js';
+import { icon } from '../icons.js';
+
+export async function render(root) {
+  root.innerHTML = `<p class="estado-vacio">Cargando tu San Lorenzo…</p>`;
+  const [actos, favoritos] = [await fetchActos(), getFavoritos()];
+  const mios = actos.filter((a) => favoritos.includes(a.id)).sort((a, b) => new Date(a.start_time) - new Date(b.start_time));
+
+  root.innerHTML = `
+    <div class="titulo-pantalla">Mi San Lorenzo</div>
+    <p class="subtitulo-pantalla">Tu itinerario, guardado en este móvil — sin cuenta</p>
+    ${
+      mios.length
+        ? mios.map((a) => tarjeta(a)).join('')
+        : `<p class="estado-vacio">Todavía no has guardado nada. Toca "Añadir a Mi San Lorenzo" en cualquier acto de Hoy o Semana.</p>`
+    }
+  `;
+
+  root.querySelectorAll('[data-quitar]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      toggleFavorito(btn.dataset.quitar);
+      render(root);
+    });
+  });
+}
+
+function tarjeta(acto) {
+  const hora = new Date(acto.start_time).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+  const dia = new Date(acto.start_time).toLocaleDateString('es-ES', { day: '2-digit', month: 'short' });
+  return `
+    <div class="card">
+      <div class="hora">${dia} · ${hora}</div>
+      <h3>${acto.title}</h3>
+      <div class="meta"><span>${acto.location || ''}</span></div>
+      <button class="accion-tarjeta quitar" data-quitar="${acto.id}">
+        ${icon('equis', { size: 14 })} Quitar
+      </button>
+    </div>
+  `;
+}
