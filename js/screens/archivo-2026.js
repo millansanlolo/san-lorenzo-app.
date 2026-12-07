@@ -7,6 +7,13 @@ const LETRAS = { '09': 'L', '10': 'M', '11': 'X', '12': 'J', '13': 'V', '14': 'S
 let modo = 'dias'; // 'dias' | 'prelaurentis' | 'toros'
 let diaActivo = '09';
 
+// Permite que otra pantalla (el buscador) deje el archivo listo en un día
+// concreto antes de navegar aquí, en vez de abrir siempre en "09".
+export function irADia(fecha) {
+  modo = 'dias';
+  diaActivo = fecha;
+}
+
 export async function render(root) {
   root.innerHTML = `
     <div class="encabezado-pantalla">
