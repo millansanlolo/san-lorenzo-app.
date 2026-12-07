@@ -5,6 +5,7 @@ const ACCESOS = [
   { ruta: 'practica', icono: 'aparcamiento', nombre: 'Info práctica', detalle: 'Transporte, aseos, farmacias' },
   { ruta: 'guia', icono: 'libro', nombre: 'Guía cultural', detalle: 'Para entender las tradiciones' },
   { ruta: 'buscar', icono: 'lupa', nombre: 'Buscar', detalle: 'Actos, peñas y lugares' },
+  { ruta: 'archivo2026', icono: 'calendario', nombre: 'San Lorenzo 2026', detalle: 'Archivo histórico, 88 hitos reales' },
 ];
 
 export async function render(root) {

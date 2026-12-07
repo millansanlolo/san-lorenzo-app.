@@ -17,6 +17,7 @@ const SECUNDARIAS = {
   practica: { modulo: () => import('./screens/practica.js') },
   guia: { modulo: () => import('./screens/guia.js') },
   ajustes: { modulo: () => import('./screens/ajustes.js') },
+  archivo2026: { modulo: () => import('./screens/archivo-2026.js') },
 };
 
 const TODAS = { ...PESTANAS, ...SECUNDARIAS };
