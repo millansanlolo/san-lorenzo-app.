@@ -1,13 +1,6 @@
 import { fetchActos, getFavoritos, toggleFavorito } from '../data.js';
 import { icon } from '../icons.js';
-
-const CATEGORIAS = [
-  { id: 'tradicional', nombre: 'Tradición', icono: 'laurel', tono: 'tono-oscuro' },
-  { id: 'infantil', nombre: 'Familiar', icono: 'gente', tono: 'tono-claro' },
-  { id: 'musica', nombre: 'Música', icono: 'nota', tono: 'tono-carbon' },
-  { id: 'taurino', nombre: 'Taurino', icono: 'cuernos', tono: 'tono-oscuro' },
-];
-const CATEGORIA_POR_ID = Object.fromEntries(CATEGORIAS.map((c) => [c.id, c]));
+import { CATEGORIAS, categoria } from '../categorias.js';
 
 let filtro = null;
 
@@ -38,54 +31,53 @@ export async function render(root) {
     : actos;
 
   const filtrados = filtro ? actos.filter((a) => a.categoria === filtro) : actos;
-  const siguiente = filtrados.find((a) => new Date(a.start_time) >= ahora);
+  const siguiente = filtrados.find((a) => new Date(a.start_time) >= ahora) || filtrados[0];
   const simultaneos = siguiente
     ? filtrados.filter(
         (a) => a.id !== siguiente.id && Math.abs(new Date(a.start_time) - new Date(siguiente.start_time)) < 30 * 60 * 1000
       )
     : [];
-  const resto = filtrados.filter((a) => a.id !== siguiente?.id && !simultaneos.includes(a));
+  const resto = filtrados.filter((a) => a.id !== siguiente?.id && !simultaneos.includes(a)).slice(0, 12);
 
   root.innerHTML = `
     <button class="cta-hero" id="cta-ver-programa">
       <div class="texto">
-        <h2>Ver programa</h2>
+        <h2>Ver programa completo</h2>
         <p>${actosHoy.length} actos ${fiestas.enFiestas ? 'hoy' : 'en el programa'} en Huesca</p>
       </div>
       <span class="flecha-circulo">${icon('flecha', { size: 20 })}</span>
     </button>
 
     <div class="stats-fila">
-      <div class="stat-card oscura">
+      <div class="stat-card acento">
         <div class="numero">${fiestas.enFiestas ? `${fiestas.dia}<span class="sub">/7</span>` : fiestas.diasRestantes}</div>
         <div class="etiqueta">${fiestas.enFiestas ? 'Día de fiestas' : 'Días para San Lorenzo'}</div>
       </div>
-      <div class="stat-card clara">
+      <div class="stat-card">
         <div class="numero">${favoritos.length}</div>
         <div class="etiqueta">Actos guardados</div>
       </div>
     </div>
 
-    <div class="seccion-titulo">Explora</div>
-    <p class="seccion-subtitulo">Actos por tipo</p>
-    <div class="explora-scroll" id="explora"></div>
+    <div class="seccion-titulo">Explora por tipo</div>
+    <div class="filtros-scroll" id="explora"></div>
 
     <div id="lista-actos">
-      ${siguiente ? bloque('Lo siguiente', [siguiente], favoritos) : `<p class="estado-vacio">No hay más actos para este filtro.</p>`}
+      ${siguiente ? bloque('Lo siguiente', [siguiente], favoritos) : `<p class="estado-vacio">No hay actos para este filtro.</p>`}
       ${simultaneos.length ? bloque('A la vez', simultaneos, favoritos) : ''}
-      ${bloque('Resto del día', resto, favoritos)}
+      ${resto.length ? bloque('Resto del día', resto, favoritos) : ''}
     </div>
   `;
 
   const explora = root.querySelector('#explora');
-  explora.innerHTML = CATEGORIAS.map(
-    (c) => `
-      <button class="chip-categoria ${c.tono} ${filtro === c.id ? 'activo' : ''}" data-cat="${c.id}">
-        <span class="mancha"></span>
-        <span class="icono-circulo">${icon(c.icono, { size: 18 })}</span>
-        <span class="nombre">${c.nombre}</span>
+  explora.innerHTML = CATEGORIAS.filter((c) => c.id !== 'otro')
+    .map(
+      (c) => `
+      <button class="chip-filtro ${filtro === c.id ? 'activo' : ''}" data-cat="${c.id}" style="--chip-color:${c.color}">
+        <span class="punto" style="background:${c.color}"></span>${c.nombre}
       </button>`
-  ).join('');
+    )
+    .join('');
   explora.querySelectorAll('[data-cat]').forEach((btn) => {
     btn.addEventListener('click', () => {
       filtro = filtro === btn.dataset.cat ? null : btn.dataset.cat;
@@ -94,11 +86,12 @@ export async function render(root) {
   });
 
   root.querySelector('#cta-ver-programa').addEventListener('click', () => {
-    root.querySelector('#lista-actos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    location.hash = '#semana';
   });
 
   root.querySelectorAll('[data-fav]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
       toggleFavorito(btn.dataset.fav);
       render(root);
     });
@@ -108,7 +101,7 @@ export async function render(root) {
 function bloque(titulo, actos, favoritos) {
   if (!actos.length) return '';
   return `
-    <div class="seccion-titulo" style="font-size:1rem;margin-top:20px">${titulo}</div>
+    <div class="seccion-titulo" style="font-size:0.95rem;margin-top:18px">${titulo}</div>
     ${actos.map((a) => tarjeta(a, favoritos.includes(a.id))).join('')}
   `;
 }
@@ -116,18 +109,20 @@ function bloque(titulo, actos, favoritos) {
 function tarjeta(acto, esFavorito) {
   const hora = new Date(acto.start_time).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
   const estado = acto.estado || 'pendiente';
-  const cat = CATEGORIA_POR_ID[acto.categoria];
+  const cat = categoria(acto.categoria);
   return `
-    <div class="card">
-      <div class="hora">${hora}</div>
-      <h3>${acto.title}</h3>
-      <div class="meta">
-        <span class="badge ${estado}">${estado}</span>
-        ${cat ? `<span class="badge">${cat.nombre}</span>` : ''}
-        ${acto.location ? `<span>${acto.location}</span>` : ''}
+    <div class="fila-acto" style="--cat-color:${cat.color}">
+      <div class="icono-cat">${icon(cat.icono, { size: 20 })}</div>
+      <div class="cuerpo">
+        <div class="hora">${hora} · ${cat.nombre}</div>
+        <h3>${acto.title}</h3>
+        <div class="meta">
+          ${estado !== 'pendiente' ? `<span class="badge ${estado}">${estado}</span>` : ''}
+          ${acto.location ? `<span>${acto.location}</span>` : ''}
+        </div>
       </div>
-      <button class="accion-tarjeta" data-fav="${acto.id}">
-        ${icon('estrella', { size: 15, relleno: esFavorito })} ${esFavorito ? 'En Mi San Lorenzo' : 'Añadir a Mi San Lorenzo'}
+      <button class="accion-lateral ${esFavorito ? 'activa' : ''}" data-fav="${acto.id}" aria-label="Guardar">
+        ${icon('estrella', { size: 17, relleno: esFavorito })}
       </button>
     </div>
   `;

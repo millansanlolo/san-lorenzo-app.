@@ -1,4 +1,5 @@
 import { fetchActos, fetchPenas } from '../data.js';
+import { CATEGORIAS, categoria } from '../categorias.js';
 
 const HUESCA = [42.1401, -0.4089];
 let leafletCargado = false;
@@ -39,22 +40,32 @@ export async function render(root) {
   root.innerHTML = `
     <div class="titulo-pantalla">Mapa</div>
     <p class="subtitulo-pantalla">Actos y servicios geolocalizados</p>
-    <div id="mapa-lienzo"></div>`;
+    <div id="mapa-lienzo"></div>
+    <div class="leyenda-mapa" id="leyenda"></div>`;
   // Leaflet necesita que el contenedor exista en el DOM antes de iniciarse
   const mapa = L.map('mapa-lienzo').setView(HUESCA, 15);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; colaboradores de OpenStreetMap',
   }).addTo(mapa);
 
-  actos
-    .filter((a) => a.lat && a.lng)
-    .forEach((a) => {
-      L.marker([a.lat, a.lng]).addTo(mapa).bindPopup(`<strong>${a.title}</strong><br>${a.location || ''}`);
+  const conCoordenadas = actos.filter((a) => a.lat && a.lng);
+  conCoordenadas.forEach((a) => {
+    const cat = categoria(a.categoria);
+    const icono = L.divIcon({
+      className: '',
+      html: `<span style="display:block;width:16px;height:16px;border-radius:50%;background:${cat.color};border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)"></span>`,
+      iconSize: [16, 16],
     });
+    L.marker([a.lat, a.lng], { icon: icono }).addTo(mapa).bindPopup(`<strong>${a.title}</strong><br>${a.location || ''}`);
+  });
+
+  root.querySelector('#leyenda').innerHTML = CATEGORIAS.filter((c) => c.id !== 'otro')
+    .map((c) => `<span><span class="punto" style="background:${c.color}"></span>${c.nombre}</span>`)
+    .join('');
 
   // Las peñas todavía no tienen lat/lng en el esquema — se añadirá cuando
   // haga falta (ver pendientes del documento de proyecto).
-  if (!actos.some((a) => a.lat && a.lng)) {
+  if (!conCoordenadas.length) {
     const aviso = document.createElement('div');
     aviso.className = 'aviso';
     aviso.style.marginTop = '10px';

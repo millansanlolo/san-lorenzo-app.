@@ -1,3 +1,5 @@
+import { icon } from '../icons.js';
+
 // Contenido editorial breve, basado en la investigación del documento de
 // proyecto — explica tradiciones a quien no las conoce, sin convertirlas
 // en espectáculo. Ampliar aquí a medida que haya más fichas.
@@ -31,8 +33,13 @@ const FICHAS = [
 
 export async function render(root) {
   root.innerHTML = `
-    <div class="titulo-pantalla">Guía</div>
+    <div class="encabezado-pantalla">
+      <button class="btn-volver" id="btn-volver">${icon('chevron', { size: 18, clase: 'girado' })}</button>
+      <div class="titulo-pantalla" style="margin:0">Guía cultural</div>
+    </div>
     <p class="subtitulo-pantalla">Para entender San Lorenzo, no para ver horarios</p>
     ${FICHAS.map((f) => `<div class="card"><h3>${f.titulo}</h3><div class="meta"><span>${f.texto}</span></div></div>`).join('')}
   `;
+  root.querySelector('#btn-volver').addEventListener('click', () => { location.hash = '#mas'; });
+  root.querySelector('#btn-volver .girado').style.transform = 'rotate(180deg)';
 }

@@ -1,30 +1,44 @@
 import { icon } from './icons.js';
 
-const PANTALLAS = {
+// Pestañas de la barra inferior — 5, patrón estándar de app de evento.
+const PESTANAS = {
   hoy: { modulo: () => import('./screens/hoy.js'), etiqueta: 'Hoy', icono: 'sol' },
   semana: { modulo: () => import('./screens/semana.js'), etiqueta: 'Semana', icono: 'calendario' },
   mapa: { modulo: () => import('./screens/mapa.js'), etiqueta: 'Mapa', icono: 'pin' },
-  'mi-san-lorenzo': { modulo: () => import('./screens/mi-san-lorenzo.js'), etiqueta: 'Mi San Lorenzo', icono: 'estrella' },
-  guia: { modulo: () => import('./screens/guia.js'), etiqueta: 'Guía', icono: 'libro' },
+  guardado: { modulo: () => import('./screens/mi-san-lorenzo.js'), etiqueta: 'Guardado', icono: 'estrella' },
+  mas: { modulo: () => import('./screens/mas.js'), etiqueta: 'Más', icono: 'menu' },
 };
+
+// Pantallas secundarias, accesibles desde "Más" o desde la barra superior —
+// no ocupan pestaña propia, pero usan el mismo router por hash.
+const SECUNDARIAS = {
+  buscar: { modulo: () => import('./screens/buscar.js') },
+  penas: { modulo: () => import('./screens/penas.js') },
+  practica: { modulo: () => import('./screens/practica.js') },
+  guia: { modulo: () => import('./screens/guia.js') },
+  ajustes: { modulo: () => import('./screens/ajustes.js') },
+};
+
+const TODAS = { ...PESTANAS, ...SECUNDARIAS };
 
 const app = document.getElementById('app');
 const nav = document.getElementById('nav');
 
-nav.innerHTML = Object.entries(PANTALLAS)
+nav.innerHTML = Object.entries(PESTANAS)
   .map(
     ([clave, p]) => `
       <button data-screen="${clave}">
-        ${icon(p.icono, { size: 20 })}
+        ${icon(p.icono, { size: 21 })}
         <span>${p.etiqueta}</span>
       </button>`
   )
   .join('');
 
-async function mostrar(pantalla) {
+export async function mostrar(pantalla) {
+  if (!TODAS[pantalla]) pantalla = 'hoy';
   nav.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.screen === pantalla));
-  const modulo = await PANTALLAS[pantalla].modulo();
-  modulo.render(app);
+  const modulo = await TODAS[pantalla].modulo();
+  await modulo.render(app);
   history.replaceState(null, '', `#${pantalla}`);
   window.scrollTo(0, 0);
 }
@@ -33,5 +47,16 @@ nav.querySelectorAll('button').forEach((btn) => {
   btn.addEventListener('click', () => mostrar(btn.dataset.screen));
 });
 
+document.getElementById('btn-buscar').innerHTML = icon('lupa', { size: 20 });
+document.getElementById('btn-buscar').addEventListener('click', () => mostrar('buscar'));
+
+document.getElementById('btn-noti').innerHTML = `${icon('campana', { size: 20 })}<span class="punto-noti"></span>`;
+document.getElementById('btn-noti').addEventListener('click', () => mostrar('ajustes'));
+
+window.addEventListener('hashchange', () => {
+  const pantalla = location.hash.replace('#', '') || 'hoy';
+  mostrar(pantalla);
+});
+
 const inicial = location.hash.replace('#', '') || 'hoy';
-mostrar(PANTALLAS[inicial] ? inicial : 'hoy');
+mostrar(TODAS[inicial] ? inicial : 'hoy');

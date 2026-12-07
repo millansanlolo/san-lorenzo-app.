@@ -16,6 +16,16 @@ const PATHS = {
   gente: '<circle cx="8.3" cy="8.2" r="2.6"/><circle cx="16.2" cy="9.4" r="2.1"/><path d="M3 20c.4-3.3 2.4-5.2 5.3-5.2s4.9 1.9 5.3 5.2"/><path d="M14.6 15.3c2.3.2 3.8 1.9 4.1 4.5"/>',
   arco: '<path d="M4.5 20.5V11A7.5 7.5 0 0 1 19.5 11v9.5"/><path d="M4.5 20.5h15M9 20.5v-6a3 3 0 0 1 6 0v6"/>',
   flecha: '<path d="M5 12h13.5M13 6.5 18.5 12 13 17.5"/>',
+  lupa: '<circle cx="10.8" cy="10.8" r="6.8"/><path d="m20 20-4.3-4.3"/>',
+  campana: '<path d="M6 10.5a6 6 0 0 1 12 0c0 4 1.3 5.6 2 6.5H4c.7-.9 2-2.5 2-6.5Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/>',
+  compartir: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.7 7.6-4.2M8.2 13.3l7.6 4.2"/>',
+  autobus: '<rect x="3.5" y="4.5" width="17" height="12.5" rx="3"/><path d="M3.5 10.5h17M7 20v-2.5M17 20v-2.5"/><circle cx="7.3" cy="14" r="0.9" fill="currentColor" stroke="none"/><circle cx="16.7" cy="14" r="0.9" fill="currentColor" stroke="none"/>',
+  aparcamiento: '<rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M9.5 16.5v-9h3.3a3 3 0 1 1 0 6H9.5"/>',
+  wc: '<circle cx="8.3" cy="6.3" r="1.9"/><path d="M8.3 10.2v10M5 14h6.6M5 20.2l1.4-5M11.6 20.2l-1.4-5"/><circle cx="17.3" cy="6.3" r="1.9"/><path d="M14.8 20.2V12a2.4 2.4 0 0 1 2.4-2.4 2.4 2.4 0 0 1 2.4 2.4v8.2"/>',
+  cruz: '<path d="M12 4.5v15M4.5 12h15"/><rect x="3.3" y="3.3" width="17.4" height="17.4" rx="5"/>',
+  telefono: '<path d="M7.5 3.8 4.7 6.6c-1 1-1.2 2.5-.4 3.7 2.2 3.3 5.1 6.2 8.4 8.4 1.2.8 2.7.6 3.7-.4l2.8-2.8-4.2-3.3-1.5 1.5a11.6 11.6 0 0 1-4.9-4.9l1.5-1.5Z"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  chevron: '<path d="m9 6 6 6-6 6"/>',
 };
 
 export function icon(nombre, { size = 22, relleno = false, clase = '' } = {}) {

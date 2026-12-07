@@ -1,5 +1,5 @@
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
-import { ACTOS_DEMO, PENAS_DEMO } from './sample-data.js';
+import { ACTOS_DEMO, PENAS_DEMO, PRACTICA_DEMO } from './sample-data.js';
 
 const CONFIGURADO = !SUPABASE_URL.includes('TU-PROYECTO') && !SUPABASE_ANON_KEY.includes('TU-ANON-KEY');
 
@@ -52,6 +52,12 @@ export async function fetchPenas() {
 
 function byStart(a, b) {
   return new Date(a.start_time) - new Date(b.start_time);
+}
+
+/** Información práctica (transporte, aparcamiento, aseos...). Es contenido
+ * editorial propio de la app, no depende de Supabase ni de ningún año. */
+export async function fetchPractica() {
+  return PRACTICA_DEMO;
 }
 
 // --- "Mi San Lorenzo": favoritos guardados en el propio dispositivo ---
