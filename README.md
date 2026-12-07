@@ -13,8 +13,8 @@ tal cual o subir a cualquier hosting estático.
 ## Probarla ahora mismo, sin Supabase
 
 Si abres `index.html` tal cual, la app funciona con datos de muestra
-(`js/sample-data.js`) — así puedes ver las cinco pantallas (Hoy, Semana,
-Mapa, Mi San Lorenzo, Guía) sin configurar nada todavía. Eso sí: un
+(`js/sample-data.js`) — así puedes ver las cinco pestañas (Hoy, Semana,
+Mapa, Guardado, Más) sin configurar nada todavía. Eso sí: un
 navegador no deja usar `type="module"` desde un archivo abierto con
 doble clic (`file://`), así que sírvela con un servidor local simple:
 
@@ -38,18 +38,35 @@ Y abre `http://localhost:8000` en el móvil o el navegador.
 
 ## Qué hay ya
 
+Cinco pestañas fijas abajo, patrón estándar de app de evento:
+
 - **Hoy**: lo siguiente que pasa, lo que pasa a la vez, y el resto del
   día — responde a "qué está pasando ahora" sin tener que repasar el
-  programa entero.
+  programa entero. Chips de filtro por categoría, cada una con su color
+  (`js/categorias.js`).
 - **Semana**: los siete días (9–15 agosto) con pestañas, cada uno con su
   carácter (ver el documento de proyecto, sección "Semana laurentina").
 - **Mapa**: OpenStreetMap vía Leaflet (sin API key), centrado en Huesca,
-  con marcadores de los actos que ya tengan `lat`/`lng`.
-- **Mi San Lorenzo**: favoritos guardados en el propio móvil
-  (`localStorage`) — sin necesidad de cuenta, siguiendo el principio de
-  "sin fricción" del documento de proyecto.
-- **Guía**: fichas culturales breves (pañoleta, peñas, toros, Danzantes,
-  Despedida al Santo) para quien no conoce las tradiciones.
+  con marcadores coloreados por categoría para los actos que ya tengan
+  `lat`/`lng`.
+- **Guardado**: favoritos guardados en el propio móvil (`localStorage`)
+  — sin necesidad de cuenta, siguiendo el principio de "sin fricción" del
+  documento de proyecto.
+- **Más**: agrupa las pantallas secundarias —
+  - **Peñas**: ficha de cada una (qué organiza, fundación, sede).
+  - **Información práctica**: transporte, aparcamiento, aseos, primeros
+    auxilios y objetos perdidos.
+  - **Guía cultural**: fichas breves (pañoleta, peñas, toros, Danzantes,
+    Despedida al Santo) para quien no conoce las tradiciones.
+  - **Buscar**: busca a la vez en actos y en peñas.
+  - **San Lorenzo 2026**: archivo histórico con los datos reales de la
+    edición ya celebrada (fuente externa no oficial) — Prelaurentis,
+    feria taurina, escenarios musicales y los 88 hitos día a día. Sirve
+    para ver la app con volumen y variedad real de contenido; **no es**
+    el programa de 2027 (`js/data-2026.js` y `js/categorias-2026.js`,
+    separados a propósito de los datos de 2027).
+  - **Ajustes**: preferencia de avisos para los actos guardados (todavía
+    no manda notificaciones reales, solo guarda la preferencia).
 - Instalable (`manifest.json` + `service-worker.js`): funciona sin
   conexión una vez visitada (excepto los datos en vivo y el mapa, que
   necesitan red).
@@ -76,16 +93,20 @@ Y abre `http://localhost:8000` en el móvil o el navegador.
 
 ```
 san_lorenzo_pwa/
-  index.html          # esqueleto de la app + navegación inferior
-  manifest.json        # metadatos de instalación (PWA)
-  service-worker.js    # caché para abrir sin conexión
-  css/styles.css       # paleta y tipografía del manual de identidad
+  index.html            # esqueleto de la app + barra superior/navegación
+  manifest.json         # metadatos de instalación (PWA)
+  service-worker.js     # caché para abrir sin conexión
+  css/styles.css        # paleta, tipografía y patrones de interfaz
   js/
-    app.js             # router entre pantallas
+    app.js              # router entre pestañas y pantallas secundarias
     config.js           # URL y anon key de Supabase (rellenar)
     supabase-client.js  # cliente Supabase (vía CDN, sin npm)
-    data.js             # fetchActos/fetchPenas + favoritos locales
-    sample-data.js       # datos de muestra para probar sin Supabase
-    screens/             # una pantalla por pestaña
-  icons/                # iconos de instalación (marcador de posición)
+    data.js             # fetchActos/fetchPenas/fetchPractica + favoritos
+    sample-data.js       # datos de muestra de 2027 (ficticios)
+    data-2026.js         # archivo histórico real de 2026 (no es 2027)
+    icons.js             # set de iconos de línea propio (sin emojis)
+    categorias.js        # color + icono por categoría (app principal)
+    categorias-2026.js   # color + icono por categoría (archivo 2026)
+    screens/              # una pantalla por pestaña + secundarias (Más)
+  icons/                  # iconos de instalación (marcador de posición)
 ```

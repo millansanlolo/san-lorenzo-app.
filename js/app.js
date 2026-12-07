@@ -37,7 +37,12 @@ nav.innerHTML = Object.entries(PESTANAS)
 
 export async function mostrar(pantalla) {
   if (!TODAS[pantalla]) pantalla = 'hoy';
-  nav.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.screen === pantalla));
+  // Las pantallas secundarias (Buscar, Peñas, Guía...) no tienen pestaña
+  // propia — se cuelgan visualmente de "Más", que es de donde se llega a
+  // casi todas ellas, para que la barra inferior no se quede sin ninguna
+  // pestaña marcada.
+  const pestanaActiva = PESTANAS[pantalla] ? pantalla : 'mas';
+  nav.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.screen === pestanaActiva));
   const modulo = await TODAS[pantalla].modulo();
   await modulo.render(app);
   history.replaceState(null, '', `#${pantalla}`);
