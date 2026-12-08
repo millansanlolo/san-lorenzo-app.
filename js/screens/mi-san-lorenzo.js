@@ -1,9 +1,14 @@
 import { fetchActos, getFavoritos, toggleFavorito } from '../data.js';
 import { icon } from '../icons.js';
 import { categoria } from '../categorias.js';
+import { skeletonFilas } from '../skeleton.js';
 
 export async function render(root) {
-  root.innerHTML = `<p class="estado-vacio">Cargando tu San Lorenzo…</p>`;
+  root.innerHTML = `
+    <div class="titulo-pantalla">Guardado</div>
+    <p class="subtitulo-pantalla">Tu itinerario, guardado en este móvil — sin cuenta</p>
+    ${skeletonFilas(2)}
+  `;
   const [actos, favoritos] = [await fetchActos(), getFavoritos()];
   const mios = actos.filter((a) => favoritos.includes(a.id)).sort((a, b) => new Date(a.start_time) - new Date(b.start_time));
 

@@ -1,5 +1,6 @@
 import { fetchPenas } from '../data.js';
 import { icon } from '../icons.js';
+import { skeletonTarjetas } from '../skeleton.js';
 
 export async function render(root) {
   root.innerHTML = `
@@ -8,7 +9,7 @@ export async function render(root) {
       <div class="titulo-pantalla" style="margin:0">Peñas</div>
     </div>
     <p class="subtitulo-pantalla">El tejido social real de la fiesta</p>
-    <div id="lista"><p class="estado-vacio">Cargando…</p></div>
+    <div id="lista">${skeletonTarjetas(4)}</div>
   `;
   root.querySelector('#btn-volver').addEventListener('click', () => { location.hash = '#mas'; });
   root.querySelector('#btn-volver .girado').style.transform = 'rotate(180deg)';

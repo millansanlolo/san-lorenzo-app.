@@ -22,8 +22,25 @@ const SECUNDARIAS = {
 
 const TODAS = { ...PESTANAS, ...SECUNDARIAS };
 
+// Títulos de la barra superior — en "Hoy" se ve el nombre de la app (como
+// en la pestaña de inicio de la mayoría de apps); en el resto, el nombre
+// de dónde estás, que es más orientativo que repetir siempre la marca.
+const TITULOS = {
+  semana: 'Semana',
+  mapa: 'Mapa',
+  guardado: 'Guardado',
+  mas: 'Más',
+  buscar: 'Buscar',
+  penas: 'Peñas',
+  practica: 'Información práctica',
+  guia: 'Guía cultural',
+  ajustes: 'Notificaciones',
+  archivo2026: 'San Lorenzo 2026',
+};
+
 const app = document.getElementById('app');
 const nav = document.getElementById('nav');
+const marcaTexto = document.getElementById('marca-texto');
 
 nav.innerHTML = Object.entries(PESTANAS)
   .map(
@@ -43,6 +60,7 @@ export async function mostrar(pantalla) {
   // pestaña marcada.
   const pestanaActiva = PESTANAS[pantalla] ? pantalla : 'mas';
   nav.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.screen === pestanaActiva));
+  marcaTexto.textContent = pantalla === 'hoy' ? 'San Lorenzo 2027' : TITULOS[pantalla] || 'San Lorenzo 2027';
   const modulo = await TODAS[pantalla].modulo();
   await modulo.render(app);
   history.replaceState(null, '', `#${pantalla}`);

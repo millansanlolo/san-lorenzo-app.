@@ -1,6 +1,7 @@
 import { fetchActos, getFavoritos, toggleFavorito } from '../data.js';
 import { icon } from '../icons.js';
 import { CATEGORIAS, categoria } from '../categorias.js';
+import { skeletonFilas } from '../skeleton.js';
 
 let filtro = null;
 
@@ -20,7 +21,14 @@ function infoFiestas() {
 }
 
 export async function render(root) {
-  root.innerHTML = `<p class="estado-vacio">Cargando el programa…</p>`;
+  root.innerHTML = `
+    <div class="skeleton" style="height:84px;border-radius:var(--r-lg);margin-bottom:14px;background:var(--piedra)"></div>
+    <div class="stats-fila">
+      <div class="stat-card skeleton" style="height:92px"></div>
+      <div class="stat-card skeleton" style="height:92px"></div>
+    </div>
+    ${skeletonFilas(4)}
+  `;
   const actos = await fetchActos();
   const favoritos = getFavoritos();
   const ahora = new Date();

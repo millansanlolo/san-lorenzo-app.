@@ -1,6 +1,7 @@
 import { fetchActos, getFavoritos, toggleFavorito } from '../data.js';
 import { icon } from '../icons.js';
 import { categoria } from '../categorias.js';
+import { skeletonFilas } from '../skeleton.js';
 
 const DIAS = ['09', '10', '11', '12', '13', '14', '15'];
 const LETRAS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
@@ -17,7 +18,11 @@ const NOMBRES = {
 let diaActivo = '09';
 
 export async function render(root) {
-  root.innerHTML = `<p class="estado-vacio">Cargando la semana…</p>`;
+  root.innerHTML = `
+    <div class="titulo-pantalla">Semana</div>
+    <p class="subtitulo-pantalla">9 – 15 de agosto</p>
+    ${skeletonFilas(5)}
+  `;
   const [actos, favoritos] = [await fetchActos(), getFavoritos()];
 
   root.innerHTML = `

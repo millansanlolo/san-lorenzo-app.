@@ -1,5 +1,6 @@
 import { fetchPractica } from '../data.js';
 import { icon } from '../icons.js';
+import { skeletonEnlaces } from '../skeleton.js';
 
 export async function render(root) {
   root.innerHTML = `
@@ -8,7 +9,7 @@ export async function render(root) {
       <div class="titulo-pantalla" style="margin:0">Información práctica</div>
     </div>
     <p class="subtitulo-pantalla">Para moverte bien por las fiestas</p>
-    <div id="lista"><p class="estado-vacio">Cargando…</p></div>
+    <div id="lista">${skeletonEnlaces(5)}</div>
   `;
   root.querySelector('#btn-volver').addEventListener('click', () => { location.hash = '#mas'; });
   root.querySelector('#btn-volver .girado').style.transform = 'rotate(180deg)';

@@ -9,11 +9,14 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <header class="app-bar">
-    <div class="marca"><span class="punto"></span> San Lorenzo 2027</div>
+    <div class="marca"><span class="punto"></span> <span id="marca-texto">San Lorenzo 2027</span></div>
     <div class="acciones">
       <button id="btn-buscar" aria-label="Buscar"></button>
       <button id="btn-noti" aria-label="Notificaciones"></button>
@@ -21,7 +24,23 @@
   </header>
 
   <main id="app">
-    <p class="estado-vacio">Cargando…</p>
+    <!-- Esqueleto estático: se ve antes de que cargue ningún JavaScript,
+         para que con mala cobertura (muy habitual en la fiesta) no se
+         quede la pantalla en blanco ni en un simple "Cargando…". En
+         cuanto arranca app.js, se sustituye por el contenido real. -->
+    <div class="skeleton" style="height:84px;border-radius:var(--r-lg,20px);margin-bottom:14px;background:var(--piedra,#D4DBD2)"></div>
+    <div class="stats-fila">
+      <div class="stat-card skeleton" style="height:92px"></div>
+      <div class="stat-card skeleton" style="height:92px"></div>
+    </div>
+    <div class="fila-acto skeleton">
+      <div class="icono-cat skeleton-bloque" style="background:var(--piedra,#D4DBD2)"></div>
+      <div class="cuerpo">
+        <div class="skeleton-linea" style="width:34%"></div>
+        <div class="skeleton-linea" style="width:72%;height:13px;margin:7px 0"></div>
+        <div class="skeleton-linea" style="width:50%"></div>
+      </div>
+    </div>
   </main>
 
   <nav class="bottom-nav" id="nav"></nav>

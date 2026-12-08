@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+/* La tipografía se carga desde index.html (link + preconnect), no con
+   @import aquí: un @import bloquea el CSS hasta que llega esa segunda
+   petición, lo que se nota especialmente con mala cobertura en la fiesta. */
 
 :root {
   /* Paleta — Manual de Identidad Básica, San Lorenzo 2027 */
@@ -382,8 +384,8 @@ main#app {
 }
 
 .fila-acto .accion-lateral {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: none;
   background: var(--papel-marfil);
@@ -625,3 +627,49 @@ nav.bottom-nav button.active::before {
 
 .acceso-mas .nombre { font-weight: 700; font-size: 0.92rem; }
 .acceso-mas .detalle { font-size: 0.76rem; color: var(--gris-texto); }
+
+/* ---------- Respuesta táctil — que se note que algo es pulsable ---------- */
+@media (hover: hover) {
+  .chip-filtro:hover, .acceso-mas:hover, .fila-enlace:hover { border-color: #b9c3b6; }
+}
+
+.cta-hero:active,
+.chip-filtro:active,
+.acceso-mas:active,
+.fila-enlace:active,
+.accion-lateral:active,
+.btn-volver:active,
+[data-ir-dia]:active,
+[data-ir-archivo]:active,
+nav.bottom-nav button:active,
+.dias-semana button:active,
+.app-bar button:active {
+  transform: scale(0.96);
+}
+
+.cta-hero, .chip-filtro, .acceso-mas, .fila-enlace, .accion-lateral, .btn-volver,
+nav.bottom-nav button, .dias-semana button {
+  transition: transform 0.1s ease;
+}
+
+[data-ir-dia], [data-ir-archivo] { transition: transform 0.1s ease; }
+
+/* ---------- Esqueletos de carga ---------- */
+.skeleton, .skeleton-linea, .skeleton-bloque {
+  background: var(--piedra);
+  border-radius: 6px;
+  animation: destello 1.3s ease-in-out infinite;
+}
+
+.skeleton-linea { height: 10px; }
+.fila-acto .skeleton-bloque { border-radius: var(--r-sm); }
+.fila-enlace .skeleton-bloque { border-radius: 50%; }
+
+@keyframes destello {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-linea, .skeleton-bloque { animation: none; opacity: 0.75; }
+}
