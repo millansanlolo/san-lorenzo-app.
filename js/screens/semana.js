@@ -1,7 +1,9 @@
 import { fetchActos, getFavoritos, toggleFavorito } from '../data.js';
 import { icon } from '../icons.js';
 import { categoria } from '../categorias.js';
+import { arteSVG } from '../arte.js';
 import { skeletonFilas } from '../skeleton.js';
+import { cabeceraHTML, conectarCabecera, titular } from '../encabezados.js';
 
 const DIAS = ['09', '10', '11', '12', '13', '14', '15'];
 const LETRAS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
@@ -19,18 +21,22 @@ let diaActivo = '09';
 
 export async function render(root) {
   root.innerHTML = `
-    <div class="titulo-pantalla">Semana</div>
+    ${cabeceraHTML({ eyebrow: 'San Lorenzo 2027', nombre: 'Semana' })}
+    ${titular('Tu semana', 'laurentina')}
     <p class="subtitulo-pantalla">9 – 15 de agosto</p>
     ${skeletonFilas(5)}
   `;
+  conectarCabecera(root);
   const [actos, favoritos] = [await fetchActos(), getFavoritos()];
 
   root.innerHTML = `
-    <div class="titulo-pantalla">Semana</div>
+    ${cabeceraHTML({ eyebrow: 'San Lorenzo 2027', nombre: 'Semana' })}
+    ${titular('Tu semana', 'laurentina')}
     <p class="subtitulo-pantalla">9 – 15 de agosto</p>
     <div class="dias-semana" id="dias"></div>
     <div id="lista-dia"></div>
   `;
+  conectarCabecera(root);
 
   const contenedorDias = root.querySelector('#dias');
   DIAS.forEach((d, i) => {
@@ -68,10 +74,10 @@ function tarjeta(acto, esFavorito) {
   const hora = new Date(acto.start_time).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
   const cat = categoria(acto.categoria);
   return `
-    <div class="fila-acto" style="--cat-color:${cat.color}">
-      <div class="icono-cat">${icon(cat.icono, { size: 20 })}</div>
+    <div class="fila-acto">
+      <div class="icono-cat">${arteSVG(acto.categoria, cat.color, 64)}</div>
       <div class="cuerpo">
-        <div class="hora">${hora} · ${cat.nombre}</div>
+        <div class="hora" style="--cat-color:${cat.color}">${hora} · ${cat.nombre}</div>
         <h3>${acto.title}</h3>
         <div class="meta">${acto.location ? `<span>${acto.location}</span>` : ''}</div>
       </div>

@@ -11,28 +11,38 @@
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <header class="app-bar">
-    <div class="marca"><span class="punto"></span> <span id="marca-texto">San Lorenzo 2027</span></div>
-    <div class="acciones">
-      <button id="btn-buscar" aria-label="Buscar"></button>
-      <button id="btn-noti" aria-label="Notificaciones"></button>
-    </div>
-  </header>
-
   <main id="app">
     <!-- Esqueleto estático: se ve antes de que cargue ningún JavaScript,
          para que con mala cobertura (muy habitual en la fiesta) no se
          quede la pantalla en blanco ni en un simple "Cargando…". En
-         cuanto arranca app.js, se sustituye por el contenido real. -->
-    <div class="skeleton" style="height:84px;border-radius:var(--r-lg,20px);margin-bottom:14px;background:var(--piedra,#D4DBD2)"></div>
-    <div class="stats-fila">
-      <div class="stat-card skeleton" style="height:92px"></div>
-      <div class="stat-card skeleton" style="height:92px"></div>
+         cuanto arranca app.js, se sustituye por el contenido real. Las
+         formas imitan la cabecera + titular + buscador + tarjeta
+         destacada de la nueva estética, no la barra verde antigua. -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="skeleton" style="width:42px;height:42px;border-radius:50%"></div>
+        <div>
+          <div class="skeleton-linea" style="width:90px;height:8px;margin-bottom:6px"></div>
+          <div class="skeleton-linea" style="width:120px;height:12px"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <div class="skeleton" style="width:42px;height:42px;border-radius:50%"></div>
+        <div class="skeleton" style="width:42px;height:42px;border-radius:50%"></div>
+      </div>
     </div>
+    <div class="skeleton-linea" style="width:80%;height:22px;margin-bottom:18px"></div>
+    <div class="skeleton" style="height:46px;border-radius:999px;margin-bottom:16px"></div>
+    <div style="display:flex;gap:8px;margin-bottom:22px">
+      <div class="skeleton" style="width:64px;height:34px;border-radius:999px"></div>
+      <div class="skeleton" style="width:64px;height:34px;border-radius:999px"></div>
+      <div class="skeleton" style="width:64px;height:34px;border-radius:999px"></div>
+    </div>
+    <div class="skeleton" style="height:280px;border-radius:var(--r-lg,22px);margin-bottom:16px"></div>
     <div class="fila-acto skeleton">
       <div class="icono-cat skeleton-bloque" style="background:var(--piedra,#D4DBD2)"></div>
       <div class="cuerpo">
@@ -43,7 +53,7 @@
     </div>
   </main>
 
-  <nav class="bottom-nav" id="nav"></nav>
+  <nav class="pill-nav" id="nav"></nav>
 
   <script>
     // Si se abre el archivo con doble clic (file://) el navegador bloquea

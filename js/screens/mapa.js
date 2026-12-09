@@ -1,5 +1,6 @@
 import { fetchActos, fetchPenas } from '../data.js';
 import { CATEGORIAS, categoria } from '../categorias.js';
+import { cabeceraHTML, conectarCabecera, titular } from '../encabezados.js';
 
 const HUESCA = [42.1401, -0.4089];
 let leafletCargado = false;
@@ -27,21 +28,26 @@ function cargarLeaflet() {
 }
 
 export async function render(root) {
-  root.innerHTML = `<p class="estado-vacio">Cargando el mapa…</p>`;
+  root.innerHTML = `${cabeceraHTML({ eyebrow: 'San Lorenzo 2027', nombre: 'Mapa' })}<p class="estado-vacio">Cargando el mapa…</p>`;
+  conectarCabecera(root);
   const [cargado, actos, penas] = await Promise.all([cargarLeaflet(), fetchActos(), fetchPenas()]);
 
   if (!cargado || !window.L) {
     root.innerHTML = `
-      <div class="titulo-pantalla">Mapa</div>
+      ${cabeceraHTML({ eyebrow: 'San Lorenzo 2027', nombre: 'Mapa' })}
+      ${titular('Todo San Lorenzo,', 'en el mapa')}
       <p class="estado-vacio">No se ha podido cargar el mapa (sin conexión o red restringida). Vuelve a intentarlo cuando tengas internet.</p>`;
+    conectarCabecera(root);
     return;
   }
 
   root.innerHTML = `
-    <div class="titulo-pantalla">Mapa</div>
+    ${cabeceraHTML({ eyebrow: 'San Lorenzo 2027', nombre: 'Mapa' })}
+    ${titular('Todo San Lorenzo,', 'en el mapa')}
     <p class="subtitulo-pantalla">Actos y servicios geolocalizados</p>
     <div id="mapa-lienzo"></div>
     <div class="leyenda-mapa" id="leyenda"></div>`;
+  conectarCabecera(root);
   // Leaflet necesita que el contenedor exista en el DOM antes de iniciarse
   const mapa = L.map('mapa-lienzo').setView(HUESCA, 15);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {

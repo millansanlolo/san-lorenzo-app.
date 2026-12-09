@@ -36,6 +36,23 @@ Y abre `http://localhost:8000` en el móvil o el navegador.
 3. Recarga la página — en cuanto `config.js` tenga tus valores reales,
    la app deja de usar los datos de muestra y lee de Supabase.
 
+## Estética
+
+La interfaz sigue una referencia visual minimalista de tipo "app de
+producto" (cabecera personalizada con avatar + saludo, titular con una
+palabra en cursiva serif — Fraunces —, chips de filtro planos, navegación
+inferior como píldora flotante oscura). Como no hay fotos reales del
+festival que se puedan usar con garantías de derechos, cada acto se
+representa con una ilustración propia: un degradado del color de su
+categoría + un motivo de marca (laurel, nota musical, cuernos, confeti…)
+generado en `js/arte.js` — el color sigue siendo lo que distingue la
+categoría de un vistazo, el motivo es solo textura añadida. El acto más
+relevante de cada lista (p. ej. "Lo siguiente" en Hoy) se muestra como
+tarjeta grande con esa ilustración a pantalla completa; el resto, en
+filas compactas con una miniatura de 58×58. La cabecera de las cinco
+pestañas principales se pinta con `js/encabezados.js`, en vez de la
+antigua barra superior fija.
+
 ## Qué hay ya
 
 Cinco pestañas fijas abajo, patrón estándar de app de evento:
@@ -93,7 +110,7 @@ Cinco pestañas fijas abajo, patrón estándar de app de evento:
 
 ```
 san_lorenzo_pwa/
-  index.html            # esqueleto de la app + barra superior/navegación
+  index.html            # esqueleto de la app + navegación (píldora flotante)
   manifest.json         # metadatos de instalación (PWA)
   service-worker.js     # caché para abrir sin conexión
   css/styles.css        # paleta, tipografía y patrones de interfaz
@@ -105,6 +122,8 @@ san_lorenzo_pwa/
     sample-data.js       # datos de muestra de 2027 (ficticios)
     data-2026.js         # archivo histórico real de 2026 (no es 2027)
     icons.js             # set de iconos de línea propio (sin emojis)
+    arte.js               # ilustraciones (degradado + motivo) por categoría
+    encabezados.js        # cabecera personalizada de las pestañas principales
     categorias.js        # color + icono por categoría (app principal)
     categorias-2026.js   # color + icono por categoría (archivo 2026)
     screens/              # una pantalla por pestaña + secundarias (Más)

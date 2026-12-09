@@ -2,6 +2,7 @@ import { fetchActos, fetchPenas } from '../data.js';
 import { icon } from '../icons.js';
 import { categoria } from '../categorias.js';
 import { categoria2026 } from '../categorias-2026.js';
+import { arteSVG } from '../arte.js';
 import { PRELAURENTIS_2026, FERIA_TAURINA_2026, DIAS_2026 } from '../data-2026.js';
 import { irADia } from './archivo-2026.js';
 
@@ -102,10 +103,10 @@ function filaActo(a) {
   const dia = new Date(a.start_time).toLocaleDateString('es-ES', { day: '2-digit', month: 'short' });
   const cat = categoria(a.categoria);
   return `
-    <div class="fila-acto" style="--cat-color:${cat.color}">
-      <div class="icono-cat">${icon(cat.icono, { size: 20 })}</div>
+    <div class="fila-acto">
+      <div class="icono-cat">${arteSVG(a.categoria, cat.color, 64)}</div>
       <div class="cuerpo">
-        <div class="hora">${dia} · ${hora}</div>
+        <div class="hora" style="--cat-color:${cat.color}">${dia} · ${hora}</div>
         <h3>${a.title}</h3>
         <div class="meta">${a.location ? `<span>${a.location}</span>` : ''}</div>
       </div>
@@ -123,10 +124,10 @@ function filaPena(p) {
 function filaHito2026(hi) {
   const cat = categoria2026(hi.categoria);
   return `
-    <div class="fila-acto" style="--cat-color:${cat.color};cursor:pointer" data-ir-dia="${hi.fecha}">
-      <div class="icono-cat">${icon(cat.icono, { size: 20 })}</div>
+    <div class="fila-acto" style="cursor:pointer" data-ir-dia="${hi.fecha}">
+      <div class="icono-cat">${arteSVG(hi.categoria, cat.color, 64)}</div>
       <div class="cuerpo">
-        <div class="hora">${hi.fecha} ago · ${hi.hora} · ${cat.nombre}</div>
+        <div class="hora" style="--cat-color:${cat.color}">${hi.fecha} ago · ${hi.hora} · ${cat.nombre}</div>
         <h3 style="white-space:normal">${hi.texto}</h3>
         <div class="meta" style="white-space:normal">
           ${hi.estado === 'suspendido' ? `<span class="badge suspendido">suspendido</span>` : ''}

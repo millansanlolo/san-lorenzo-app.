@@ -14,13 +14,13 @@
 
   --font-text: 'Inter', system-ui, sans-serif;
   --font-mono: 'DejaVu Sans Mono', 'Courier New', monospace;
+  --font-script: 'Fraunces', serif;
 
-  --r-lg: 20px;
-  --r-md: 16px;
-  --r-sm: 12px;
+  --r-lg: 22px;
+  --r-md: 18px;
+  --r-sm: 14px;
   --r-pill: 999px;
-  --app-bar-height: 56px;
-  --nav-height: 64px;
+  --nav-height: 62px;
 }
 
 * { box-sizing: border-box; }
@@ -35,8 +35,7 @@ html, body {
 }
 
 body {
-  padding-top: calc(var(--app-bar-height) + env(safe-area-inset-top, 0px));
-  padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(var(--nav-height) + 34px + env(safe-area-inset-bottom, 0px));
 }
 
 a { color: var(--verde-laurentino); }
@@ -44,77 +43,96 @@ a { color: var(--verde-laurentino); }
 button { touch-action: manipulation; }
 
 main#app {
-  padding: 14px 16px 20px;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 20px;
   max-width: 720px;
   margin: 0 auto;
 }
 
-/* ---------- Barra superior (estándar: título + buscador + notificaciones) ---------- */
-.app-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: calc(var(--app-bar-height) + env(safe-area-inset-top, 0px));
-  padding-top: env(safe-area-inset-top, 0px);
-  background: var(--verde-laurentino);
-  color: var(--blanco);
+/* ---------- Cabecera personalizada (reemplaza la antigua barra fija) ---------- */
+.cabecera {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-left: 18px;
-  padding-right: 10px;
-  z-index: 20;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+  margin-bottom: 18px;
 }
 
-.app-bar .marca {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 800;
-  font-size: 1.05rem;
-  letter-spacing: -0.01em;
-}
+.perfil { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
-.app-bar .marca .punto {
-  width: 8px;
-  height: 8px;
+.avatar {
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: var(--albahaca);
-}
-
-.app-bar .acciones {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-
-.app-bar button {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: none;
-  background: none;
-  color: var(--blanco);
+  background: var(--verde-laurentino);
+  color: var(--albahaca);
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  position: relative;
+  flex-shrink: 0;
 }
 
-.app-bar button:active { background: rgba(255, 255, 255, 0.14); }
+.saludo { min-width: 0; }
+.saludo .eyebrow {
+  font-size: 0.66rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--gris-texto);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.saludo .nombre {
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--carbon);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
-.app-bar .punto-noti {
+.acciones-cab { display: flex; gap: 8px; flex-shrink: 0; }
+
+.btn-circular {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--blanco);
+  border: 1px solid var(--piedra);
+  color: var(--carbon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.punto-noti-cab {
   position: absolute;
-  top: 8px;
+  top: 7px;
   right: 8px;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--albahaca);
-  border: 1.5px solid var(--verde-laurentino);
+  border: 1.5px solid var(--blanco);
+}
+
+/* ---------- Titular mixto (tipografía de la nueva estética) ---------- */
+h1.titular {
+  font-size: 1.68rem;
+  line-height: 1.16;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--carbon);
+  margin: 2px 0 16px;
+}
+
+h1.titular .script {
+  font-family: var(--font-script);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--verde-laurentino);
 }
 
 /* ---------- Encabezado de pantalla (con botón volver opcional) ---------- */
@@ -177,88 +195,12 @@ main#app {
 
 .buscador input::placeholder { color: #8a948b; }
 
-/* ---------- CTA hero ---------- */
-.cta-hero {
-  background: linear-gradient(135deg, var(--verde-laurentino), #0e6b47);
-  border-radius: var(--r-lg);
-  padding: 20px 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-  border: none;
-  width: 100%;
-  cursor: pointer;
-  text-align: left;
-  font-family: var(--font-text);
-  color: var(--blanco);
-}
+.buscador.es-atajo { cursor: pointer; }
+.buscador .marcador-texto { flex: 1; color: #8a948b; font-size: 0.92rem; }
 
-.cta-hero .texto h2 {
-  margin: 0 0 4px;
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-}
-
-.cta-hero .texto p {
-  margin: 0;
-  font-size: 0.85rem;
-  opacity: 0.85;
-}
-
-.cta-hero .flecha-circulo {
-  background: var(--albahaca);
-  color: var(--carbon);
-  border-radius: 50%;
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-/* ---------- Fila de estadísticas ---------- */
-.stats-fila {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 22px;
-}
-
-.stat-card {
-  border-radius: var(--r-md);
-  padding: 16px;
-  min-height: 92px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: var(--blanco);
-  border: 1px solid var(--piedra);
-}
-
-.stat-card.acento { border: none; background: var(--albahaca); color: var(--carbon); }
-
-.stat-card .numero {
-  font-size: 1.7rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  color: var(--verde-laurentino);
-}
-
-.stat-card.acento .numero { color: var(--carbon); }
-.stat-card .numero .sub { font-size: 1rem; opacity: 0.6; font-weight: 700; }
-
-.stat-card .etiqueta {
-  font-size: 0.8rem;
-  margin-top: 8px;
-  color: var(--gris-texto);
-}
-
-.stat-card.acento .etiqueta { color: #2c3a26; }
+/* ---------- Fila de búsqueda con botón de filtro (solo Hoy) ---------- */
+.fila-busqueda { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.fila-busqueda .buscador { flex: 1; margin-bottom: 0; }
 
 /* ---------- Secciones ---------- */
 .seccion-titulo {
@@ -299,10 +241,9 @@ main#app {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 14px 8px 10px;
+  padding: 9px 16px;
   border-radius: var(--r-pill);
-  border: 1.5px solid var(--piedra);
+  border: 1px solid var(--piedra);
   background: var(--blanco);
   cursor: pointer;
   font-family: var(--font-text);
@@ -311,22 +252,13 @@ main#app {
   color: var(--carbon);
 }
 
-.chip-filtro .punto {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
 .chip-filtro.activo {
-  background: var(--chip-color, var(--verde-laurentino));
-  border-color: var(--chip-color, var(--verde-laurentino));
+  background: var(--carbon);
+  border-color: var(--carbon);
   color: var(--blanco);
 }
 
-.chip-filtro.activo .punto { background: var(--blanco) !important; }
-
-/* ---------- Filas de lista (patrón estándar: icono + texto + chevron/acción) ---------- */
+/* ---------- Filas de lista compactas — miniatura ilustrada + texto ---------- */
 .fila-acto {
   display: flex;
   align-items: center;
@@ -334,20 +266,18 @@ main#app {
   background: var(--blanco);
   border: 1px solid var(--piedra);
   border-radius: var(--r-md);
-  padding: 12px 12px;
+  padding: 10px;
   margin-bottom: 10px;
 }
 
 .fila-acto .icono-cat {
-  width: 44px;
-  height: 44px;
+  width: 58px;
+  height: 58px;
   border-radius: var(--r-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   flex-shrink: 0;
-  color: var(--blanco);
-  background: var(--cat-color, var(--verde-laurentino));
+  overflow: hidden;
+  position: relative;
+  background: var(--piedra);
 }
 
 .fila-acto .cuerpo { flex: 1; min-width: 0; }
@@ -501,7 +431,7 @@ main#app {
 }
 
 .dias-semana button.active {
-  background: var(--verde-laurentino);
+  background: var(--carbon);
   color: var(--papel-marfil);
 }
 
@@ -545,51 +475,48 @@ main#app {
   border-radius: 50%;
 }
 
-/* ---------- Navegación inferior (barra estándar de 5 pestañas) ---------- */
-nav.bottom-nav {
+/* ---------- Navegación inferior (píldora flotante) ---------- */
+nav.pill-nav {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-  background: var(--blanco);
-  border-top: 1px solid var(--piedra);
+  left: 20px;
+  right: 20px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  max-width: 680px;
+  margin: 0 auto;
+  height: var(--nav-height);
+  background: var(--carbon);
+  border-radius: var(--r-pill);
   display: flex;
-  align-items: stretch;
+  align-items: center;
+  justify-content: space-around;
+  box-shadow: 0 14px 30px rgba(10, 20, 14, 0.35);
   z-index: 10;
 }
 
-nav.bottom-nav button {
-  flex: 1;
-  height: 100%;
+nav.pill-nav button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   border: none;
   background: none;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
   font-family: var(--font-text);
-  font-size: 0.66rem;
-  font-weight: 600;
-  color: #9aa79b;
+  color: #8fa08f;
   cursor: pointer;
-  position: relative;
 }
 
-nav.bottom-nav button.active { color: var(--verde-laurentino); }
+nav.pill-nav button.active {
+  background: var(--albahaca);
+  color: var(--carbon);
+}
 
-nav.bottom-nav button.active::before {
-  content: '';
+nav.pill-nav button span.etiqueta-oculta {
   position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 28px;
-  height: 3px;
-  border-radius: 0 0 4px 4px;
-  background: var(--verde-laurentino);
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
 }
 
 /* ---------- Grid de accesos (pantalla "Más") ---------- */
@@ -633,26 +560,134 @@ nav.bottom-nav button.active::before {
   .chip-filtro:hover, .acceso-mas:hover, .fila-enlace:hover { border-color: #b9c3b6; }
 }
 
-.cta-hero:active,
 .chip-filtro:active,
 .acceso-mas:active,
 .fila-enlace:active,
 .accion-lateral:active,
 .btn-volver:active,
+.btn-circular:active,
+.tarjeta-hero .fav:active,
+.tarjeta-hero .siguiente:active,
 [data-ir-dia]:active,
 [data-ir-archivo]:active,
-nav.bottom-nav button:active,
+nav.pill-nav button:active,
 .dias-semana button:active,
-.app-bar button:active {
+.buscador.es-atajo:active {
   transform: scale(0.96);
 }
 
-.cta-hero, .chip-filtro, .acceso-mas, .fila-enlace, .accion-lateral, .btn-volver,
-nav.bottom-nav button, .dias-semana button {
+.chip-filtro, .acceso-mas, .fila-enlace, .accion-lateral, .btn-volver, .btn-circular,
+.tarjeta-hero .fav, .tarjeta-hero .siguiente,
+nav.pill-nav button, .dias-semana button, .buscador.es-atajo {
   transition: transform 0.1s ease;
 }
 
 [data-ir-dia], [data-ir-archivo] { transition: transform 0.1s ease; }
+
+/* ---------- Tarjeta destacada (el acto más relevante de una lista) ---------- */
+.tarjeta-hero {
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  height: 280px;
+  margin-bottom: 16px;
+  color: var(--blanco);
+}
+
+.tarjeta-hero .arte { position: absolute; inset: 0; }
+
+.tarjeta-hero .capa {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(185deg, rgba(12, 86, 58, 0) 35%, rgba(10, 20, 14, 0.82) 100%);
+}
+
+.tarjeta-hero .etiqueta {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+  padding: 6px 12px 6px 8px;
+  border-radius: var(--r-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tarjeta-hero .etiqueta .punto-ico {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tarjeta-hero .fav {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--blanco);
+}
+
+.tarjeta-hero .info {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tarjeta-hero .info h3 {
+  margin: 0 0 4px;
+  font-size: 1.22rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.tarjeta-hero .info p {
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.tarjeta-hero .hora-grande {
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-family: var(--font-script);
+  font-style: italic;
+}
+
+.tarjeta-hero .siguiente {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: var(--albahaca);
+  color: var(--carbon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
 
 /* ---------- Esqueletos de carga ---------- */
 .skeleton, .skeleton-linea, .skeleton-bloque {

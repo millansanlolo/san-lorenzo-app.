@@ -1,5 +1,6 @@
 import { icon } from '../icons.js';
 import { categoria2026 } from '../categorias-2026.js';
+import { arteSVG } from '../arte.js';
 import { PRELAURENTIS_2026, FERIA_TAURINA_2026, ESCENARIOS_2026, DIAS_2026 } from '../data-2026.js';
 
 const LETRAS = { '09': 'L', '10': 'M', '11': 'X', '12': 'J', '13': 'V', '14': 'S', '15': 'D' };
@@ -79,10 +80,10 @@ function vistaDias() {
 function filaHito(hito) {
   const cat = categoria2026(hito.categoria);
   return `
-    <div class="fila-acto" style="--cat-color:${cat.color}">
-      <div class="icono-cat">${icon(cat.icono, { size: 20 })}</div>
+    <div class="fila-acto">
+      <div class="icono-cat">${arteSVG(hito.categoria, cat.color, 64)}</div>
       <div class="cuerpo">
-        <div class="hora">${hito.hora} · ${cat.nombre}</div>
+        <div class="hora" style="--cat-color:${cat.color}">${hito.hora} · ${cat.nombre}</div>
         <h3 style="white-space:normal">${hito.texto}</h3>
         <div class="meta" style="white-space:normal">
           ${hito.estado === 'suspendido' ? `<span class="badge suspendido">suspendido</span>` : ''}

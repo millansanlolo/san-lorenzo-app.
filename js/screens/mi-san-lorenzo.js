@@ -1,19 +1,24 @@
 import { fetchActos, getFavoritos, toggleFavorito } from '../data.js';
 import { icon } from '../icons.js';
 import { categoria } from '../categorias.js';
+import { arteSVG } from '../arte.js';
 import { skeletonFilas } from '../skeleton.js';
+import { cabeceraHTML, conectarCabecera, titular } from '../encabezados.js';
 
 export async function render(root) {
   root.innerHTML = `
-    <div class="titulo-pantalla">Guardado</div>
+    ${cabeceraHTML({ eyebrow: 'San Lorenzo 2027', nombre: 'Guardado' })}
+    ${titular('Tu', 'San Lorenzo', 'guardado')}
     <p class="subtitulo-pantalla">Tu itinerario, guardado en este móvil — sin cuenta</p>
     ${skeletonFilas(2)}
   `;
+  conectarCabecera(root);
   const [actos, favoritos] = [await fetchActos(), getFavoritos()];
   const mios = actos.filter((a) => favoritos.includes(a.id)).sort((a, b) => new Date(a.start_time) - new Date(b.start_time));
 
   root.innerHTML = `
-    <div class="titulo-pantalla">Guardado</div>
+    ${cabeceraHTML({ eyebrow: 'San Lorenzo 2027', nombre: 'Guardado' })}
+    ${titular('Tu', 'San Lorenzo', 'guardado')}
     <p class="subtitulo-pantalla">Tu itinerario, guardado en este móvil — sin cuenta</p>
     ${
       mios.length
@@ -21,6 +26,7 @@ export async function render(root) {
         : `<p class="estado-vacio">Todavía no has guardado nada. Toca la estrella en cualquier acto de Hoy o Semana.</p>`
     }
   `;
+  conectarCabecera(root);
 
   root.querySelectorAll('[data-quitar]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -35,10 +41,10 @@ function tarjeta(acto) {
   const dia = new Date(acto.start_time).toLocaleDateString('es-ES', { day: '2-digit', month: 'short' });
   const cat = categoria(acto.categoria);
   return `
-    <div class="fila-acto" style="--cat-color:${cat.color}">
-      <div class="icono-cat">${icon(cat.icono, { size: 20 })}</div>
+    <div class="fila-acto">
+      <div class="icono-cat">${arteSVG(acto.categoria, cat.color, 64)}</div>
       <div class="cuerpo">
-        <div class="hora">${dia} · ${hora}</div>
+        <div class="hora" style="--cat-color:${cat.color}">${dia} · ${hora}</div>
         <h3>${acto.title}</h3>
         <div class="meta">${acto.location ? `<span>${acto.location}</span>` : ''}</div>
       </div>

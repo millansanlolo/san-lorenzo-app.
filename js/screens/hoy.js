@@ -1,7 +1,9 @@
 import { fetchActos, getFavoritos, toggleFavorito } from '../data.js';
 import { icon } from '../icons.js';
 import { CATEGORIAS, categoria } from '../categorias.js';
+import { arteSVG } from '../arte.js';
 import { skeletonFilas } from '../skeleton.js';
+import { cabeceraHTML, conectarCabecera, titular } from '../encabezados.js';
 
 let filtro = null;
 
@@ -20,23 +22,34 @@ function infoFiestas() {
   return { enFiestas: false, diasRestantes: Math.ceil((inicio - ahora) / 86400000) };
 }
 
+function saludoSegunHora() {
+  const h = new Date().getHours();
+  if (h < 6) return 'Buenas noches';
+  if (h < 13) return 'Buenos días';
+  if (h < 20) return 'Buenas tardes';
+  return 'Buenas noches';
+}
+
 export async function render(root) {
   root.innerHTML = `
-    <div class="skeleton" style="height:84px;border-radius:var(--r-lg);margin-bottom:14px;background:var(--piedra)"></div>
-    <div class="stats-fila">
-      <div class="stat-card skeleton" style="height:92px"></div>
-      <div class="stat-card skeleton" style="height:92px"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="skeleton" style="width:42px;height:42px;border-radius:50%"></div>
+        <div><div class="skeleton-linea" style="width:90px;height:8px;margin-bottom:6px"></div><div class="skeleton-linea" style="width:120px;height:12px"></div></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <div class="skeleton" style="width:42px;height:42px;border-radius:50%"></div>
+        <div class="skeleton" style="width:42px;height:42px;border-radius:50%"></div>
+      </div>
     </div>
+    <div class="skeleton-linea" style="width:80%;height:22px;margin-bottom:18px"></div>
+    <div class="skeleton" style="height:46px;border-radius:999px;margin-bottom:16px"></div>
     ${skeletonFilas(4)}
   `;
   const actos = await fetchActos();
   const favoritos = getFavoritos();
   const ahora = new Date();
   const fiestas = infoFiestas();
-
-  const actosHoy = fiestas.enFiestas
-    ? actos.filter((a) => new Date(a.start_time).toDateString() === ahora.toDateString())
-    : actos;
 
   const filtrados = filtro ? actos.filter((a) => a.categoria === filtro) : actos;
   const siguiente = filtrados.find((a) => new Date(a.start_time) >= ahora) || filtrados[0];
@@ -48,43 +61,32 @@ export async function render(root) {
   const resto = filtrados.filter((a) => a.id !== siguiente?.id && !simultaneos.includes(a)).slice(0, 12);
 
   root.innerHTML = `
-    <button class="cta-hero" id="cta-ver-programa">
-      <div class="texto">
-        <h2>Ver programa completo</h2>
-        <p>${actosHoy.length} actos ${fiestas.enFiestas ? 'hoy' : 'en el programa'} en Huesca</p>
-      </div>
-      <span class="flecha-circulo">${icon('flecha', { size: 20 })}</span>
-    </button>
+    ${cabeceraHTML({
+      eyebrow: fiestas.enFiestas ? `Día ${fiestas.dia} de 7 · San Lorenzo 2027` : `Faltan ${fiestas.diasRestantes} días`,
+      nombre: saludoSegunHora(),
+    })}
 
-    <div class="stats-fila">
-      <div class="stat-card acento">
-        <div class="numero">${fiestas.enFiestas ? `${fiestas.dia}<span class="sub">/7</span>` : fiestas.diasRestantes}</div>
-        <div class="etiqueta">${fiestas.enFiestas ? 'Día de fiestas' : 'Días para San Lorenzo'}</div>
-      </div>
-      <div class="stat-card">
-        <div class="numero">${favoritos.length}</div>
-        <div class="etiqueta">Actos guardados</div>
-      </div>
+    ${titular('Encuentra tu', 'San Lorenzo', 'de hoy')}
+
+    <div class="buscador es-atajo" id="ir-buscar" role="button" tabindex="0">
+      ${icon('lupa', { size: 18 })}
+      <span class="marcador-texto">Buscar actos, peñas, 2026…</span>
     </div>
 
-    <div class="seccion-titulo">Explora por tipo</div>
     <div class="filtros-scroll" id="explora"></div>
 
     <div id="lista-actos">
-      ${siguiente ? bloque('Lo siguiente', [siguiente], favoritos) : `<p class="estado-vacio">No hay actos para este filtro.</p>`}
-      ${simultaneos.length ? bloque('A la vez', simultaneos, favoritos) : ''}
-      ${resto.length ? bloque('Resto del día', resto, favoritos) : ''}
+      ${siguiente ? bloqueHero(siguiente, favoritos) : `<p class="estado-vacio">No hay actos para este filtro.</p>`}
+      ${simultaneos.length ? bloqueMini('A la vez', simultaneos, favoritos) : ''}
+      ${resto.length ? bloqueMini('Resto del día', resto, favoritos) : ''}
     </div>
   `;
 
+  conectarCabecera(root);
+
   const explora = root.querySelector('#explora');
   explora.innerHTML = CATEGORIAS.filter((c) => c.id !== 'otro')
-    .map(
-      (c) => `
-      <button class="chip-filtro ${filtro === c.id ? 'activo' : ''}" data-cat="${c.id}" style="--chip-color:${c.color}">
-        <span class="punto" style="background:${c.color}"></span>${c.nombre}
-      </button>`
-    )
+    .map((c) => `<button class="chip-filtro ${filtro === c.id ? 'activo' : ''}" data-cat="${c.id}">${c.nombre}</button>`)
     .join('');
   explora.querySelectorAll('[data-cat]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -93,9 +95,10 @@ export async function render(root) {
     });
   });
 
-  root.querySelector('#cta-ver-programa').addEventListener('click', () => {
-    location.hash = '#semana';
-  });
+  root.querySelector('#ir-buscar').addEventListener('click', () => { location.hash = '#buscar'; });
+
+  const irSemana = root.querySelector('#ir-semana');
+  if (irSemana) irSemana.addEventListener('click', () => { location.hash = '#semana'; });
 
   root.querySelectorAll('[data-fav]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
@@ -106,23 +109,53 @@ export async function render(root) {
   });
 }
 
-function bloque(titulo, actos, favoritos) {
-  if (!actos.length) return '';
+function bloqueHero(acto, favoritos) {
   return `
-    <div class="seccion-titulo" style="font-size:0.95rem;margin-top:18px">${titulo}</div>
-    ${actos.map((a) => tarjeta(a, favoritos.includes(a.id))).join('')}
+    <div class="seccion-titulo" style="margin-bottom:12px">Lo siguiente</div>
+    ${tarjetaHero(acto, favoritos.includes(acto.id))}
   `;
 }
 
-function tarjeta(acto, esFavorito) {
+function bloqueMini(titulo, actos, favoritos) {
+  if (!actos.length) return '';
+  return `
+    <div class="seccion-titulo" style="font-size:0.95rem;margin-top:18px">${titulo}</div>
+    ${actos.map((a) => filaMini(a, favoritos.includes(a.id))).join('')}
+  `;
+}
+
+function tarjetaHero(acto, esFavorito) {
+  const hora = new Date(acto.start_time).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+  const cat = categoria(acto.categoria);
+  return `
+    <div class="tarjeta-hero">
+      <div class="arte">${arteSVG(acto.categoria, cat.color, 390)}</div>
+      <div class="capa"></div>
+      <div class="etiqueta"><span class="punto-ico">${icon(cat.icono, { size: 11 })}</span>${cat.nombre}</div>
+      <button class="fav" data-fav="${acto.id}" aria-label="Guardar">${icon('estrella', { size: 17, relleno: esFavorito })}</button>
+      <div class="info">
+        <div>
+          <h3>${acto.title}</h3>
+          <p>${acto.location || ''}</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="hora-grande">${hora}</div>
+          <button class="siguiente" id="ir-semana" aria-label="Ver programa completo">${icon('flecha', { size: 16 })}</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function filaMini(acto, esFavorito) {
   const hora = new Date(acto.start_time).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
   const estado = acto.estado || 'pendiente';
   const cat = categoria(acto.categoria);
   return `
-    <div class="fila-acto" style="--cat-color:${cat.color}">
-      <div class="icono-cat">${icon(cat.icono, { size: 20 })}</div>
+    <div class="fila-acto">
+      <div class="icono-cat">${arteSVG(acto.categoria, cat.color, 64)}</div>
       <div class="cuerpo">
-        <div class="hora">${hora} · ${cat.nombre}</div>
+        <div class="hora" style="--cat-color:${cat.color}">${hora} · ${cat.nombre}</div>
         <h3>${acto.title}</h3>
         <div class="meta">
           ${estado !== 'pendiente' ? `<span class="badge ${estado}">${estado}</span>` : ''}
