@@ -1,27 +1,30 @@
 import { fetchActos, getFavoritos, toggleFavorito } from '../data.js';
 import { icon } from '../icons.js';
-import { categoria } from '../categorias.js';
+import { categoria2026 as categoria } from '../categorias-2026.js';
 import { arteSVG } from '../arte.js';
 import { skeletonFilas } from '../skeleton.js';
 import { cabeceraHTML, conectarCabecera, titular } from '../encabezados.js';
+import { DIAS_2026 } from '../data-2026.js';
 
 const DIAS = ['09', '10', '11', '12', '13', '14', '15'];
 const LETRAS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
-const NOMBRES = {
-  '09': 'Almuerzo laurentino y chupinazo',
-  '10': 'Día grande',
-  '11': 'Fiesta del Comercio',
-  '12': 'Parques y actividad infantil',
-  '13': 'Pasacalles y vaquillas',
-  '14': 'Barrios',
-  '15': 'Despedida al Santo',
-};
+// Título real de cada día, tal y como venía en el programa oficial de
+// 2026 — se deriva de los datos en vez de repetirlo a mano para que no
+// pueda quedar desincronizado.
+const NOMBRES = Object.fromEntries(DIAS_2026.map((d) => [d.fecha, d.titulo]));
 
 let diaActivo = '09';
 
+// Permite que el buscador deje la Semana lista en un día concreto antes
+// de navegar aquí (p. ej. al tocar un resultado de un acto de un día
+// distinto al que esté activo).
+export function irADia(fecha) {
+  diaActivo = fecha;
+}
+
 export async function render(root) {
   root.innerHTML = `
-    ${cabeceraHTML({ eyebrow: 'San Lorenzo 2027', nombre: 'Semana' })}
+    ${cabeceraHTML({ eyebrow: 'San Lorenzo 2026', nombre: 'Semana' })}
     ${titular('Tu semana', 'laurentina')}
     <p class="subtitulo-pantalla">9 – 15 de agosto</p>
     ${skeletonFilas(5)}
@@ -30,7 +33,7 @@ export async function render(root) {
   const [actos, favoritos] = [await fetchActos(), getFavoritos()];
 
   root.innerHTML = `
-    ${cabeceraHTML({ eyebrow: 'San Lorenzo 2027', nombre: 'Semana' })}
+    ${cabeceraHTML({ eyebrow: 'San Lorenzo 2026', nombre: 'Semana' })}
     ${titular('Tu semana', 'laurentina')}
     <p class="subtitulo-pantalla">9 – 15 de agosto</p>
     <div class="dias-semana" id="dias"></div>
@@ -58,7 +61,7 @@ export async function render(root) {
     ${
       delDia.length
         ? delDia.map((a) => tarjeta(a, favoritos.includes(a.id))).join('')
-        : `<p class="estado-vacio">Todavía no hay actos cargados para este día. Esto se rellena cuando haya programa confirmado de 2027.</p>`
+        : `<p class="estado-vacio">No hay actos cargados para este día.</p>`
     }
   `;
 

@@ -1,26 +1,11 @@
 import { fetchActos, getFavoritos, toggleFavorito } from '../data.js';
 import { icon } from '../icons.js';
-import { CATEGORIAS, categoria } from '../categorias.js';
+import { CATEGORIAS_2026_LISTA as CATEGORIAS, categoria2026 as categoria } from '../categorias-2026.js';
 import { arteSVG } from '../arte.js';
 import { skeletonFilas } from '../skeleton.js';
 import { cabeceraHTML, conectarCabecera, titular } from '../encabezados.js';
 
 let filtro = null;
-
-function infoFiestas() {
-  const ahora = new Date();
-  const anio = ahora.getFullYear();
-  let inicio = new Date(anio, 7, 9);
-  let fin = new Date(anio, 7, 15, 23, 59, 59);
-  if (ahora > fin) {
-    inicio = new Date(anio + 1, 7, 9);
-    fin = new Date(anio + 1, 7, 15, 23, 59, 59);
-  }
-  if (ahora >= inicio && ahora <= fin) {
-    return { enFiestas: true, dia: Math.floor((ahora - inicio) / 86400000) + 1 };
-  }
-  return { enFiestas: false, diasRestantes: Math.ceil((inicio - ahora) / 86400000) };
-}
 
 function saludoSegunHora() {
   const h = new Date().getHours();
@@ -48,11 +33,13 @@ export async function render(root) {
   `;
   const actos = await fetchActos();
   const favoritos = getFavoritos();
-  const ahora = new Date();
-  const fiestas = infoFiestas();
 
   const filtrados = filtro ? actos.filter((a) => a.categoria === filtro) : actos;
-  const siguiente = filtrados.find((a) => new Date(a.start_time) >= ahora) || filtrados[0];
+  // Es el programa ya celebrado de 2026, no uno en marcha: en vez de
+  // buscar "lo que viene ahora mismo" (no tendría sentido, ya pasó todo),
+  // se entra siempre por el primer acto, como punto de partida del
+  // recorrido.
+  const siguiente = filtrados[0];
   const simultaneos = siguiente
     ? filtrados.filter(
         (a) => a.id !== siguiente.id && Math.abs(new Date(a.start_time) - new Date(siguiente.start_time)) < 30 * 60 * 1000
@@ -62,7 +49,7 @@ export async function render(root) {
 
   root.innerHTML = `
     ${cabeceraHTML({
-      eyebrow: fiestas.enFiestas ? `Día ${fiestas.dia} de 7 · San Lorenzo 2027` : `Faltan ${fiestas.diasRestantes} días`,
+      eyebrow: 'San Lorenzo 2026',
       nombre: saludoSegunHora(),
     })}
 
@@ -70,7 +57,7 @@ export async function render(root) {
 
     <div class="buscador es-atajo" id="ir-buscar" role="button" tabindex="0">
       ${icon('lupa', { size: 18 })}
-      <span class="marcador-texto">Buscar actos, peñas, 2026…</span>
+      <span class="marcador-texto">Buscar actos, peñas, lugares…</span>
     </div>
 
     <div class="filtros-scroll" id="explora"></div>

@@ -73,11 +73,12 @@ estructura original como referencia. De ahí sale todo lo demás:
   `ESCENARIOS_2026`, `PRELAURENTIS_2026`) y añade las nuevas secciones:
   pilares del Prelaurentis, mairalesas (barrios y peñas), solemne
   triduo, deportes, cifras destacadas, trofeos y cultura/servicios.
-- **San Lorenzo 2026** (dentro de Más) pasa de 3 a 5 pestañas: Día a día,
-  Antes (Prelaurentis, ahora con pilares y deportes), Mairalesas y
-  Triduo (nueva), Toros y escenarios (con trofeos y el cartel completo
-  de cada escenario), y Cifras y servicios (nueva). Lleva además una
-  imagen de cabecera real (`images/archivo-2026-cabecera.jpg`).
+- **San Lorenzo 2026** (dentro de Más) tiene 4 pestañas: Antes
+  (Prelaurentis, con pilares y deportes), Mairalesas y Triduo, Toros y
+  escenarios (con trofeos y el cartel completo de cada escenario), y
+  Cifras y servicios. El día a día ya no vive aquí — ver la sección
+  siguiente. Lleva además una imagen de cabecera real
+  (`images/archivo-2026-cabecera.jpg`).
 - **Guía cultural** usa ahora las tradiciones reales del paquete (en vez
   de las fichas escritas a mano) y suma una sección nueva, "Un día de
   fiestas, hora a hora". Dos fichas llevan foto real (Danzantes,
@@ -94,35 +95,73 @@ El dato `roadmapBranches` del paquete (ideas de producto, incluida
 monetización) se ha dejado fuera a propósito: no aparece en ningún sitio
 de la interfaz, porque la monetización queda fuera de alcance para 2027.
 
+Sobre la cifra "288 actos" que aparece como destacado en Más → San
+Lorenzo 2026 → Cifras y servicios: es la propia cuenta del programa
+municipal (contando por separado cada salida de charanga, misa o
+ronda), confirmada por el programa oficial completo de 2026 que
+también se usó para revisar estos datos. Ninguna fuente disponible
+desglosa esos 288 uno a uno — el contenido navegable de la app (día a
+día, Prelaurentis, mairalesas, triduo, escenarios, feria taurina y
+palmarés) ya reúne todo lo que sí viene desglosado, bastante más que
+los 88 hitos iniciales.
+
+## San Lorenzo 2026 como vista principal
+
+Hoy, Semana, Mapa, Guardado y Buscar muestran el programa **real** de
+San Lorenzo 2026 como si fuera el día a día actual de la app
+(`js/actos-2026.js` aplana `DIAS_2026` a la misma forma de "acto" que ya
+usaban estas pantallas, para no tener que reescribirlas). Es una
+decisión explícita: antes 2026 vivía solo como archivo dentro de Más:
+ahora es el contenido con el que se navega la app, para poder verla y
+adaptarla con volumen real de cara a 2027.
+
+Como consecuencia:
+
+- Las categorías de toda la app pasan a ser las ~26 de
+  `js/categorias-2026.js` (antes solo las usaba el archivo); el sistema
+  de 10 categorías de `js/categorias.js` se mantiene para el borrador de
+  2027.
+- Hoy ya no tiene una cuenta atrás real ("faltan X días") ni un acto
+  "de ahora mismo" — no tendría sentido sobre una edición ya celebrada —
+  entra siempre por el primer acto del 9 de agosto.
+- El boceto ficticio de 2027 (`js/sample-data.js`, el programa de
+  muestra original de 40 actos) no se ha borrado: vive en **Más →
+  Borrador 2027** (`js/screens/borrador-2027.js`), de solo lectura, como
+  punto de partida para cuando haya que adaptar la fiesta a 2027.
+- El **Mapa** todavía no tiene coordenadas para los actos de 2026 — no
+  quise inventar latitud/longitud de cada plaza sin verificarlas; sigue
+  mostrando el aviso de "sin puntos todavía" hasta que se añadan
+  coordenadas reales.
+
 ## Qué hay ya
 
 Cinco pestañas fijas abajo, patrón estándar de app de evento:
 
-- **Hoy**: lo siguiente que pasa, lo que pasa a la vez, y el resto del
-  día — responde a "qué está pasando ahora" sin tener que repasar el
-  programa entero. Chips de filtro por categoría, cada una con su color
-  (`js/categorias.js`).
-- **Semana**: los siete días (9–15 agosto) con pestañas, cada uno con su
-  carácter (ver el documento de proyecto, sección "Semana laurentina").
+- **Hoy**: el acto con el que arranca el 9 de agosto, lo que pasa a la
+  vez, y el resto del día del programa real de 2026. Chips de filtro por
+  categoría, cada una con su color (`js/categorias-2026.js`).
+- **Semana**: los siete días reales de 2026 (9–15 agosto) con pestañas,
+  cada uno con su titular real (p. ej. "Día Grande de San Lorenzo:
+  Danzantes, Procesión y Fangoria").
 - **Mapa**: OpenStreetMap vía Leaflet (sin API key), centrado en Huesca,
   con marcadores coloreados por categoría para los actos que ya tengan
-  `lat`/`lng`.
+  `lat`/`lng` (todavía ninguno de 2026 — ver más arriba).
 - **Guardado**: favoritos guardados en el propio móvil (`localStorage`)
   — sin necesidad de cuenta, siguiendo el principio de "sin fricción" del
   documento de proyecto.
 - **Más**: agrupa las pantallas secundarias —
-  - **Peñas**: ficha de cada una (qué organiza, fundación, sede).
+  - **Peñas**: ficha de cada una, con identidad/papel/zona real para las
+    seis oficiales.
   - **Información práctica**: transporte, aparcamiento, aseos, primeros
     auxilios y objetos perdidos.
   - **Guía cultural**: fichas breves (pañoleta, peñas, toros, Danzantes,
     Despedida al Santo) para quien no conoce las tradiciones.
-  - **Buscar**: busca a la vez en actos y en peñas.
-  - **San Lorenzo 2026**: archivo histórico con los datos reales de la
-    edición ya celebrada (fuente externa no oficial) — Prelaurentis,
-    feria taurina, escenarios musicales y los 88 hitos día a día. Sirve
-    para ver la app con volumen y variedad real de contenido; **no es**
-    el programa de 2027 (`js/data-2026.js` y `js/categorias-2026.js`,
-    separados a propósito de los datos de 2027).
+  - **Buscar**: busca a la vez en actos, peñas y el resto de 2026
+    (Prelaurentis, feria taurina).
+  - **San Lorenzo 2026**: lo que no es día a día — Prelaurentis,
+    mairalesas y triduo, toros y escenarios, cifras y servicios.
+  - **Borrador 2027**: el programa ficticio de 40 actos con el que
+    arrancó el proyecto, de solo lectura, como referencia de trabajo.
   - **Ajustes**: preferencia de avisos para los actos guardados (todavía
     no manda notificaciones reales, solo guarda la preferencia).
 - Instalable (`manifest.json` + `service-worker.js`): funciona sin
@@ -135,11 +174,14 @@ Cinco pestañas fijas abajo, patrón estándar de app de evento:
    email de Supabase (`supabase.auth.signInWithOtp`) cuando se construya
    la Cuadrilla/check-ins — la consulta del programa nunca debe
    requerirlo.
-2. **Cargar el programa real de 2027** en la tabla `actos`, sustituyendo
-   los datos de muestra. Importante: la guía de 2026 es histórico, no
-   confirmación de 2027 (ver el documento de proyecto).
-3. **Coordenadas de peñas y más actos** para que el Mapa tenga más
-   puntos (añadir `lat`/`lng` donde falte).
+2. **Cargar el programa real de 2027** en la tabla `actos` de Supabase
+   en cuanto esté confirmado — sustituye automáticamente a 2026 en
+   cuanto `js/config.js` tenga las claves reales (ver la sección de
+   Supabase, más arriba). Importante: 2026 es la edición ya celebrada,
+   no confirmación de 2027 (ver el documento de proyecto).
+3. **Coordenadas de los actos y lugares de 2026** para que el Mapa
+   tenga puntos (añadir `lat`/`lng` por lugar en `js/actos-2026.js` o en
+   origen, verificadas — no se han inventado).
 4. **Cuadrilla** (capa social: check-ins voluntarios, plan del día
    compartido) — ver la tabla de priorización del documento; pensada
    para después de tener la base utilitaria funcionando.
@@ -160,13 +202,17 @@ san_lorenzo_pwa/
     config.js           # URL y anon key de Supabase (rellenar)
     supabase-client.js  # cliente Supabase (vía CDN, sin npm)
     data.js             # fetchActos/fetchPenas/fetchPractica + favoritos
-    sample-data.js       # datos de muestra de 2027 (ficticios)
-    data-2026.js         # archivo histórico real de 2026 (no es 2027)
+    sample-data.js       # boceto ficticio de 2027 (Más → Borrador 2027)
+    fuente-2026.js        # JSON del paquete de datos, reexportado como JS
+    data-2026.js         # DIAS_2026 y el resto, derivados de fuente-2026.js
+    actos-2026.js         # DIAS_2026 aplanado a la forma de "acto" de la app
     icons.js             # set de iconos de línea propio (sin emojis)
     arte.js               # ilustraciones (degradado + motivo) por categoría
     encabezados.js        # cabecera personalizada de las pestañas principales
-    categorias.js        # color + icono por categoría (app principal)
-    categorias-2026.js   # color + icono por categoría (archivo 2026)
+    categorias.js        # color + icono por categoría (borrador 2027)
+    categorias-2026.js   # color + icono por categoría (app principal, 2026)
     screens/              # una pantalla por pestaña + secundarias (Más)
+  san-lorenzo-huesca-data/ # paquete de datos original, sin tocar (referencia)
+  images/                 # fotos reales optimizadas (Guía cultural, archivo 2026)
   icons/                  # iconos de instalación (marcador de posición)
 ```

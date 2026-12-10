@@ -37,3 +37,7 @@ export const CATEGORIAS_2026 = {
 export function categoria2026(slug) {
   return CATEGORIAS_2026[slug] || DEFECTO;
 }
+
+// Versión en lista (con el id incluido) para pintar chips de filtro y
+// leyendas, igual que CATEGORIAS en js/categorias.js.
+export const CATEGORIAS_2026_LISTA = Object.entries(CATEGORIAS_2026).map(([id, c]) => ({ id, ...c }));

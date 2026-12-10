@@ -7,7 +7,7 @@ import { cabeceraHTML, conectarCabecera, titular } from '../encabezados.js';
 
 export async function render(root) {
   root.innerHTML = `
-    ${cabeceraHTML({ eyebrow: 'San Lorenzo 2027', nombre: 'Guardado' })}
+    ${cabeceraHTML({ eyebrow: 'San Lorenzo 2026', nombre: 'Guardado' })}
     ${titular('Tu', 'San Lorenzo', 'guardado')}
     <p class="subtitulo-pantalla">Tu itinerario, guardado en este móvil — sin cuenta</p>
     ${skeletonFilas(2)}
@@ -17,7 +17,7 @@ export async function render(root) {
   const mios = actos.filter((a) => favoritos.includes(a.id)).sort((a, b) => new Date(a.start_time) - new Date(b.start_time));
 
   root.innerHTML = `
-    ${cabeceraHTML({ eyebrow: 'San Lorenzo 2027', nombre: 'Guardado' })}
+    ${cabeceraHTML({ eyebrow: 'San Lorenzo 2026', nombre: 'Guardado' })}
     ${titular('Tu', 'San Lorenzo', 'guardado')}
     <p class="subtitulo-pantalla">Tu itinerario, guardado en este móvil — sin cuenta</p>
     ${

@@ -1,5 +1,5 @@
 import { fetchActos, fetchPenas } from '../data.js';
-import { CATEGORIAS, categoria } from '../categorias.js';
+import { CATEGORIAS_2026_LISTA as CATEGORIAS, categoria2026 as categoria } from '../categorias-2026.js';
 import { cabeceraHTML, conectarCabecera, titular } from '../encabezados.js';
 
 const HUESCA = [42.1401, -0.4089];
@@ -28,13 +28,13 @@ function cargarLeaflet() {
 }
 
 export async function render(root) {
-  root.innerHTML = `${cabeceraHTML({ eyebrow: 'San Lorenzo 2027', nombre: 'Mapa' })}<p class="estado-vacio">Cargando el mapa…</p>`;
+  root.innerHTML = `${cabeceraHTML({ eyebrow: 'San Lorenzo 2026', nombre: 'Mapa' })}<p class="estado-vacio">Cargando el mapa…</p>`;
   conectarCabecera(root);
   const [cargado, actos, penas] = await Promise.all([cargarLeaflet(), fetchActos(), fetchPenas()]);
 
   if (!cargado || !window.L) {
     root.innerHTML = `
-      ${cabeceraHTML({ eyebrow: 'San Lorenzo 2027', nombre: 'Mapa' })}
+      ${cabeceraHTML({ eyebrow: 'San Lorenzo 2026', nombre: 'Mapa' })}
       ${titular('Todo San Lorenzo,', 'en el mapa')}
       <p class="estado-vacio">No se ha podido cargar el mapa (sin conexión o red restringida). Vuelve a intentarlo cuando tengas internet.</p>`;
     conectarCabecera(root);
@@ -42,7 +42,7 @@ export async function render(root) {
   }
 
   root.innerHTML = `
-    ${cabeceraHTML({ eyebrow: 'San Lorenzo 2027', nombre: 'Mapa' })}
+    ${cabeceraHTML({ eyebrow: 'San Lorenzo 2026', nombre: 'Mapa' })}
     ${titular('Todo San Lorenzo,', 'en el mapa')}
     <p class="subtitulo-pantalla">Actos y servicios geolocalizados</p>
     <div id="mapa-lienzo"></div>

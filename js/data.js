@@ -1,5 +1,6 @@
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
-import { ACTOS_DEMO, PENAS_DEMO, PRACTICA_DEMO } from './sample-data.js';
+import { PENAS_DEMO, PRACTICA_DEMO } from './sample-data.js';
+import { ACTOS_2026 } from './actos-2026.js';
 
 const CONFIGURADO = !SUPABASE_URL.includes('TU-PROYECTO') && !SUPABASE_ANON_KEY.includes('TU-ANON-KEY');
 
@@ -23,18 +24,22 @@ function getSupabase() {
 
 /** Trae los actos ordenados por hora. Si Supabase no está configurado
  * todavía (config.js con los valores de ejemplo) o no se puede contactar,
- * usa datos de muestra para que la app sea navegable desde el primer
- * momento. */
+ * usa el programa real de San Lorenzo 2026 (ver js/actos-2026.js) para que
+ * la app se vea y se navegue con contenido real desde el primer momento —
+ * y sirva de base concreta sobre la que adaptar el programa de 2027 en
+ * cuanto esté confirmado. El boceto ficticio con el que arrancó el
+ * proyecto no se ha borrado: sigue en js/sample-data.js, visible desde
+ * Más → Borrador 2027. */
 export async function fetchActos() {
   const supabase = await getSupabase();
-  if (!supabase) return [...ACTOS_DEMO].sort(byStart);
+  if (!supabase) return [...ACTOS_2026].sort(byStart);
   const { data, error } = await supabase
     .from('actos')
     .select('*')
     .order('start_time', { ascending: true });
   if (error) {
     console.error('Error cargando actos de Supabase:', error.message);
-    return [...ACTOS_DEMO].sort(byStart);
+    return [...ACTOS_2026].sort(byStart);
   }
   return data;
 }

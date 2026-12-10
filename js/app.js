@@ -18,6 +18,7 @@ const SECUNDARIAS = {
   guia: { modulo: () => import('./screens/guia.js') },
   ajustes: { modulo: () => import('./screens/ajustes.js') },
   archivo2026: { modulo: () => import('./screens/archivo-2026.js') },
+  borrador2027: { modulo: () => import('./screens/borrador-2027.js') },
 };
 
 const TODAS = { ...PESTANAS, ...SECUNDARIAS };
@@ -36,6 +37,7 @@ const TITULOS = {
   guia: 'Guía cultural',
   ajustes: 'Notificaciones',
   archivo2026: 'San Lorenzo 2026',
+  borrador2027: 'Borrador 2027',
 };
 
 const app = document.getElementById('app');
