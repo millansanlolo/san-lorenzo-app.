@@ -53,6 +53,47 @@ filas compactas con una miniatura de 58×58. La cabecera de las cinco
 pestañas principales se pinta con `js/encabezados.js`, en vez de la
 antigua barra superior fija.
 
+## Datos de 2026 (paquete propio en Google AI Studio)
+
+El archivo histórico de 2026 ya no se transcribe a mano: se apoya en
+`san-lorenzo-huesca-data/`, un paquete de datos independiente (JSON +
+tipos + imágenes) generado en Google AI Studio, copiado tal cual dentro
+del repo (`README.md`/`schema.md` propios, sin tocar) para conservar su
+estructura original como referencia. De ahí sale todo lo demás:
+
+- `js/fuente-2026.js` — las tres colecciones del paquete (`guiaGeneral`,
+  `prelaurentis2026`, `edicion2026`) reexportadas como constantes JS, para
+  poder importarlas igual que el resto de módulos (sin `fetch`, cacheables
+  por el service worker). No se edita a mano: si cambia el JSON de
+  origen, se regenera.
+- `js/data-2026.js` — ya no tiene datos sueltos, los deriva de
+  `fuente-2026.js` con unas pocas funciones (slug de categoría sin
+  acentos, orden horario, detección de actos suspendidos…). Mantiene las
+  mismas exportaciones de antes (`DIAS_2026`, `FERIA_TAURINA_2026`,
+  `ESCENARIOS_2026`, `PRELAURENTIS_2026`) y añade las nuevas secciones:
+  pilares del Prelaurentis, mairalesas (barrios y peñas), solemne
+  triduo, deportes, cifras destacadas, trofeos y cultura/servicios.
+- **San Lorenzo 2026** (dentro de Más) pasa de 3 a 5 pestañas: Día a día,
+  Antes (Prelaurentis, ahora con pilares y deportes), Mairalesas y
+  Triduo (nueva), Toros y escenarios (con trofeos y el cartel completo
+  de cada escenario), y Cifras y servicios (nueva). Lleva además una
+  imagen de cabecera real (`images/archivo-2026-cabecera.jpg`).
+- **Guía cultural** usa ahora las tradiciones reales del paquete (en vez
+  de las fichas escritas a mano) y suma una sección nueva, "Un día de
+  fiestas, hora a hora". Dos fichas llevan foto real (Danzantes,
+  chilindrón) — las únicas fotografías de la app hasta ahora; el resto
+  sigue con ilustración propia por no tener derechos sobre más fotos.
+- **Peñas** muestra, para las seis peñas reales que aparecen en el
+  paquete, su identidad, su papel en la fiesta y su zona habitual,
+  además de la ficha que ya había.
+- **Buscar** ignora acentos (p. ej. "chilindron" encuentra
+  "chilindrón"), necesario para que el texto real del paquete se
+  encuentre bien.
+
+El dato `roadmapBranches` del paquete (ideas de producto, incluida
+monetización) se ha dejado fuera a propósito: no aparece en ningún sitio
+de la interfaz, porque la monetización queda fuera de alcance para 2027.
+
 ## Qué hay ya
 
 Cinco pestañas fijas abajo, patrón estándar de app de evento:

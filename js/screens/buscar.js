@@ -13,6 +13,13 @@ const HITOS_2026 = DIAS_2026.flatMap((dia) =>
   dia.hitos.map((hito) => ({ ...hito, fecha: dia.fecha }))
 );
 
+// Búsqueda sin distinguir acentos — con tanto texto real ("chilindrón",
+// "pañoleta", "cofradía"...) es fácil escribir sin tilde y no encontrar
+// nada si la comparación fuera literal.
+function normaliza(s) {
+  return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+}
+
 function encabezado(titulo) {
   return `
     <div class="encabezado-pantalla">
@@ -39,29 +46,29 @@ export async function render(root) {
   const resultados = root.querySelector('#resultados');
 
   input.addEventListener('input', () => {
-    const q = input.value.trim().toLowerCase();
+    const q = normaliza(input.value.trim());
     if (!q) {
       resultados.innerHTML = `<p class="estado-vacio">Escribe para buscar en el programa y las peñas.</p>`;
       return;
     }
     const actosMatch = actos.filter(
       (a) =>
-        a.title.toLowerCase().includes(q) ||
-        (a.location || '').toLowerCase().includes(q) ||
-        categoria(a.categoria).nombre.toLowerCase().includes(q)
+        normaliza(a.title).includes(q) ||
+        normaliza(a.location).includes(q) ||
+        normaliza(categoria(a.categoria).nombre).includes(q)
     );
-    const penasMatch = penas.filter((p) => p.name.toLowerCase().includes(q));
+    const penasMatch = penas.filter((p) => normaliza(p.name).includes(q));
     const hitosMatch = HITOS_2026.filter(
       (hi) =>
-        hi.texto.toLowerCase().includes(q) ||
-        (hi.lugar || '').toLowerCase().includes(q) ||
-        categoria2026(hi.categoria).nombre.toLowerCase().includes(q)
+        normaliza(hi.texto).includes(q) ||
+        normaliza(hi.lugar).includes(q) ||
+        normaliza(categoria2026(hi.categoria).nombre).includes(q)
     );
     const prelaurentisMatch = PRELAURENTIS_2026.filter(
-      (p) => p.titulo.toLowerCase().includes(q) || p.texto.toLowerCase().includes(q) || p.lugar.toLowerCase().includes(q)
+      (p) => normaliza(p.titulo).includes(q) || normaliza(p.texto).includes(q) || normaliza(p.lugar).includes(q)
     );
     const taurinaMatch = FERIA_TAURINA_2026.filter(
-      (f) => f.festejo.toLowerCase().includes(q) || f.ganaderia.toLowerCase().includes(q) || f.cartel.toLowerCase().includes(q)
+      (f) => normaliza(f.festejo).includes(q) || normaliza(f.ganaderia).includes(q) || normaliza(f.cartel).includes(q)
     );
     const n2026 = hitosMatch.length + prelaurentisMatch.length + taurinaMatch.length;
 

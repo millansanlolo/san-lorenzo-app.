@@ -1,7 +1,7 @@
 // Cache mínimo para que la app abra sin conexión una vez visitada.
 // No cachea llamadas a Supabase ni a los tiles del mapa — solo el
 // esqueleto de la propia app.
-const CACHE = 'san-lorenzo-v5';
+const CACHE = 'san-lorenzo-v6';
 const ARCHIVOS = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ const ARCHIVOS = [
   './js/config.js',
   './js/data.js',
   './js/data-2026.js',
+  './js/fuente-2026.js',
   './js/sample-data.js',
   './js/supabase-client.js',
   './js/icons.js',
@@ -32,6 +33,9 @@ const ARCHIVOS = [
   './js/screens/archivo-2026.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './images/archivo-2026-cabecera.jpg',
+  './images/tradicion-danzantes.jpg',
+  './images/gastronomia-chilindron.jpg',
 ];
 
 self.addEventListener('install', (event) => {
