@@ -9,6 +9,7 @@
 // 2027 con el que arrancó el proyecto no se borra — vive aparte, en
 // js/sample-data.js, accesible desde Más → Borrador 2027.
 import { DIAS_2026 } from './data-2026.js';
+import { CATEGORIAS_2026 } from './categorias-2026.js';
 
 function pad2(n) {
   return String(n).padStart(2, '0');
@@ -50,3 +51,11 @@ export const ACTOS_2026 = DIAS_2026.flatMap((dia) =>
     };
   })
 );
+
+// Aviso en consola si el paquete de datos trae alguna vez una categoría
+// que categorias-2026.js no conoce — si no, esos actos se pintarían en
+// gris "Otros" en toda la app sin que nadie se entere.
+const sinMapear = [...new Set(ACTOS_2026.map((a) => a.categoria))].filter((c) => !CATEGORIAS_2026[c]);
+if (sinMapear.length) {
+  console.warn('Categorías de 2026 sin color/icono en categorias-2026.js:', sinMapear);
+}

@@ -1,6 +1,6 @@
 import { fetchActos, getFavoritos, toggleFavorito } from '../data.js';
 import { icon } from '../icons.js';
-import { categoria } from '../categorias.js';
+import { categoria2026 as categoria } from '../categorias-2026.js';
 import { arteSVG } from '../arte.js';
 import { skeletonFilas } from '../skeleton.js';
 import { cabeceraHTML, conectarCabecera, titular } from '../encabezados.js';

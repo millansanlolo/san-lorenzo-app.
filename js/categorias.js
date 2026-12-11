@@ -17,7 +17,7 @@ export const CATEGORIAS = [
   { id: 'otro', nombre: 'Otros', icono: 'marcador', color: '#5c6a5e' },
 ];
 
-export const CATEGORIA_POR_ID = Object.fromEntries(CATEGORIAS.map((c) => [c.id, c]));
+const CATEGORIA_POR_ID = Object.fromEntries(CATEGORIAS.map((c) => [c.id, c]));
 
 export function categoria(id) {
   return CATEGORIA_POR_ID[id] || CATEGORIA_POR_ID.otro;

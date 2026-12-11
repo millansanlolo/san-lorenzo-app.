@@ -9,7 +9,8 @@
 // ganaderías y horarios exactos son de la edición ya celebrada.
 import { EDICION_2026_FUENTE, PRELAURENTIS_2026_FUENTE } from './fuente-2026.js';
 
-function sinAcentos(s) {
+// Exportada para que buscar.js no mantenga su propia copia (ver normaliza()).
+export function sinAcentos(s) {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '');
 }
 

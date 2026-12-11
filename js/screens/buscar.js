@@ -2,13 +2,13 @@ import { fetchActos, fetchPenas } from '../data.js';
 import { icon } from '../icons.js';
 import { categoria2026 as categoria } from '../categorias-2026.js';
 import { arteSVG } from '../arte.js';
-import { PRELAURENTIS_2026, FERIA_TAURINA_2026 } from '../data-2026.js';
+import { PRELAURENTIS_2026, FERIA_TAURINA_2026, sinAcentos } from '../data-2026.js';
 
 // Búsqueda sin distinguir acentos — con tanto texto real ("chilindrón",
 // "pañoleta", "cofradía"...) es fácil escribir sin tilde y no encontrar
 // nada si la comparación fuera literal.
 function normaliza(s) {
-  return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  return sinAcentos(s || '').toLowerCase();
 }
 
 function encabezado(titulo) {
