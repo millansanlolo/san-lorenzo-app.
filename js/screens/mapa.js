@@ -68,14 +68,4 @@ export async function render(root) {
   root.querySelector('#leyenda').innerHTML = CATEGORIAS.filter((c) => c.id !== 'otro')
     .map((c) => `<span><span class="punto" style="background:${c.color}"></span>${c.nombre}</span>`)
     .join('');
-
-  // Las peñas todavía no tienen lat/lng en el esquema — se añadirá cuando
-  // haga falta (ver pendientes del documento de proyecto).
-  if (!conCoordenadas.length) {
-    const aviso = document.createElement('div');
-    aviso.className = 'aviso';
-    aviso.style.marginTop = '10px';
-    aviso.textContent = 'Todavía no hay puntos con coordenadas cargados — el mapa se rellenará cuando los actos tengan lat/lng confirmados.';
-    root.appendChild(aviso);
-  }
 }

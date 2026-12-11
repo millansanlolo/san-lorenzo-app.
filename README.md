@@ -125,13 +125,28 @@ Como consecuencia:
   "de ahora mismo" — no tendría sentido sobre una edición ya celebrada —
   entra siempre por el primer acto del 9 de agosto.
 - El boceto ficticio de 2027 (`js/sample-data.js`, el programa de
-  muestra original de 40 actos) no se ha borrado: vive en **Más →
-  Borrador 2027** (`js/screens/borrador-2027.js`), de solo lectura, como
-  punto de partida para cuando haya que adaptar la fiesta a 2027.
+  muestra original de 40 actos) no se ha borrado: vive en
+  `js/screens/borrador-2027.js`, de solo lectura, como punto de partida
+  para cuando haya que adaptar la fiesta a 2027. Ya no aparece como
+  icono en Más (para no mezclar el borrador con el contenido real), pero
+  sigue siendo accesible entrando directamente a `#borrador2027`.
 - El **Mapa** todavía no tiene coordenadas para los actos de 2026 — no
-  quise inventar latitud/longitud de cada plaza sin verificarlas; sigue
-  mostrando el aviso de "sin puntos todavía" hasta que se añadan
-  coordenadas reales.
+  quise inventar latitud/longitud de cada plaza sin verificarlas. De
+  momento no muestra marcadores de actos hasta que se añadan
+  coordenadas reales (sin aviso visible al usuario sobre esto; queda
+  documentado aquí).
+
+## Pulido de textos de cara al usuario
+
+Pasada de revisión de todos los textos visibles para quitar cualquier
+cosa que sonara a "en construcción" o a explicación del proceso de
+desarrollo (en vez de hablarle al usuario final): el subtítulo de
+Guardado y de Ajustes ya no mencionan "sin cuenta" (detalle técnico de
+cómo se guarda, no algo que le importe a quien usa la app), el aviso de
+Mapa sobre "no hay puntos cargados" se ha quitado (ver arriba), el de
+Archivo 2026 ya no nombra la fuente de datos ("Google AI Studio"), el
+de Ajustes ya no dice "esto todavía no hace nada real", y el de
+Borrador 2027 ya no cuenta la historia de cómo se construyó la app.
 
 ## Qué hay ya
 
@@ -158,12 +173,13 @@ Cinco pestañas fijas abajo, patrón estándar de app de evento:
     Despedida al Santo) para quien no conoce las tradiciones.
   - **Buscar**: busca a la vez en actos, peñas y el resto de 2026
     (Prelaurentis, feria taurina).
-  - **San Lorenzo 2026**: lo que no es día a día — Prelaurentis,
+  - **Más de San Lorenzo**: lo que no es día a día — Prelaurentis,
     mairalesas y triduo, toros y escenarios, cifras y servicios.
-  - **Borrador 2027**: el programa ficticio de 40 actos con el que
-    arrancó el proyecto, de solo lectura, como referencia de trabajo.
-  - **Ajustes**: preferencia de avisos para los actos guardados (todavía
-    no manda notificaciones reales, solo guarda la preferencia).
+  - **Ajustes**: preferencia de avisos para los actos guardados (de
+    momento solo guarda la preferencia; no manda notificaciones reales
+    todavía).
+  - **Borrador 2027** ya no sale como icono en este menú (ver más
+    arriba) — sigue existiendo como pantalla, solo que oculta.
 - Instalable (`manifest.json` + `service-worker.js`): funciona sin
   conexión una vez visitada (excepto los datos en vivo y el mapa, que
   necesitan red).

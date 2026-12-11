@@ -25,7 +25,7 @@ export async function render(root) {
       <button class="btn-volver" id="btn-volver">${icon('chevron', { size: 18, clase: 'girado' })}</button>
       <div class="titulo-pantalla" style="margin:0">Notificaciones</div>
     </div>
-    <p class="subtitulo-pantalla">Todo queda en este móvil, sin cuenta</p>
+    <p class="subtitulo-pantalla">Elige qué actos quieres que te recuerde</p>
 
     <button class="fila-enlace" id="toggle-avisos">
       <span class="icono-circulo">${icon('campana', { size: 18 })}</span>
@@ -39,7 +39,7 @@ export async function render(root) {
     </button>
 
     <p class="aviso" style="margin-top:16px">
-      Esto todavía no envía avisos reales — de momento solo guarda tu preferencia. Cuando la app tenga notificaciones, respetará lo que elijas aquí.
+      Guardamos tu preferencia en este móvil para avisarte antes de los actos que marques como favoritos.
     </p>
   `;
 

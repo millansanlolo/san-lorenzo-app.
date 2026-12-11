@@ -67,7 +67,7 @@ export async function render(root) {
       ${penasMatch.length ? `<div class="seccion-titulo" style="font-size:0.95rem;margin-top:14px">Peñas</div>${penasMatch.map(filaPena).join('')}` : ''}
       ${
         nMas
-          ? `<div class="seccion-titulo" style="font-size:0.95rem;margin-top:14px">Más de San Lorenzo 2026</div>
+          ? `<div class="seccion-titulo" style="font-size:0.95rem;margin-top:14px">Más de San Lorenzo</div>
              <p class="seccion-subtitulo">Prelaurentis y feria taurina — el día a día ya sale arriba, en "Actos"</p>
              ${prelaurentisMatch.map(filaPrelaurentis2026).join('')}
              ${taurinaMatch.map(filaTaurina2026).join('')}`

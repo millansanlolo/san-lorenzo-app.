@@ -6,15 +6,17 @@ const ACCESOS = [
   { ruta: 'practica', icono: 'aparcamiento', nombre: 'Info práctica', detalle: 'Transporte, aseos, farmacias', color: '#2B6CB0' },
   { ruta: 'guia', icono: 'libro', nombre: 'Guía cultural', detalle: 'Para entender las tradiciones', color: '#B8862E' },
   { ruta: 'buscar', icono: 'lupa', nombre: 'Buscar', detalle: 'Actos, peñas y lugares', color: '#17211B' },
-  { ruta: 'archivo2026', icono: 'calendario', nombre: 'Más de San Lorenzo 2026', detalle: 'Prelaurentis, mairalesas, toros y cifras', color: '#8A2E2E' },
-  { ruta: 'borrador2027', icono: 'marcador', nombre: 'Borrador 2027', detalle: 'El boceto ficticio con el que se empezó', color: '#5c6a5e' },
+  { ruta: 'archivo2026', icono: 'calendario', nombre: 'Más de San Lorenzo', detalle: 'Prelaurentis, mairalesas, toros y cifras', color: '#8A2E2E' },
 ];
+// "Borrador 2027" (ruta registrada en app.js) no aparece en este menú —
+// era el boceto ficticio de trabajo con el que arrancó el proyecto,
+// visible solo entrando directamente a #borrador2027.
 
 export async function render(root) {
   root.innerHTML = `
     ${cabeceraHTML({ eyebrow: 'San Lorenzo 2026', nombre: 'Más' })}
     ${titular('Todo lo demás,', 'a mano')}
-    <p class="subtitulo-pantalla">Peñas, guía, buscador y más sobre 2026 — y el borrador de 2027</p>
+    <p class="subtitulo-pantalla">Peñas, guía, buscador y todo lo demás</p>
     <div class="grid-mas" id="grid"></div>
 
     <div class="seccion-titulo">Ajustes</div>

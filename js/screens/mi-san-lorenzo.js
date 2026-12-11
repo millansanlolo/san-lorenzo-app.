@@ -9,7 +9,7 @@ export async function render(root) {
   root.innerHTML = `
     ${cabeceraHTML({ eyebrow: 'San Lorenzo 2026', nombre: 'Guardado' })}
     ${titular('Tu', 'San Lorenzo', 'guardado')}
-    <p class="subtitulo-pantalla">Tu itinerario, guardado en este móvil — sin cuenta</p>
+    <p class="subtitulo-pantalla">Tu propio itinerario para vivir las fiestas</p>
     ${skeletonFilas(2)}
   `;
   conectarCabecera(root);
@@ -19,7 +19,7 @@ export async function render(root) {
   root.innerHTML = `
     ${cabeceraHTML({ eyebrow: 'San Lorenzo 2026', nombre: 'Guardado' })}
     ${titular('Tu', 'San Lorenzo', 'guardado')}
-    <p class="subtitulo-pantalla">Tu itinerario, guardado en este móvil — sin cuenta</p>
+    <p class="subtitulo-pantalla">Tu propio itinerario para vivir las fiestas</p>
     ${
       mios.length
         ? mios.map((a) => tarjeta(a)).join('')

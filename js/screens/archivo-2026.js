@@ -30,7 +30,7 @@ export async function render(root) {
     </div>
     <img src="images/archivo-2026-cabecera.jpg" alt="Multitud con pañoletas verdes frente a la Catedral de Huesca" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-lg);margin-bottom:14px" />
     <div class="aviso">
-      Más sobre la edición 2026 (fuente: paquete de datos propio en Google AI Studio y programa oficial). El día a día ya lo tienes en <strong>Hoy</strong> y <strong>Semana</strong> — aquí está el resto: Prelaurentis, mairalesas y triduo, toros y escenarios, y cifras y servicios.
+      El día a día ya lo tienes en <strong>Hoy</strong> y <strong>Semana</strong> — aquí está el resto: Prelaurentis, mairalesas y triduo, toros y escenarios, y cifras y servicios.
     </div>
 
     <div class="filtros-scroll" id="modos" style="margin-bottom:14px"></div>

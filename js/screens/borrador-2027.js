@@ -15,7 +15,7 @@ export async function render(root) {
       <div class="titulo-pantalla" style="margin:0">Borrador 2027</div>
     </div>
     <div class="aviso">
-      Esto es el boceto ficticio (40 actos de muestra) con el que se construyó la app antes de tener el programa real de 2026. Ningún dato de aquí es real ni confirmado — queda como referencia de trabajo para ir adaptando la fiesta a 2027, ahora que Hoy y Semana muestran la edición real de 2026.
+      Avance de muestra para San Lorenzo 2027, con actos de ejemplo mientras se prepara el programa oficial de ese año.
     </div>
     <div id="dias-borrador"></div>
   `;
