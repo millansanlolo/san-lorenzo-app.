@@ -1,5 +1,4 @@
-// Paleta de categorías SOLO para el archivo histórico de 2026 — son las
-// etiquetas tal cual las usaba la fuente externa (ai.studio), mucho más
+// Paleta de categorías SOLO para el archivo histórico de 2026 — mucho más
 // granulares que las 10 categorías con las que trabaja el resto de la app
 // (ver js/categorias.js). Vive aparte a propósito: no se mezcla con el
 // programa de 2027.

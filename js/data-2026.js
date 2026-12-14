@@ -1,10 +1,9 @@
-// Archivo histórico de la edición 2026 — derivado del paquete de datos
-// completo que el usuario trajo de Google AI Studio
-// (`san-lorenzo-huesca-data/`, ver su README.md y schema.md). Ya NO se
-// transcribe a mano: este módulo solo adapta la forma de los datos de
-// `fuente-2026.js` a lo que ya consumen las pantallas de la app, y añade
-// las colecciones nuevas (mairalesas, triduo, deportes, trofeos, cifras y
-// servicios) que no existían en la versión anterior, más resumida.
+// Archivo histórico de la edición 2026 — adapta la forma de los datos de
+// `fuente-2026.js` (ahora sacados solo de fiestassanlorenzo.es, no del
+// paquete de Google AI Studio) a lo que ya consumen las pantallas de la app.
+// Se han quitado las colecciones que el paquete anterior traía pero la web
+// oficial no confirma (mairalesas con nombre, deportes con resultados,
+// trofeos, cifras generales y cultura/servicios) — ver fuente-2026.js.
 // Sigue sin ser el programa de 2027: nombres de artistas, toreros,
 // ganaderías y horarios exactos son de la edición ya celebrada.
 import { EDICION_2026_FUENTE, PRELAURENTIS_2026_FUENTE } from './fuente-2026.js';
@@ -51,11 +50,7 @@ export const PRELAURENTIS_2026 = PRELAURENTIS_2026_FUENTE.timelineEvents.map((e)
   texto: e.detail,
 }));
 
-export const PRELAURENTIS_PILARES_2026 = PRELAURENTIS_2026_FUENTE.pillars;
-export const MAIRALESAS_BARRIOS_2026 = PRELAURENTIS_2026_FUENTE.mairalesasBarrios;
-export const MAIRALESAS_PENAS_2026 = PRELAURENTIS_2026_FUENTE.mairalesasPenas;
 export const SOLEMNE_TRIDUO_2026 = PRELAURENTIS_2026_FUENTE.solemneTriduo;
-export const DEPORTES_PRELAURENTIS_2026 = PRELAURENTIS_2026_FUENTE.sports;
 
 // --- Feria Taurina de la Albahaca (incluye previa del 7–8 ago) ---
 export const FERIA_TAURINA_2026 = EDICION_2026_FUENTE.taurineFair.map((f) => ({
@@ -76,10 +71,6 @@ export const ESCENARIOS_2026 = EDICION_2026_FUENTE.stages.map((s) => ({
     extra: en.extra || '',
   })),
 }));
-
-export const HIGHLIGHTS_2026 = EDICION_2026_FUENTE.highlights;
-export const TROFEOS_DEPORTES_2026 = EDICION_2026_FUENTE.trophiesAndSports;
-export const CULTURA_SERVICIOS_2026 = EDICION_2026_FUENTE.cultureAndServices;
 
 // --- Horario día a día (9–15 de agosto) ---
 export const DIAS_2026 = EDICION_2026_FUENTE.dailySchedule.map((dia) => {

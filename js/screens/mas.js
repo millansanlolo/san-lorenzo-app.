@@ -6,7 +6,7 @@ const ACCESOS = [
   { ruta: 'practica', icono: 'aparcamiento', nombre: 'Info práctica', detalle: 'Transporte, aseos, farmacias', color: '#2B6CB0' },
   { ruta: 'guia', icono: 'libro', nombre: 'Guía cultural', detalle: 'Para entender las tradiciones', color: '#B8862E' },
   { ruta: 'buscar', icono: 'lupa', nombre: 'Buscar', detalle: 'Actos, peñas y lugares', color: '#17211B' },
-  { ruta: 'archivo2026', icono: 'calendario', nombre: 'Más de San Lorenzo', detalle: 'Prelaurentis, mairalesas, toros y cifras', color: '#8A2E2E' },
+  { ruta: 'archivo2026', icono: 'calendario', nombre: 'Más de San Lorenzo', detalle: 'Prelaurentis, triduo, toros y escenarios', color: '#8A2E2E' },
 ];
 // "Borrador 2027" (ruta registrada en app.js) no aparece en este menú —
 // era el boceto ficticio de trabajo con el que arrancó el proyecto,

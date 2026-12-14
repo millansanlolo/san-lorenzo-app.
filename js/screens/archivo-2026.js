@@ -1,23 +1,15 @@
 import { icon } from '../icons.js';
 import {
   PRELAURENTIS_2026,
-  PRELAURENTIS_PILARES_2026,
-  DEPORTES_PRELAURENTIS_2026,
   FERIA_TAURINA_2026,
   ESCENARIOS_2026,
-  MAIRALESAS_BARRIOS_2026,
-  MAIRALESAS_PENAS_2026,
   SOLEMNE_TRIDUO_2026,
-  HIGHLIGHTS_2026,
-  TROFEOS_DEPORTES_2026,
-  CULTURA_SERVICIOS_2026,
 } from '../data-2026.js';
 
 const MODOS = [
   { id: 'prelaurentis', etiqueta: 'Antes (Prelaurentis)' },
-  { id: 'mairalesas', etiqueta: 'Mairalesas y Triduo' },
+  { id: 'triduo', etiqueta: 'Triduo' },
   { id: 'toros', etiqueta: 'Toros y escenarios' },
-  { id: 'mas', etiqueta: 'Cifras y servicios' },
 ];
 
 let modo = 'prelaurentis';
@@ -30,7 +22,7 @@ export async function render(root) {
     </div>
     <img src="images/archivo-2026-cabecera.jpg" alt="Multitud con pañoletas verdes frente a la Catedral de Huesca" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-lg);margin-bottom:14px" />
     <div class="aviso">
-      El día a día ya lo tienes en <strong>Hoy</strong> y <strong>Semana</strong> — aquí está el resto: Prelaurentis, mairalesas y triduo, toros y escenarios, y cifras y servicios.
+      El día a día ya lo tienes en <strong>Hoy</strong> y <strong>Semana</strong> — aquí está el resto: Prelaurentis, triduo, toros y escenarios.
     </div>
 
     <div class="filtros-scroll" id="modos" style="margin-bottom:14px"></div>
@@ -54,60 +46,29 @@ export async function render(root) {
 
   const cuerpo = root.querySelector('#cuerpo');
   if (modo === 'prelaurentis') cuerpo.innerHTML = vistaPrelaurentis();
-  else if (modo === 'mairalesas') cuerpo.innerHTML = vistaMairalesas();
-  else if (modo === 'toros') cuerpo.innerHTML = vistaToros();
-  else cuerpo.innerHTML = vistaMas();
+  else if (modo === 'triduo') cuerpo.innerHTML = vistaTriduo();
+  else cuerpo.innerHTML = vistaToros();
 }
 
 function vistaPrelaurentis() {
   return `
-    <div class="seccion-titulo">Pilares del Prelaurentis</div>
-    <p class="seccion-subtitulo">Cuatro antesalas distintas antes del Chupinazo del 9 de agosto</p>
-    ${PRELAURENTIS_PILARES_2026.map(
-      (p) => `
-      <div class="card">
-        <div class="hora" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--verde-laurentino);font-weight:700;text-transform:uppercase">${p.label} · ${p.period}</div>
-        <h3 style="margin:4px 0 4px">${p.title}</h3>
-        <div class="meta">${p.detail}</div>
-      </div>`
-    ).join('')}
-
-    <div class="seccion-titulo" style="margin-top:22px">Cronología (24 jun – 8 ago)</div>
-    <p class="seccion-subtitulo">15 hitos previos: institucionales, gastronómicos, deportivos y taurinos</p>
+    <div class="seccion-titulo">Cronología (9 de julio – 8 de agosto)</div>
+    <p class="seccion-subtitulo">${PRELAURENTIS_2026.length} hitos previos: Prelaurentis y Pórtico laurentino, tal cual los publica fiestassanlorenzo.es</p>
     ${PRELAURENTIS_2026.map(
       (p) => `
       <div class="card">
         <div class="hora" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--verde-laurentino);font-weight:700">${p.fecha}</div>
         <h3 style="margin:4px 0 4px">${p.titulo}</h3>
         <div class="meta" style="margin-bottom:4px">${p.lugar}</div>
-        <div class="meta">${p.texto}</div>
-      </div>`
-    ).join('')}
-
-    <div class="seccion-titulo" style="margin-top:22px">Deporte en el Pórtico Laurentino</div>
-    ${DEPORTES_PRELAURENTIS_2026.map(
-      (d) => `
-      <div class="card">
-        <div class="hora" style="font-family:var(--font-mono);font-size:0.72rem;color:#2B6CB0;font-weight:700;text-transform:uppercase">${d.discipline}</div>
-        <h3 style="margin:4px 0 4px">${d.tournament}</h3>
-        <div class="meta" style="margin-bottom:4px">${d.dateAndVenue}</div>
-        <div class="meta">${d.summary}</div>
+        ${p.texto ? `<div class="meta">${p.texto}</div>` : ''}
       </div>`
     ).join('')}
   `;
 }
 
-function vistaMairalesas() {
+function vistaTriduo() {
   return `
-    <div class="seccion-titulo">Mairalesas y mainates de los barrios</div>
-    <p class="seccion-subtitulo">Representantes de los 8 barrios urbanos y rurales de Huesca</p>
-    ${MAIRALESAS_BARRIOS_2026.map(tarjetaMairalesa).join('')}
-
-    <div class="seccion-titulo" style="margin-top:22px">Mairalesas de las peñas</div>
-    <p class="seccion-subtitulo">Representantes de las 6 peñas recreativas oscenses</p>
-    ${MAIRALESAS_PENAS_2026.map(tarjetaMairalesa).join('')}
-
-    <div class="seccion-titulo" style="margin-top:22px">Solemne Triduo</div>
+    <div class="seccion-titulo">Solemne Triduo</div>
     <p class="seccion-subtitulo">Basílica de San Lorenzo, 7–9 de agosto · 19:30 h</p>
     ${SOLEMNE_TRIDUO_2026.map(
       (t) => `
@@ -120,20 +81,10 @@ function vistaMairalesas() {
   `;
 }
 
-function tarjetaMairalesa(m) {
-  return `
-    <div class="card">
-      <h3 style="margin:0 0 6px">${m.entity}</h3>
-      <div class="meta" style="margin-bottom:3px"><strong>Mairalesa:</strong> ${m.mayor}</div>
-      <div class="meta">${m.infantil ? `<strong>Infantil:</strong> ${m.infantil}` : ''}</div>
-      ${m.note ? `<div class="meta" style="margin-top:4px;font-style:italic">${m.note}</div>` : ''}
-    </div>`;
-}
-
 function vistaToros() {
   return `
     <div class="seccion-titulo">Feria Taurina de la Albahaca</div>
-    <p class="seccion-subtitulo">8 festejos de abono y previa, más vaquillas matinales del 11 al 15 a las 08:00 h</p>
+    <p class="seccion-subtitulo">${FERIA_TAURINA_2026.length} festejos, del 7 al 14 de agosto</p>
     ${FERIA_TAURINA_2026.map(
       (f) => `
       <div class="card">
@@ -144,19 +95,8 @@ function vistaToros() {
       </div>`
     ).join('')}
 
-    <div class="seccion-titulo" style="margin-top:22px">Trofeos y deportes</div>
-    ${TROFEOS_DEPORTES_2026.map(
-      (t) => `
-      <div class="card">
-        <div class="hora" style="font-family:var(--font-mono);font-size:0.72rem;color:#8A2E2E;font-weight:700;text-transform:uppercase">${t.category}</div>
-        <h3 style="margin:4px 0 4px">${t.title}</h3>
-        <div class="meta" style="margin-bottom:4px">${t.dateAndPlace}</div>
-        <div class="meta">${t.detail}</div>
-      </div>`
-    ).join('')}
-
     <div class="seccion-titulo" style="margin-top:22px">Escenarios musicales</div>
-    <p class="seccion-subtitulo">6 escenarios oficiales, conciertos gratuitos</p>
+    <p class="seccion-subtitulo">${ESCENARIOS_2026.length} escenarios, conciertos gratuitos</p>
     ${ESCENARIOS_2026.map(
       (e) => `
       <div class="card">
@@ -171,31 +111,6 @@ function vistaToros() {
           </div>`
           )
           .join('')}
-      </div>`
-    ).join('')}
-  `;
-}
-
-function vistaMas() {
-  return `
-    <div class="seccion-titulo">Cifras y efemérides de 2026</div>
-    ${HIGHLIGHTS_2026.map(
-      (h) => `
-      <div class="card">
-        <div class="hora" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--verde-laurentino);font-weight:700;text-transform:uppercase">${h.label}</div>
-        <h3 style="margin:4px 0 4px">${h.value}</h3>
-        <div class="meta">${h.detail}</div>
-      </div>`
-    ).join('')}
-
-    <div class="seccion-titulo" style="margin-top:22px">Cultura y servicios</div>
-    ${CULTURA_SERVICIOS_2026.map(
-      (c) => `
-      <div class="card">
-        <div class="hora" style="font-family:var(--font-mono);font-size:0.72rem;color:#5c6a5e;font-weight:700;text-transform:uppercase">${c.category}</div>
-        <h3 style="margin:4px 0 4px">${c.title}</h3>
-        <div class="meta" style="margin-bottom:4px">${c.dateAndPlace}</div>
-        <div class="meta">${c.detail}</div>
       </div>`
     ).join('')}
   `;

@@ -53,57 +53,63 @@ filas compactas con una miniatura de 58×58. La cabecera de las cinco
 pestañas principales se pinta con `js/encabezados.js`, en vez de la
 antigua barra superior fija.
 
-## Datos de 2026 (paquete propio en Google AI Studio)
+## Datos de 2026 (programa oficial + guía cultural de Google AI Studio)
 
-El archivo histórico de 2026 ya no se transcribe a mano: se apoya en
-`san-lorenzo-huesca-data/`, un paquete de datos independiente (JSON +
-tipos + imágenes) generado en Google AI Studio, copiado tal cual dentro
-del repo (`README.md`/`schema.md` propios, sin tocar) para conservar su
-estructura original como referencia. De ahí sale todo lo demás:
+El archivo histórico de 2026 mezcla dos fuentes, cada una donde más fiable:
 
-- `js/fuente-2026.js` — las tres colecciones del paquete (`guiaGeneral`,
-  `prelaurentis2026`, `edicion2026`) reexportadas como constantes JS, para
-  poder importarlas igual que el resto de módulos (sin `fetch`, cacheables
-  por el service worker). No se edita a mano: si cambia el JSON de
-  origen, se regenera.
-- `js/data-2026.js` — ya no tiene datos sueltos, los deriva de
+- **El programa y horario** (`prelaurentis2026` y `edicion2026` dentro de
+  `js/fuente-2026.js`) viene ahora directo de `fiestassanlorenzo.es`
+  (menú Programa: Prelaurentis, Pórtico laurentino, los 7 días del 9 al
+  15 de agosto, Actividades infantiles y Actos religiosos), consultado
+  el 13 de diciembre de 2026 — no del paquete de Google AI Studio. Ese
+  paquete añadía mairalesas con nombre, resultados de torneos, trofeos
+  y cifras generales que la web oficial no confirma, así que se han
+  dejado fuera en vez de darlos por buenos.
+- **La guía cultural y las peñas** (`guiaGeneral` dentro de
+  `js/fuente-2026.js`) sigue viniendo tal cual de
+  `san-lorenzo-huesca-data/`, el paquete independiente (JSON + tipos +
+  imágenes) generado en Google AI Studio, copiado dentro del repo
+  (`README.md`/`schema.md` propios, sin tocar) como referencia. No se
+  ha tocado en este cambio.
+
+De ahí sale todo lo demás:
+
+- `js/fuente-2026.js` — las tres colecciones reexportadas como
+  constantes JS, para poder importarlas igual que el resto de módulos
+  (sin `fetch`, cacheables por el service worker). No se edita a mano:
+  si hace falta corregir algo, se corrige contra la fuente (web oficial
+  o paquete, según la colección) y se regenera.
+- `js/data-2026.js` — deriva `DIAS_2026`, `PRELAURENTIS_2026`,
+  `SOLEMNE_TRIDUO_2026`, `FERIA_TAURINA_2026` y `ESCENARIOS_2026` de
   `fuente-2026.js` con unas pocas funciones (slug de categoría sin
-  acentos, orden horario, detección de actos suspendidos…). Mantiene las
-  mismas exportaciones de antes (`DIAS_2026`, `FERIA_TAURINA_2026`,
-  `ESCENARIOS_2026`, `PRELAURENTIS_2026`) y añade las nuevas secciones:
-  pilares del Prelaurentis, mairalesas (barrios y peñas), solemne
-  triduo, deportes, cifras destacadas, trofeos y cultura/servicios.
-- **San Lorenzo 2026** (dentro de Más) tiene 4 pestañas: Antes
-  (Prelaurentis, con pilares y deportes), Mairalesas y Triduo, Toros y
-  escenarios (con trofeos y el cartel completo de cada escenario), y
-  Cifras y servicios. El día a día ya no vive aquí — ver la sección
-  siguiente. Lleva además una imagen de cabecera real
-  (`images/archivo-2026-cabecera.jpg`).
-- **Guía cultural** usa ahora las tradiciones reales del paquete (en vez
-  de las fichas escritas a mano) y suma una sección nueva, "Un día de
-  fiestas, hora a hora". Dos fichas llevan foto real (Danzantes,
+  acentos, orden horario, detección de actos suspendidos…).
+- **San Lorenzo 2026** (dentro de Más) tiene 3 pestañas: Antes
+  (Prelaurentis y Pórtico laurentino), Triduo, y Toros y escenarios (la
+  feria taurina y el cartel de cada escenario musical). El día a día ya
+  no vive aquí — ver la sección siguiente. Lleva además una imagen de
+  cabecera real (`images/archivo-2026-cabecera.jpg`).
+- **Guía cultural** usa las tradiciones reales del paquete de AI Studio
+  (en vez de las fichas escritas a mano) y suma una sección nueva, "Un
+  día de fiestas, hora a hora". Dos fichas llevan foto real (Danzantes,
   chilindrón) — las únicas fotografías de la app hasta ahora; el resto
   sigue con ilustración propia por no tener derechos sobre más fotos.
 - **Peñas** muestra, para las seis peñas reales que aparecen en el
   paquete, su identidad, su papel en la fiesta y su zona habitual,
   además de la ficha que ya había.
 - **Buscar** ignora acentos (p. ej. "chilindron" encuentra
-  "chilindrón"), necesario para que el texto real del paquete se
-  encuentre bien.
+  "chilindrón"), necesario para que el texto real se encuentre bien.
 
-El dato `roadmapBranches` del paquete (ideas de producto, incluida
-monetización) se ha dejado fuera a propósito: no aparece en ningún sitio
-de la interfaz, porque la monetización queda fuera de alcance para 2027.
+El dato `roadmapBranches` del paquete de AI Studio (ideas de producto,
+incluida monetización) se ha dejado fuera a propósito: no aparece en
+ningún sitio de la interfaz, porque la monetización queda fuera de
+alcance para 2027.
 
-Sobre la cifra "288 actos" que aparece como destacado en Más → San
-Lorenzo 2026 → Cifras y servicios: es la propia cuenta del programa
-municipal (contando por separado cada salida de charanga, misa o
-ronda), confirmada por el programa oficial completo de 2026 que
-también se usó para revisar estos datos. Ninguna fuente disponible
-desglosa esos 288 uno a uno — el contenido navegable de la app (día a
-día, Prelaurentis, mairalesas, triduo, escenarios, feria taurina y
-palmarés) ya reúne todo lo que sí viene desglosado, bastante más que
-los 88 hitos iniciales.
+Sobre el volumen de actos: el día a día (9-15 de agosto) reúne 228
+actos reales repartidos en esos 7 días, a los que se suman los 48 hitos
+de Prelaurentis y Pórtico laurentino, los 3 días del Solemne Triduo, los
+8 festejos de la Feria Taurina y los 4 escenarios musicales — todo
+contado directamente de lo que publica la web oficial, sin una cifra
+redonda de "total de actos" porque esa fuente no la da.
 
 ## San Lorenzo 2026 como vista principal
 

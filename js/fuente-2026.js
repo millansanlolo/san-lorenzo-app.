@@ -1,10 +1,14 @@
-// Fuente de datos — generado automáticamente a partir del paquete de datos
-// 'san-lorenzo-huesca-data/json/*.json' (creado por el usuario con Google AI
-// Studio). NO editar a mano: si hace falta corregir algo, corrígelo en el JSON
-// de origen (carpeta san-lorenzo-huesca-data/) y regenera este archivo.
-// guiaGeneral es atemporal (no es específico de 2026); prelaurentis2026 y
-// edicion2026 sí son datos reales de la edición ya celebrada de 2026 — ver
-// js/data-2026.js para cómo se adapta cada colección a la app.
+// Fuente de datos del programa oficial 2026 — PRELAURENTIS_2026_FUENTE y
+// EDICION_2026_FUENTE vienen de fiestassanlorenzo.es (menú Programa: Prelaurentis,
+// Pórtico laurentino, los 7 días del 9 al 15 de agosto, Actividades infantiles y
+// Actos religiosos), consultado el 13 de diciembre de 2026. Ya NO vienen del
+// paquete de Google AI Studio (san-lorenzo-huesca-data/): ese paquete añadía
+// mairalesas con nombre, resultados de torneos y cifras generales que no están
+// confirmados en la web oficial, así que se han dejado fuera en vez de darlos
+// por buenos. guiaGeneral es atemporal (no es específico de 2026) y no se ha
+// tocado.
+// NO editar a mano los dos bloques de más abajo: si hace falta corregir algo,
+// corrígelo contra la web oficial y regenera este archivo.
 
 export const GUIA_GENERAL_2026 = {
   "heroMetrics": [
@@ -321,211 +325,307 @@ export const GUIA_GENERAL_2026 = {
 };
 
 export const PRELAURENTIS_2026_FUENTE = {
-  "pillars": [
-    {
-      "label": "Concepto y origen",
-      "title": "Prelaurentis Peñista",
-      "period": "Finales de julio – 01 ago",
-      "detail": "Impulsado por el Ayuntamiento y las seis peñas recreativas para encender el ambiente juvenil y musical en la Plaza Luis López Allué (El Mercado) antes de agosto."
-    },
-    {
-      "label": "Antesala institucional",
-      "title": "Pórtico Laurentino",
-      "period": "01 – 08 de agosto",
-      "detail": "Semana tradicional que reúne actos religiosos como la Cuna de San Lorenzo en Loreto, ensayos de los Danzantes, conferencias taurinas y grandes torneos deportivos."
-    },
-    {
-      "label": "Casetas de socios",
-      "title": "Porches de Galicia",
-      "period": "Desde el 01 de agosto",
-      "detail": "Las seis peñas instalan sus casetas desde primera hora del 1 de agosto con largas filas para renovar carnés, tramitar nuevas altas y recoger abonos taurinos."
-    },
-    {
-      "label": "Gastronomía previa",
-      "title": "Huesca se cocina al chilindrón",
-      "period": "24 jul – 07 ago",
-      "detail": "Herencia del certamen histórico de Radio Huesca junto a Hostelería de Huesca y Bodega Sommos: 24 bares sirven pollo al chilindrón en ración, tapa o pulga."
-    }
-  ],
   "timelineEvents": [
     {
-      "date": "10 JUN",
-      "title": "Presentación del cartel oficial de San Lorenzo 2026",
-      "place": "Plaza de Navarra (frente al Casino)",
-      "detail": "Obra de la ilustradora oscense Marta Alonso en blanco y verde con el cohete, la albahaca, la parrilla, el porrón, la pañoleta y las estrellas de San Lorenzo."
+      "date": "09 JUL · 19:30",
+      "title": "Exposición fotográfica “Todos fuimos niños”, de Víctor Ibáñez Puerta",
+      "place": "Centro Cultural Manuel Benito Moliner (Antiguo Matadero)",
+      "detail": "Abierta hasta el 30 de agosto."
     },
     {
-      "date": "24 JUL–07 AGO",
-      "title": "Campaña gastronómica «Huesca se cocina al chilindrón»",
-      "place": "24 establecimientos de Huesca",
-      "detail": "Tapas, pulgas, croquetas, pan bao y cazuelas tradicionales dedicadas al guiso laurentino, maridadas con vinos D.O.P. Somontano."
+      "date": "11 JUL · 09:00",
+      "title": "Finales de pádel mixto",
+      "place": "X3 Indoor Huesca",
+      "detail": "Organiza la Peña Recreativa Los 30."
+    },
+    {
+      "date": "11 JUL · 21:30",
+      "title": "Concierto del grupo Zaruk (ciclo Enclaves)",
+      "place": "Plaza General Alsina",
+      "detail": "Ciclo Enclaves – Comarca de la Hoya de Huesca."
+    },
+    {
+      "date": "18 JUL · 09:00",
+      "title": "Finales de pádel de parejas libres",
+      "place": "X3 Indoor Huesca",
+      "detail": "Organiza la Peña Recreativa Los 30."
+    },
+    {
+      "date": "18 JUL · 19:30",
+      "title": "Pasacalles folclóricos, XXVI Festival Folclórico Castillo de Montearagón",
+      "place": "Centro de la ciudad",
+      "detail": "Organizan la Asociación Folclórica Estirpe de Aragonia y el Ayuntamiento de Huesca."
+    },
+    {
+      "date": "18 JUL · 20:30",
+      "title": "Actuación del XXVI Festival Folclórico Castillo de Montearagón",
+      "place": "Plaza Luis López Allué",
+      "detail": "Coros y Danzas San Antón “Peña Huertana La Zaranda” (Murcia) y Estirpe de Aragonia (Huesca)."
+    },
+    {
+      "date": "20 JUL · 09:15",
+      "title": "Final individual de Parchís (juegos de mesa)",
+      "place": "Hogar para Mayores del IASS (c/ Pío XII)",
+      "detail": "Colabora el Hogar de Mayores del IASS."
+    },
+    {
+      "date": "21 JUL · 09:15",
+      "title": "Final individual de Rabino Francés (juegos de mesa)",
+      "place": "Hogar para Mayores del IASS (c/ Pío XII)",
+      "detail": "Colabora el Hogar de Mayores del IASS."
+    },
+    {
+      "date": "22 JUL · 09:15",
+      "title": "Final individual de Dominó (juegos de mesa)",
+      "place": "Hogar para Mayores del IASS (c/ Pío XII)",
+      "detail": "Colabora el Hogar de Mayores del IASS."
+    },
+    {
+      "date": "23 JUL · 09:15",
+      "title": "Final por parejas de Guiñote (juegos de mesa)",
+      "place": "Hogar para Mayores del IASS (c/ Pío XII)",
+      "detail": "Colabora el Hogar de Mayores del IASS."
     },
     {
       "date": "24 JUL · 22:30",
-      "title": "Concierto inaugural de la Banda de Música de Huesca",
+      "title": "Concierto de la Banda de Música de Huesca",
       "place": "Plaza Luis López Allué",
-      "detail": "Cita sinfónica de apertura del Prelaurentis con la colaboración de Radio Huesca y la Asociación Española Contra el Cáncer (AECC)."
+      "detail": "Colaboran Radio Huesca (Cadena SER) y la Asociación Española Contra el Cáncer."
     },
     {
-      "date": "25 JUL · 18:00 y 23:30",
-      "title": "XXXV Petanca «Prelaurentis» y Fundadores Manacor + DJ Lori Larraz",
-      "place": "Camino de Loreto y Plaza Luis López Allué",
-      "detail": "Torneo en la sede del Club Petanca Alegría Laurentina (18:00) y arranque nocturno del Prelaurentis Peñista en El Mercado (23:30, Caja Rural de Aragón)."
+      "date": "25 JUL · 18:00",
+      "title": "XXXV Torneo de Petanca “Prelaurentis”",
+      "place": "Sede del Club Petanca Alegría Laurentina (camino de Loreto)",
+      "detail": "Organiza el propio club."
+    },
+    {
+      "date": "25 JUL · 23:30",
+      "title": "Concierto “Prelaurentis Peñista”: Fundadores Manacor y DJ Lori Larraz",
+      "place": "Plaza Luis López Allué",
+      "detail": "Organizan las Peñas Recreativas Oscenses, con Ayuntamiento de Huesca y Caja Rural."
+    },
+    {
+      "date": "26 JUL · 09:00",
+      "title": "XXXVI Trofeo San Lorenzo de Tiro con Arco al aire libre",
+      "place": "Ciudad Deportiva José María Escriche",
+      "detail": "Organiza el Club Almogávares de Tiro con Arco Huesca."
     },
     {
       "date": "29 JUL · 20:00",
-      "title": "Entrega de la Parrilla de Oro 2026 a Ernesto Escar Monaj",
-      "place": "Patio del Museo de Huesca",
-      "detail": "Máxima distinción municipal concedida por unanimidad tras 38 años como jefe de Protocolo del Ayuntamiento, con actuación musical de Ery Praderas."
+      "title": "Entrega de la distinción “Parrilla de Oro de las Fiestas de San Lorenzo”",
+      "place": "Museo de Huesca",
+      "detail": "Con actuación de Ery Praderas."
     },
     {
       "date": "30 JUL · 20:30",
-      "title": "La Ronda de Boltaña (Fundación Anselmo Pié Sopena)",
+      "title": "Concierto de la Ronda de Boltaña",
       "place": "Teatro Olimpia",
-      "detail": "Esperado debut en solitario de la formación altoaragonesa dentro de la programación cultural previa, con el cartel de entradas agotadas."
+      "detail": "Organiza la Fundación Anselmo Pié Sopena."
     },
     {
-      "date": "31 JUL · 10:00–00:00",
-      "title": "Green Friday, Imposición de Bandas (22:00) y Picoco’s Band",
-      "place": "Plaza de Navarra y Plaza Luis López Allué",
-      "detail": "Comercio en la calle con charanga y batucada (10:00–22:00), Gala de las 28 Mairalesas y Mainate con Regina Trigo y Óscar Badías (22:00) y concierto de Picoco’s Band + DJ Álex Curreya (00:00)."
+      "date": "31 JUL · 10:00",
+      "title": "“Green Friday”, jornada de comercio en la calle",
+      "place": "Plaza de Navarra y calle Fatás",
+      "detail": "Organiza la Asociación de Empresarios de Comercio y Servicios de Huesca."
     },
     {
-      "date": "01 AGO · Porches, Círculo y Toros",
-      "title": "Apertura de casetas, XXXVI Ajedrez, Grand Prix (22:00) y Huesca en Tránsito (23:30)",
-      "place": "Porches de Galicia, Círculo Oscense, Plaza de Toros y López Allué",
-      "detail": "Alta de socios peñistas desde la mañana, torneo rápido internacional de ajedrez, pruebas del Grand Prix entre peñas (22:00) y conciertos de Sinbâ, Los Pipelines y Salas DJ (23:30, DPH)."
+      "date": "31 JUL · 22:00",
+      "title": "Presentación e imposición de bandas a las Mairalesas",
+      "place": "Plaza Luis López Allué",
+      "detail": "Mairalesas de los barrios y de las Peñas Recreativas Oscenses, con Regina Trigo y Óscar Badías."
+    },
+    {
+      "date": "31 JUL · 00:00",
+      "title": "Concierto de Picoco's Band con DJ Álex Curreya",
+      "place": "Plaza Luis López Allué",
+      "detail": "La web no aclara si es la noche del 31 de julio o la madrugada del 1 de agosto."
+    },
+    {
+      "date": "01 AGO · 08:30",
+      "title": "XXIX Torneo de Petanca San Lorenzo",
+      "place": "Plaza Europa",
+      "detail": "Organiza el Club Petanca San Lorenzo."
+    },
+    {
+      "date": "01 AGO · 09:00",
+      "title": "XXXVI Open San Lorenzo de Frontenis",
+      "place": "Frontón y trinquetes de San Jorge",
+      "detail": "Organiza el Club Oscense de Pelota."
+    },
+    {
+      "date": "01 AGO · 10:00",
+      "title": "XXXVI Torneo Internacional de Ajedrez San Lorenzo",
+      "place": "Círculo Oscense",
+      "detail": "Organiza el Club Ajedrez Jaque."
+    },
+    {
+      "date": "01 AGO · 10:30",
+      "title": "Baile folclórico del Grupo de Danza Ecuatoriana Juventud Unida",
+      "place": "Residencia de Mayores Sagrada Familia",
+      "detail": ""
+    },
+    {
+      "date": "01 AGO · 20:00",
+      "title": "XXXV Festival Camino de Santiago",
+      "place": "Salón de actos de la Diputación Provincial",
+      "detail": "Con Melania Olcina, Sara Águeda y el grupo Tactus (arpa y danza contemporánea)."
+    },
+    {
+      "date": "01 AGO · 22:00",
+      "title": "Grand Prix de las Peñas",
+      "place": "Plaza de Toros",
+      "detail": "Organiza Tauroemoción."
+    },
+    {
+      "date": "01 AGO · 23:30",
+      "title": "“Huesca en Tránsito”: Sinbâ, Los Pipelines y Salas DJ",
+      "place": "Plaza Luis López Allué",
+      "detail": ""
+    },
+    {
+      "date": "02 AGO · 09:00",
+      "title": "Open de Frontenis (2.ª jornada)",
+      "place": "Frontón y trinquetes de San Jorge",
+      "detail": ""
+    },
+    {
+      "date": "02 AGO · 10:00",
+      "title": "Trofeo San Lorenzo de pistola de 9 mm (15+15 tiros)",
+      "place": "Club de Tiro Loreto",
+      "detail": ""
     },
     {
       "date": "02 AGO · 12:00",
-      "title": "Homenaje a la Cuna de San Lorenzo y reparto de pan",
-      "place": "Santuario de Loreto",
-      "detail": "Misa solemne cantada por la Coral de Santo Domingo, ofrenda de flores, frutos y albahaca de Corporación, peñas y Danzantes, y reparto de mil raciones de pan de San Lorenzo."
+      "title": "Homenaje a la Cuna de San Lorenzo, misa en el santuario",
+      "place": "Ermita de Loreto",
+      "detail": "Con la Coral de Santo Domingo. Organiza la Cofradía de Ntra. Sra. de Loreto y San Lorenzo."
+    },
+    {
+      "date": "02 AGO · 12:00",
+      "title": "Juegos tradicionales aragoneses (rana, hoyetes, bolos, anillas, herraduras, tirada de soga)",
+      "place": "Parque Miguel Servet",
+      "detail": ""
+    },
+    {
+      "date": "02 AGO · 19:00",
+      "title": "Pintada de la Pancarta Infantil",
+      "place": "Porches de Galicia",
+      "detail": "Organiza la Peña Recreativa Zoiti."
     },
     {
       "date": "02 AGO · 19:30",
-      "title": "Estreno de «Emociones de nuestra tierra» (Toño Julve)",
+      "title": "“Emociones de nuestra tierra”, dir. Toño Julve",
       "place": "Teatro Olimpia",
-      "detail": "Espectáculo de Emociones a la Carta con ocho músicos y seis cantantes repasando el cancionero aragonés, con homenaje a los 50 años de jota de Susana Raya."
+      "detail": "Organiza la Fundación Anselmo Pié Sopena."
     },
     {
-      "date": "02–03 AGO",
-      "title": "Frontenis, Petanca, Tiro con Arco y «Ven a bailar la Jota» (20:00)",
-      "place": "San Jorge, Plaza Europa, Ciudad Deportiva y López Allué",
-      "detail": "XXXV Open de Frontenis, XXIX Trofeo de Petanca, Trofeo de Tiro con Arco y encuentro popular por la candidatura de la Jota a Patrimonio de la UNESCO (3 ago, 20:00)."
+      "date": "02 AGO · 20:30",
+      "title": "Ensayo general de la Comparsa de Gigantes, Cabezudos y Caballicos",
+      "place": "Plaza Luis López Allué",
+      "detail": "Acompañada por los Gaiters de Tierra Plana."
     },
     {
-      "date": "05 AGO · 09:00 y 18:30",
-      "title": "Divulgación del Eclipse Solar y IV Torneo Popular de Bádminton",
-      "place": "Plaza Concepción Arenal y Centro Bádminton Huesca",
-      "detail": "Talleres astronómicos y matemáticos sobre el eclipse total del 12 de agosto (Planetario de Aragón y Museo de Matemáticas, días 5 y 6) y torneo de bádminton (18:30)."
+      "date": "02 AGO · 22:00",
+      "title": "“Capazo Night Live”",
+      "place": "Plaza General Alsina",
+      "detail": ""
     },
     {
-      "date": "06 AGO · 11:00 y 20:30",
-      "title": "Libro «Danzantes de Huesca. Historia Viva», Conferencias Taurinas y Ensayo General",
-      "place": "Palacio Villahermosa, Hotel Pedro I y C/ San Jorge",
-      "detail": "Presentación de la obra de Carlos Garcés Manau (11:00, 335 págs.), XXI Conferencias Taurinas y Ensayo General público de los Danzantes con la Banda de Música (20:30, pista junto al Palacio de los Deportes)."
+      "date": "03 AGO · 20:00",
+      "title": "“Ven a bailar la Jota de San Lorenzo” (4.ª edición)",
+      "place": "Plaza Luis López Allué",
+      "detail": "Apoyo a la candidatura de la jota a Patrimonio Cultural Inmaterial de la Unesco. Organiza el Diario del Altoaragón."
     },
     {
-      "date": "07 AGO · 18:30 y 19:30",
-      "title": "Reparto de pan, Novillada (V Trofeo San Lorenzo) y 1.er día del Triduo",
-      "place": "Plaza de Navarra, Plaza de Toros y Basílica de San Lorenzo",
-      "detail": "Reparto tradicional de pan de San Lorenzo en Plaza de Navarra, novillada sin picadores de Los Maños (18:30) e inicio del Solemne Triduo en la Basílica (19:30)."
+      "date": "05 AGO · 09:00",
+      "title": "Divulgación sobre el eclipse solar",
+      "place": "Plaza Concepción Arenal",
+      "detail": "Planetario de Aragón y Museo de Matemáticas de Aragón."
     },
     {
-      "date": "08 AGO · 18:30–20:30",
-      "title": "Recortadores, 2.º día del Triduo y XXVI Gran Carrera Pedestre",
-      "place": "Plaza de Toros, Basílica y Porches de Galicia",
-      "detail": "Concurso Nacional de Recortadores (18:30, toros de Mollalta), segunda jornada del Triduo (19:30) y Memorial Antonio Gutiérrez en Porches de Galicia (20:30) cerrando el Pórtico."
-    }
-  ],
-  "mairalesasBarrios": [
-    {
-      "entity": "Casco Antiguo",
-      "mayor": "Jael González Escartín",
-      "infantil": "Elisa Hamon Omiste"
+      "date": "05 AGO · 18:30",
+      "title": "IV Torneo Popular San Lorenzo",
+      "place": "Centro Deportivo Bádminton Huesca",
+      "detail": "Organiza el Club Bádminton Huesca."
     },
     {
-      "entity": "Santo Domingo y San Martín",
-      "mayor": "Nayade Mena Puente",
-      "infantil": "Lucía Paradís Sobrevía"
+      "date": "06 AGO · 09:00",
+      "title": "2.ª sesión de divulgación sobre el eclipse solar",
+      "place": "Plaza Concepción Arenal",
+      "detail": ""
     },
     {
-      "entity": "San Lorenzo",
-      "mayor": "Lucía Sierra Bretos",
-      "infantil": "Carla Calavia Otín"
+      "date": "06 AGO · 11:00",
+      "title": "Presentación del libro sobre la historia de la Agrupación de Danzantes de Huesca",
+      "place": "Palacio Villahermosa",
+      "detail": "Organiza la Fundación Ibercaja Huesca."
     },
     {
-      "entity": "Santiago",
-      "mayor": "Ainara Palomar Jiménez",
-      "infantil": "Julia Jiménez Correia"
+      "date": "06 AGO · 20:00",
+      "title": "XXI Conferencias Taurinas (tauromaquia y flamenco)",
+      "place": "Hotel Pedro I de Aragón",
+      "detail": "Imparte Teo Sánchez Nacarino; premio al toro más bravo de la Feria 2025 a la Ganadería El Pilar. Organiza el Colegio Oficial de Veterinarios de Huesca."
     },
     {
-      "entity": "La Encarnación",
-      "mayor": "Juan Carlos Morante Ortega (Mainate)",
-      "infantil": "Valeria Cañaveras Alvaro",
-      "note": "Tercer año consecutivo con representación masculina como Mainate"
+      "date": "06 AGO · 20:30",
+      "title": "Ensayo general de los Danzantes de Huesca con la Banda de Música",
+      "place": "Barrio de La Encarnación (cancha de baloncesto, c/ San Jorge)",
+      "detail": ""
     },
     {
-      "entity": "San José",
-      "mayor": "Cruz del Pilar Coronas Cubas",
-      "infantil": "Antonella Castelblanco López"
+      "date": "07 AGO · 11:00",
+      "title": "Reparto de pan de San Lorenzo",
+      "place": "Plaza de Navarra",
+      "detail": "Patrocinan el Ayuntamiento, Aragón Radio y Aragón TV."
     },
     {
-      "entity": "María Auxiliadora",
-      "mayor": "Lucía Urós Cardiel",
-      "infantil": "Vega Machuca Rapún"
+      "date": "07 AGO · 20:00",
+      "title": "Novillada sin picadores, V Trofeo San Lorenzo",
+      "place": "Plaza de Toros",
+      "detail": "Novillos de la Ganadería Los Maños para cuatro diestros. Organiza Tauroemoción."
     },
     {
-      "entity": "Barrios Rurales",
-      "mayor": "Carla Monesma Yebra",
-      "infantil": "Olivia Zamora Garrido"
-    }
-  ],
-  "mairalesasPenas": [
-    {
-      "entity": "Alegría Laurentina",
-      "mayor": "Eider Orta González",
-      "infantil": "Helena López Hernández"
+      "date": "08 AGO · 09:30",
+      "title": "Open San Lorenzo de recorridos de tiro (IPSC Pistol)",
+      "place": "Club de Tiro Loreto",
+      "detail": ""
     },
     {
-      "entity": "Peña Zoiti",
-      "mayor": "Leyre Egea Susín",
-      "infantil": "Vega y Alma Alquézar San Román",
-      "note": "Primera vez con dos hermanas gemelas como mairalesas infantiles"
+      "date": "08 AGO · 11:00",
+      "title": "Venta solidaria de camisetas y bolsas laurentinas",
+      "place": "Porches de Galicia",
+      "detail": "A beneficio de un proyecto de rehabilitación psicosocial y formación profesional para jóvenes víctimas del conflicto de Tigray, en Mekele (Etiopía). Organiza la ONGD Entarachén – Bosco Global."
     },
     {
-      "entity": "Peña La Parrilla",
-      "mayor": "Inés Arce Mendoza",
-      "infantil": "Nunilo Mellado Mingarro"
+      "date": "08 AGO · 18:00",
+      "title": "2.ª venta solidaria de camisetas y bolsas",
+      "place": "Plaza Concepción Arenal",
+      "detail": "Mismo proyecto que la venta de las 11:00."
     },
     {
-      "entity": "Los Que Faltaban",
-      "mayor": "Lucía Ubico Alfanca",
-      "infantil": "Sara Miravé Pardo"
+      "date": "08 AGO · 20:30",
+      "title": "XXVI Gran Carrera Pedestre, Memorial Antonio Gutiérrez",
+      "place": "Porches de Galicia",
+      "detail": "Organiza el Club Deportivo A Ixena."
     },
     {
-      "entity": "Peña Los 30",
-      "mayor": "Aitana Martínez Azagra",
-      "infantil": "Irina Romero Falceto"
-    },
-    {
-      "entity": "Peña 10 d'Agosto",
-      "mayor": "India Castán Leiva",
-      "infantil": "Luna Castán Losantos"
+      "date": "08 AGO · 22:00",
+      "title": "Concurso de recortadores, Trofeo Ciudad de la Albahaca",
+      "place": "Plaza de Toros",
+      "detail": "Organiza Tauroemoción."
     }
   ],
   "solemneTriduo": [
     {
       "date": "07 AGO · Día 1",
       "time": "19:30 h",
-      "preacher": "D. José Alegre Lanuza (Vicario General y Moderador de la Curia)",
+      "preacher": "D. José Alegre Lanuza",
       "music": "Coral Diego de Pontac"
     },
     {
       "date": "08 AGO · Día 2",
       "time": "19:30 h",
-      "preacher": "D. Fernando Altemir Pardo (Vicario de Caridad, Evangelización y Formación)",
+      "preacher": "D. Fernando Altemir Pardo",
       "music": "Coro de la Catedral de Huesca"
     },
     {
@@ -534,355 +634,251 @@ export const PRELAURENTIS_2026_FUENTE = {
       "preacher": "P. Pedro Aguado Cuesta, Sch. P. (Obispo de Huesca y de Jaca)",
       "music": "Coro de la Real Basílica (y Solemnes Completas a las 21:00 h)"
     }
-  ],
-  "sports": [
-    {
-      "discipline": "Ajedrez",
-      "tournament": "XXXVI Torneo Internacional «San Lorenzo»",
-      "dateAndVenue": "01 ago · Círculo Oscense",
-      "summary": "Campeón absoluto el Gran Maestro David Lariño (8/9 puntos), seguido de Kostiantyn Zazuliak y Sergio Atarés."
-    },
-    {
-      "discipline": "Atletismo urbano",
-      "tournament": "XXVI Gran Carrera Pedestre · Memorial Antonio Gutiérrez",
-      "dateAndVenue": "08 ago · 20:30 h · Porches de Galicia",
-      "summary": "Doblete del club oscense Intec Zoiti: victoria masculina para Hamza Omari al esprint y femenina para Marta Fontán."
-    },
-    {
-      "discipline": "Pelota y raqueta",
-      "tournament": "XXXV Open de Frontenis y IV Bádminton San Lorenzo",
-      "dateAndVenue": "02–03 y 05 ago · San Jorge y Centro Bádminton",
-      "summary": "Frontenis en los frontones de San Jorge (Club Oscense de Pelota) y IV Torneo Popular del Club Bádminton Huesca."
-    },
-    {
-      "discipline": "Petanca y tiro",
-      "tournament": "Petanca Prelaurentis y San Lorenzo · Tiro con Arco y Olímpico",
-      "dateAndVenue": "25 jul y principios de agosto · Camino Loreto, Plaza Europa y Escriche",
-      "summary": "XXXV Torneo Alegría Laurentina, XXIX Trofeo Club Petanca San Lorenzo, Club Almogávares de Tiro con Arco y Club de Tiro Loreto."
-    }
   ]
 };
 
 export const EDICION_2026_FUENTE = {
-  "highlights": [
-    {
-      "label": "Programa oficial 2026",
-      "value": "288 actos",
-      "detail": "Del domingo 9 al sábado 15 de agosto, precedidos por el Prelaurentis"
-    },
-    {
-      "label": "Pregón y Saludo al Santo",
-      "value": "Valeria Corrales",
-      "detail": "Pregón y cohete el 9 ago (12:00); Saludo al Santo por Carlos Jalle González (09:00)"
-    },
-    {
-      "label": "Parrilla de Oro y Cartel",
-      "value": "Ernesto Escar · Marta Alonso",
-      "detail": "Cartel oficial de Marta Alonso (10 jun, Plaza de Navarra) y Parrilla de Oro 2026 a Ernesto Escar (29 jul)"
-    },
-    {
-      "label": "Hito astronómico 2026",
-      "value": "Eclipse Total · 12 Ago",
-      "detail": "Observación especial en Parque Tecnológico Walqa con el Planetario de Aragón"
-    }
-  ],
-  "stages": [
-    {
-      "stage": "Palacio de Congresos (Exterior)",
-      "scheduleRule": "Conciertos gratuitos a las 00:15 h · Sesiones DJ de 03:00 a 06:30 h",
-      "entries": [
-        {
-          "date": "10 AGO",
-          "lineup": "Fangoria",
-          "extra": "Madrugada: DJ Berni Taberni (03:00–06:30)"
-        },
-        {
-          "date": "11 AGO",
-          "lineup": "Nil Moliner",
-          "extra": "Madrugada: DJ Javi Morata (03:00–06:30)"
-        },
-        {
-          "date": "12 AGO",
-          "lineup": "Big Lois",
-          "extra": "Madrugada: DJ Iván Rico & Carlos Pérez (03:00–06:30)"
-        },
-        {
-          "date": "13 AGO",
-          "lineup": "Nacha Pop",
-          "extra": "Madrugada: DJ Aarón Torres & Coloma (03:00–06:30)"
-        },
-        {
-          "date": "14 AGO",
-          "lineup": "Andrés Campo",
-          "extra": "Concierto y cierre especial techno hasta las 06:30"
-        }
-      ]
-    },
-    {
-      "stage": "Plaza de Navarra",
-      "scheduleRule": "Conciertos a las 23:30 h · Sesiones peñistas y DJs",
-      "entries": [
-        {
-          "date": "09 AGO",
-          "lineup": "DJ Alberto Andreu & Steve Lagarto (mediodía)",
-          "extra": "Noche: DJ GatoBeat"
-        },
-        {
-          "date": "10 AGO",
-          "lineup": "Camellos (Huesca en Tránsito · 23:30)",
-          "extra": "Madrugada: DJ Lori Larraz"
-        },
-        {
-          "date": "11 AGO",
-          "lineup": "Fiesta Ochentera Los 40 Classic (23:30)",
-          "extra": "Madrugada: DJ Apolo White"
-        },
-        {
-          "date": "12 AGO",
-          "lineup": "Deltó! (Tributo a Extremoduro · 23:30)",
-          "extra": "Madrugada: JVX"
-        },
-        {
-          "date": "13 AGO",
-          "lineup": "Huesca en Tránsito: Null, Zumo de Lepra y Fongo (23:30)",
-          "extra": "Madrugada: DJ Álex Sodeto"
-        },
-        {
-          "date": "14 AGO",
-          "lineup": "The Salsa Punk Orkestra (23:30)",
-          "extra": "Madrugada: DJ Latre"
-        }
-      ]
-    },
-    {
-      "stage": "Plaza Luis López Allué (El Mercado)",
-      "scheduleRule": "Verbenas populares con doble sesión diaria: 20:30 h y 24:00 h",
-      "entries": [
-        {
-          "date": "09 AGO",
-          "lineup": "Orquesta Centauro La Grupestra",
-          "extra": "20:30 y 24:00"
-        },
-        {
-          "date": "10 AGO",
-          "lineup": "Orquesta La Fania Perfect",
-          "extra": "20:30 y 24:00"
-        },
-        {
-          "date": "11 AGO",
-          "lineup": "Orquesta Fórmula Show",
-          "extra": "20:30 y 24:00 · Fiesta del Comercio a las 09:30"
-        },
-        {
-          "date": "12 AGO",
-          "lineup": "Orquesta Nueva Alaska",
-          "extra": "20:30 y 24:00"
-        },
-        {
-          "date": "13 AGO",
-          "lineup": "Orquesta Cimarrón",
-          "extra": "20:30 y 24:00"
-        },
-        {
-          "date": "14 AGO",
-          "lineup": "Orquesta Sabor Sabor",
-          "extra": "20:30 y 24:00"
-        }
-      ]
-    },
-    {
-      "stage": "Plaza General Alsina · XXVI Iberi@huesca.folk",
-      "scheduleRule": "Del 9 al 12 de agosto a las 22:30 h · Acceso libre",
-      "entries": [
-        {
-          "date": "09 AGO",
-          "lineup": "Mirlos Folk + Dúo Bourry Rouch",
-          "extra": "Folk aragonés y música pirenaica del Couserans"
-        },
-        {
-          "date": "10 AGO",
-          "lineup": "Berluna + Luna Maquilera",
-          "extra": "Tradición aragonesa mestiza y rondas del norte"
-        },
-        {
-          "date": "11 AGO",
-          "lineup": "Aulaga Folk + Pere Romaní (trío)",
-          "extra": "Folclore extremeño y acordeón de raíz catalana"
-        },
-        {
-          "date": "12 AGO",
-          "lineup": "Olga y los Ministriles",
-          "extra": "Homenaje 50 años de la gaita de boto con Banda de Gaitas"
-        }
-      ]
-    },
-    {
-      "stage": "Plaza de los Fueros de Aragón (Música Electrónica)",
-      "scheduleRule": "Sesiones de electrónica y DJs locales/invitados del 9 al 14 de agosto",
-      "entries": [
-        {
-          "date": "09 AGO",
-          "lineup": "Maratón DJs de apertura (11:00–21:00)",
-          "extra": "Erik Romero, Adrián Roche, Rai y Sergio Aguilar (bares de la plaza)"
-        },
-        {
-          "date": "10–14 AGO",
-          "lineup": "Programación diaria de música electrónica",
-          "extra": "Apolo White, Feel The Beat, PMK, Javi Sánchez y DJs residentes"
-        }
-      ]
-    },
-    {
-      "stage": "Parque Miguel Servet, Parque del Encuentro y Parque Universidad",
-      "scheduleRule": "Solárium (20:00 h) · Suena la Jota (21:00 h) · Reberde Fest · Fuegos",
-      "entries": [
-        {
-          "date": "09–14 AGO",
-          "lineup": "Solárium · Circo y teatro infantil (20:00)",
-          "extra": "Circo Alas (9), Siempre Arriba (10), Trotamundos «Finito infinito» (11), Almozandia «Los Tropezantes» (13)"
-        },
-        {
-          "date": "13 y 14 AGO",
-          "lineup": "Plaza de la Catedral · Circo nocturno (22:00)",
-          "extra": "Cía. La Banda «Yûgen» (13 ago) y Eunoia Kolektiva «Tenet» (14 ago)"
-        },
-        {
-          "date": "10–14 AGO",
-          "lineup": "Parque Miguel Servet · Hinchables y Ciclo «Suena la Jota»",
-          "extra": "Hinchables 17:30–19:30 · «Suena la Jota» (21:00 h, 10–14 ago) · Banda de Música (13 ago)"
-        },
-        {
-          "date": "11 AGO",
-          "lineup": "Parque Universidad · Reberde Fest (19:00)",
-          "extra": "Peña Albahaca Reberde: Ixeya, Radices y Bosnerau"
-        },
-        {
-          "date": "12 AGO",
-          "lineup": "Parque Universidad · Ciclo de conciertos (19:00)",
-          "extra": "Lyfontan, Diana’s Rats y Dedito Finger"
-        },
-        {
-          "date": "09–14 AGO",
-          "lineup": "Parque del Encuentro (Perpetuo Socorro) y Parque Universidad",
-          "extra": "Panda meets Aboudikro (Reggae Sound System), Technakio y juegos creativos «De Cartón»"
-        },
-        {
-          "date": "10 y 13 AGO",
-          "lineup": "Parque Universidad · Fuegos Artificiales",
-          "extra": "10 ago (23:30) celebrado · 13 ago (23:00) suspendido por riesgo de incendios en Las Peñas de Riglos"
-        }
-      ]
-    }
-  ],
   "taurineFair": [
     {
       "date": "07 AGO",
       "time": "18:30",
-      "eventType": "Novillada sin picadores",
+      "eventType": "Novillada sin picadores · V Trofeo San Lorenzo",
       "ranch": "Los Maños",
-      "lineup": "Bruno Martínez, Jaime Torija, Asier Abadiano y Diego Tebas"
+      "lineup": "Cuatro diestros (sin especificar nombres en la web)"
     },
     {
       "date": "08 AGO",
       "time": "18:30",
-      "eventType": "Concurso Nacional de Recortadores",
-      "ranch": "Mollalta",
-      "lineup": "Especialistas nacionales en suerte de recortes, quiebros y saltos"
+      "eventType": "Concurso de recortadores · Trofeo Ciudad de la Albahaca",
+      "ranch": "No especificada",
+      "lineup": "Recortadores participantes (sin especificar nombres en la web)"
     },
     {
       "date": "09 AGO",
       "time": "18:30",
       "eventType": "Becerrada de las Peñas y Casta Aragonesa",
-      "ranch": "Ganadería aragonesa",
-      "lineup": "Participación de las Peñas Recreativas Oscenses y suelta de vacas"
+      "ranch": "No especificada",
+      "lineup": "Peñas Recreativas Oscenses, suelta de vacas"
     },
     {
       "date": "10 AGO",
       "time": "18:30",
-      "eventType": "1.ª Corrida de la Feria de la Albahaca",
+      "eventType": "1.ª Corrida de Feria",
       "ranch": "El Torero",
       "lineup": "El Fandi, Tomás Rufo y Marco Pérez"
     },
     {
       "date": "11 AGO",
       "time": "18:30",
-      "eventType": "2.ª Corrida de la Feria de la Albahaca",
+      "eventType": "2.ª Corrida de Feria",
       "ranch": "El Pilar",
-      "lineup": "Alejandro Talavante, Emilio de Justo y Aarón Palacio"
+      "lineup": "Talavante, Emilio de Justo y Aarón Palacio"
     },
     {
       "date": "12 AGO",
       "time": "18:30",
-      "eventType": "3.ª Corrida de la Feria de la Albahaca",
+      "eventType": "3.ª Corrida de Feria",
       "ranch": "Luis Algarra",
-      "lineup": "Sebastián Castella, Andrés Roca Rey y Cristiano Torres"
+      "lineup": "Sebastián Castella, Roca Rey y Cristiano Torres"
     },
     {
       "date": "13 AGO",
       "time": "18:30",
-      "eventType": "4.ª Corrida · Regreso tras 13 años",
+      "eventType": "4.ª Corrida de Feria",
       "ranch": "Victorino Martín",
       "lineup": "El Cid, Manuel Escribano y Morenito de Aranda"
     },
     {
       "date": "14 AGO",
       "time": "18:30",
-      "eventType": "Corrida de Rejones",
+      "eventType": "Corrida de rejones",
       "ranch": "Luis Albarrán",
       "lineup": "Leonardo Hernández, Lea Vicens y Sergio Pérez de Gregorio"
+    }
+  ],
+  "stages": [
+    {
+      "stage": "Palacio de Congresos (escenario exterior)",
+      "scheduleRule": "Concierto gratuito cada noche a las 00:15 h · DJs de madrugada hasta las 06:30 h",
+      "entries": [
+        {
+          "date": "10 AGO",
+          "lineup": "Fangoria",
+          "extra": "Madrugada: DJ Berni Taberni"
+        },
+        {
+          "date": "11 AGO",
+          "lineup": "Nil Moliner",
+          "extra": "Madrugada: DJ Javi Morata"
+        },
+        {
+          "date": "12 AGO",
+          "lineup": "Big Lois",
+          "extra": "Madrugada: DJ Iván Rico y Carlos Pérez"
+        },
+        {
+          "date": "13 AGO",
+          "lineup": "Nacha Pop",
+          "extra": "Madrugada: DJ Aarón Torres & Coloma"
+        },
+        {
+          "date": "14 AGO",
+          "lineup": "Andrés Campo",
+          "extra": ""
+        }
+      ]
+    },
+    {
+      "stage": "Plaza de Navarra",
+      "scheduleRule": "Concierto nocturno sobre las 23:30 h · DJs peñistas de madrugada",
+      "entries": [
+        {
+          "date": "10 AGO",
+          "lineup": "Huesca en Tránsito y Camellos",
+          "extra": "Madrugada: DJ Lori Larraz"
+        },
+        {
+          "date": "11 AGO",
+          "lineup": "Fiesta ochentera con Los 40 Classic",
+          "extra": "Madrugada: DJ Apolo White"
+        },
+        {
+          "date": "12 AGO",
+          "lineup": "Deltó, tributo a Extremoduro",
+          "extra": "Madrugada: DJ JVX"
+        },
+        {
+          "date": "13 AGO",
+          "lineup": "Huesca en Tránsito: Null, Zumo de Lepra y Fongo",
+          "extra": "Madrugada: DJ Álex Sodeto"
+        },
+        {
+          "date": "14 AGO",
+          "lineup": "Salsa Punk Orkestra",
+          "extra": "Madrugada: DJ Latre"
+        }
+      ]
+    },
+    {
+      "stage": "Plaza Luis López Allué",
+      "scheduleRule": "Verbena doble, a las 20:30 h y a las 00:00 h",
+      "entries": [
+        {
+          "date": "09 AGO",
+          "lineup": "Orquesta Centauro La Grupestra",
+          "extra": ""
+        },
+        {
+          "date": "10 AGO",
+          "lineup": "Orquesta La Fania Perfect",
+          "extra": ""
+        },
+        {
+          "date": "11 AGO",
+          "lineup": "Orquesta Fórmula Show",
+          "extra": ""
+        },
+        {
+          "date": "12 AGO",
+          "lineup": "Orquesta Nueva Alaska",
+          "extra": ""
+        },
+        {
+          "date": "13 AGO",
+          "lineup": "Orquesta Cimarrón",
+          "extra": ""
+        },
+        {
+          "date": "14 AGO",
+          "lineup": "Orquesta Sabor Sabor",
+          "extra": "Doble turno"
+        }
+      ]
+    },
+    {
+      "stage": "Plaza General Alsina · XXVI Festival iberi@huesca.folk",
+      "scheduleRule": "22:30 h, del 9 al 12 de agosto",
+      "entries": [
+        {
+          "date": "09 AGO",
+          "lineup": "Dúo Bourry Rouch / Mirlos Folk",
+          "extra": ""
+        },
+        {
+          "date": "10 AGO",
+          "lineup": "Berluna y Luna Maquilera",
+          "extra": ""
+        },
+        {
+          "date": "11 AGO",
+          "lineup": "Romaní y Aulaga Folk",
+          "extra": ""
+        },
+        {
+          "date": "12 AGO",
+          "lineup": "Olga y Los Ministriles",
+          "extra": "Homenaje a Martín Blecua, Mariano Pascual, Sergi Llena y Barfulaires"
+        }
+      ]
     }
   ],
   "dailySchedule": [
     {
       "dateLabel": "DOM 09 AGO",
-      "title": "Almuerzo Laurentino, Pregón de Valeria Corrales y Chupinazo",
+      "title": "Chupinazo, pregón y primer día de fiestas",
       "items": [
         {
-          "time": "08:00",
-          "category": "Costumbre",
-          "title": "Almuerzo popular del Día 9 en bares, peñas y cuadrillas",
-          "location": "El Tubo, El Coso y Centro"
+          "time": "09:00",
+          "category": "Tradición",
+          "title": "Colocación de la pañoleta a San Juan Bosco",
+          "location": "Colegio Salesianos San Bernardo"
         },
         {
           "time": "09:00",
           "category": "Tradición",
-          "title": "Saludo al Santo y primera pañoleta por Carlos Jalle González · «El nueve a las nueve»",
-          "location": "Plaza de San Lorenzo y Salesianos"
+          "title": "Saludo al santo y colocación de la pañoleta, por Carlos Jalle González",
+          "location": "Plaza de San Lorenzo"
         },
         {
           "time": "10:15",
           "category": "Institucional",
-          "title": "Izado de las banderas de España y Francia con himnos",
+          "title": "Izado de las banderas de Francia y España, con himnos de la Banda de Música",
           "location": "Plaza de la Catedral"
         },
         {
           "time": "11:00",
           "category": "Electrónica",
-          "title": "Sesión DJs de apertura (Erik Romero, Adrián Roche, Rai y Sergio Aguilar · hasta 21:00)",
+          "title": "Sesión de DJs (Erik Romero, Adrián Roche, Rai y Sergio Aguilar)",
           "location": "Plaza de los Fueros de Aragón"
         },
         {
           "time": "12:00",
           "category": "Chupinazo",
-          "title": "Lectura del pregón y lanzamiento del cohete por Valeria Corrales (junto a Lorena Orduna y Nuria Mur)",
-          "location": "Balcón del Ayuntamiento (pantalla gigante en Plaza de Navarra)"
+          "title": "Lectura del pregón y disparo del cohete de inicio de fiestas",
+          "location": "Balcón del Palacio Consistorial"
         },
         {
-          "time": "12:15",
+          "time": "12:00",
           "category": "Cabalgata",
-          "title": "Cabalgata del Pregón con Batucada Sambalá, charangas de peñas y Sonido 54",
-          "location": "Centro de Huesca"
+          "title": "Cabalgata-pregón con Batucada Sambalá, charangas de peñas y Sonido 54",
+          "location": "Catedral, Coso Alto, Porches de Galicia y Plaza de Navarra"
         },
         {
-          "time": "12:30",
+          "time": "13:30",
           "category": "Música",
-          "title": "Sesión DJ Alberto Andreu & Steve Lagarto",
+          "title": "Música con DJ Alberto Andreu y Steve Lagarto",
           "location": "Plaza de Navarra"
         },
         {
           "time": "17:00",
+          "category": "Folclore",
+          "title": "Actuación de la Batucada Sambalá",
+          "location": "Residencia Saturnino López Novoa"
+        },
+        {
+          "time": "17:00",
           "category": "Peñas",
-          "title": "Salida de charangas y pasacalles hacia el coso taurino",
+          "title": "Pasacalles con charangas de peñas hacia la Plaza de Toros",
           "location": "Plaza de Navarra → Plaza de Toros"
         },
         {
@@ -894,578 +890,1348 @@ export const EDICION_2026_FUENTE = {
         {
           "time": "18:30",
           "category": "Toros",
-          "title": "Becerrada de las Peñas y Casta Aragonesa",
+          "title": "Becerrada de las peñas, casta aragonesa y suelta de vacas",
           "location": "Plaza de Toros"
         },
         {
           "time": "19:00",
           "category": "Tradición",
-          "title": "Salida inaugural de Gigantes, Cabezudos y Caballicos (Gaiters de Tierra Plana)",
-          "location": "Plaza de la Catedral → Casco Histórico"
+          "title": "Pasacalles de gigantes, cabezudos y caballicos, con los Gaiters de Tierra Plana",
+          "location": "Plaza de la Catedral y centro"
+        },
+        {
+          "time": "19:30",
+          "category": "Religioso",
+          "title": "Triduo (día 3), preside el obispo Pedro Aguado Cuesta",
+          "location": "Basílica de San Lorenzo"
+        },
+        {
+          "time": "20:00",
+          "category": "Religioso",
+          "title": "Toques de campana tradicionales a mano, Asociación de Campaneros de Puzol",
+          "location": "Catedral de Huesca"
         },
         {
           "time": "20:00",
           "category": "Infantil",
-          "title": "Espectáculo familiar «Circo Alas»",
-          "location": "Solárium (Parque Miguel Servet)"
+          "title": "“Circo Alas”, de Alas Teatro Circo",
+          "location": "Parque Miguel Servet (Solárium)"
         },
         {
           "time": "20:30",
           "category": "Verbena",
-          "title": "Orquesta Centauro La Grupestra (pases 20:30 y 24:00)",
+          "title": "Verbena con la Orquesta Centauro La Grupestra",
           "location": "Plaza Luis López Allué"
+        },
+        {
+          "time": "20:30",
+          "category": "Peñas",
+          "title": "Salida de la Banda de Música y charangas de peñas",
+          "location": "Desde la Plaza de Toros"
+        },
+        {
+          "time": "20:30",
+          "category": "Música",
+          "title": "Animación musical con Sonido 54 (hasta las 23:00)",
+          "location": "Coso Bajo y Plaza de Navarra"
         },
         {
           "time": "21:00",
           "category": "Religioso",
-          "title": "Solemnes Completas (Coral Oscense, Ars Musicae y Orquesta de Cámara)",
+          "title": "Solemnes Completas, Coral Oscense, Coro Ars Musicae y Orquesta de Cámara de Huesca",
           "location": "Basílica de San Lorenzo"
         },
         {
           "time": "21:00",
           "category": "Folclore",
-          "title": "Ronda Jotera de los Balcones (Grupo Folclórico Roldán del Altoaragón)",
-          "location": "Plaza de Navarra y calles del centro"
+          "title": "Ronda jotera de balcones, Grupo Folclórico Roldán del Altoaragón",
+          "location": "Varias calles del centro"
         },
         {
           "time": "22:30",
           "category": "Folk",
-          "title": "XXVI Iberi@huesca.folk: Mirlos Folk + Dúo Bourry Rouch",
+          "title": "Festival iberi@huesca.folk: dúo Bourry Rouch / Mirlos Folk",
           "location": "Plaza General Alsina"
         },
         {
-          "time": "Noche",
-          "category": "Música",
-          "title": "Sesión nocturna con DJ GatoBeat",
+          "time": "23:00",
+          "category": "Folclore",
+          "title": "Ronda a San Lorenzo, Agrupación Folclórica Santa Cecilia y Estirpe de Aragonia",
+          "location": "Plaza de San Lorenzo"
+        },
+        {
+          "time": "23:00",
+          "category": "Electrónica",
+          "title": "Sesión de DJ Apolo White",
+          "location": "Plaza de los Fueros de Aragón"
+        },
+        {
+          "time": "23:30",
+          "category": "Electrónica",
+          "title": "Música con DJ Gatobeat",
           "location": "Plaza de Navarra"
+        },
+        {
+          "time": "00:00",
+          "category": "Verbena",
+          "title": "Verbena con la Orquesta Centauro La Grupestra",
+          "location": "Plaza Luis López Allué"
+        },
+        {
+          "time": "03:00",
+          "category": "Electrónica",
+          "title": "Sesión de DJs Álex Andreu y Alberto Fernández",
+          "location": "Palacio de Congresos (escenario exterior)"
         }
       ]
     },
     {
       "dateLabel": "LUN 10 AGO",
-      "title": "Día Grande de San Lorenzo: Danzantes, Procesión y Fangoria",
+      "title": "Día Grande: procesión, albahaca y primera corrida",
       "items": [
         {
-          "time": "07:00",
+          "time": "08:00",
+          "category": "Pirotecnia",
+          "title": "Dianas y cohetes",
+          "location": "Parque Universidad"
+        },
+        {
+          "time": "08:00",
           "category": "Religioso",
-          "title": "Rosario de la Aurora en honor al patrón",
-          "location": "Basílica de San Lorenzo"
+          "title": "Toques de campana tradicionales a mano",
+          "location": "Catedral de Huesca"
         },
         {
           "time": "08:00",
           "category": "Tradición",
-          "title": "Reparto tradicional de albahaca fresca al repique de campanas",
-          "location": "Coso Bajo y calles del centro"
+          "title": "Reparto de albahaca",
+          "location": "Coso Bajo, Plaza de San Lorenzo"
         },
         {
           "time": "08:30",
-          "category": "Folclore",
-          "title": "Primera actuación de los Danzantes de Huesca con la Banda de Música",
+          "category": "Tradición",
+          "title": "1.ª actuación de los Danzantes de Huesca con la Banda de Música",
           "location": "Plaza de San Lorenzo"
         },
         {
           "time": "09:00",
           "category": "Tradición",
-          "title": "Salida de Gigantes y Cabezudos desde el Ayuntamiento (actuación 12:45 en Catedral)",
-          "location": "Ayuntamiento → Plaza de la Catedral"
+          "title": "Salida de la Comparsa de Gigantes, Cabezudos y Caballicos",
+          "location": "Palacio Consistorial"
         },
         {
           "time": "09:15",
           "category": "Religioso",
-          "title": "Solemne Procesión con el busto-relicario del patrón hacia la Catedral",
-          "location": "Casco Histórico"
+          "title": "Solemne Procesión de San Lorenzo",
+          "location": "Basílica de San Lorenzo"
         },
         {
-          "time": "10:30",
+          "time": "07:00",
           "category": "Religioso",
-          "title": "Misa Pontifical presidida por el Obispo (Coral Oscense, Ars Nova y Ars Musicae)",
+          "title": "Rosario de la Aurora",
+          "location": "Basílica de San Lorenzo"
+        },
+        {
+          "time": "10:15",
+          "category": "Religioso",
+          "title": "Misa Pontifical, preside Pedro Aguado Cuesta",
           "location": "Basílica de San Lorenzo"
         },
         {
           "time": "11:00",
           "category": "Infantil",
-          "title": "Gran Parque Infantil de Hinchables (sesión de 11:00–14:00 y tarde 17:30–19:30)",
-          "location": "Barrio de Santiago (C/ Santo Cristo de los Milagros)"
+          "title": "Gran parque infantil de hinchables",
+          "location": "Barrio de Santiago, c/ Santo Cristo de los Milagros"
         },
         {
-          "time": "14:00",
-          "category": "Gastronomía",
-          "title": "Comida tradicional oscense de pollo al chilindrón",
-          "location": "Hogares y restaurantes"
+          "time": "12:00",
+          "category": "Música",
+          "title": "Actuación de El Mal de Sambito",
+          "location": "Plaza de Navarra"
+        },
+        {
+          "time": "12:00",
+          "category": "Peñas",
+          "title": "Pasacalles de la Charanga de Tardienta",
+          "location": "Barrio María Auxiliadora"
+        },
+        {
+          "time": "12:00",
+          "category": "Peñas",
+          "title": "Actuación de la Charanga La Unión",
+          "location": "Centro de la ciudad"
+        },
+        {
+          "time": "12:00",
+          "category": "Peñas",
+          "title": "Actuación de la Charanga Pintakoda",
+          "location": "Centro de la ciudad"
+        },
+        {
+          "time": "12:00",
+          "category": "Peñas",
+          "title": "Actuación de la Charanga Plin Floid",
+          "location": "Asociación Vecinos Casco Viejo"
+        },
+        {
+          "time": "12:30",
+          "category": "Institucional",
+          "title": "“Hoy por Hoy Aragón” en estudio móvil, Radio Huesca SER",
+          "location": "Plaza de San Lorenzo"
+        },
+        {
+          "time": "12:30",
+          "category": "Infantil",
+          "title": "Títeres “Las aventuras de Gorgorito”",
+          "location": "Parque Miguel Servet"
+        },
+        {
+          "time": "12:30",
+          "category": "Folclore",
+          "title": "Baile folclórico, Grupo de Danza Ecuatoriana Juventud Unida",
+          "location": "Residencia Misioneras de Ntra. Sra. del Pilar"
+        },
+        {
+          "time": "12:30",
+          "category": "Folclore",
+          "title": "Batucada Samba Norte",
+          "location": "Residencia Ntra. Sra. de la Merced"
+        },
+        {
+          "time": "12:45",
+          "category": "Tradición",
+          "title": "Comparsa de Gigantes, Cabezudos y Caballicos",
+          "location": "Plaza de la Catedral"
+        },
+        {
+          "time": "17:00",
+          "category": "Folclore",
+          "title": "Baile folclórico, Grupo de Danza Ecuatoriana Juventud Unida",
+          "location": "Centro Manuel Artero (Valentia Huesca)"
+        },
+        {
+          "time": "17:00",
+          "category": "Peñas",
+          "title": "Pasacalles con charangas de peñas",
+          "location": "Plaza de Navarra → Plaza de Toros"
+        },
+        {
+          "time": "17:30",
+          "category": "Infantil",
+          "title": "Parque infantil de hinchables",
+          "location": "Barrio de Santiago, c/ Santo Cristo de los Milagros"
+        },
+        {
+          "time": "18:00",
+          "category": "Tradición",
+          "title": "Pasacalles de la Banda de Música de Huesca",
+          "location": "Plaza de Navarra → Plaza de Toros"
         },
         {
           "time": "18:30",
           "category": "Toros",
-          "title": "Corrida de El Torero: El Fandi (2 orejas) y Marco Pérez (2 orejas), por la puerta grande",
+          "title": "1.ª corrida de feria (ganadería El Torero): El Fandi, Tomás Rufo y Marco Pérez",
           "location": "Plaza de Toros"
+        },
+        {
+          "time": "19:00",
+          "category": "Peñas",
+          "title": "Pasabares con la charanga El Pincho",
+          "location": "Desde Plaza Santo Domingo"
+        },
+        {
+          "time": "19:00",
+          "category": "Electrónica",
+          "title": "Tardeo “Remember” con DJ Isma Nordic y DJ Nino",
+          "location": "Plaza de los Fueros de Aragón"
         },
         {
           "time": "20:00",
           "category": "Infantil",
-          "title": "Espectáculo «Siempre Arriba»",
-          "location": "Solárium (Parque Miguel Servet)"
+          "title": "Espectáculo familiar “Hoy sí!”, de Siempre Arriba",
+          "location": "Parque Miguel Servet (Solárium)"
         },
         {
           "time": "20:30",
           "category": "Verbena",
-          "title": "Orquesta La Fania Perfect (pases 20:30 y 24:00)",
+          "title": "Verbena con la Orquesta La Fania Perfect",
           "location": "Plaza Luis López Allué"
+        },
+        {
+          "time": "20:30",
+          "category": "Peñas",
+          "title": "Salida de la Banda de Música y charangas de peñas",
+          "location": "Desde la Plaza de Toros"
+        },
+        {
+          "time": "20:30",
+          "category": "Música",
+          "title": "Animación musical con Sonido 54 (hasta las 23:00)",
+          "location": "Coso Bajo y Plaza de Navarra"
         },
         {
           "time": "21:00",
           "category": "Folclore",
-          "title": "Ciclo «Suena la Jota»",
+          "title": "“Suena la Jota”, Asociación Folclórica Santa Cecilia",
           "location": "Parque Miguel Servet"
+        },
+        {
+          "time": "21:30",
+          "category": "Folclore",
+          "title": "Actuación de la batucada Baruca Drums",
+          "location": "Plaza de la Inmaculada"
         },
         {
           "time": "22:30",
           "category": "Folk",
-          "title": "XXVI Iberi@huesca.folk: Berluna + Luna Maquilera",
+          "title": "Festival iberi@huesca.folk: Berluna y Luna Maquilera",
           "location": "Plaza General Alsina"
         },
         {
           "time": "23:30",
           "category": "Pirotecnia",
-          "title": "Primer castillo de fuegos artificiales",
+          "title": "Colección de fuegos artificiales (hora sujeta al tiempo)",
           "location": "Parque Universidad"
         },
         {
           "time": "23:30",
-          "category": "Música",
-          "title": "Camellos (Huesca en Tránsito) + DJ Lori Larraz",
+          "category": "Concierto",
+          "title": "Concierto de Huesca en Tránsito y Camellos",
           "location": "Plaza de Navarra"
+        },
+        {
+          "time": "23:30",
+          "category": "Folclore",
+          "title": "Actuación de la batucada Baruca Drums",
+          "location": "Plaza de San Antonio"
+        },
+        {
+          "time": "00:00",
+          "category": "Verbena",
+          "title": "Verbena con la Orquesta La Fania Perfect",
+          "location": "Plaza Luis López Allué"
+        },
+        {
+          "time": "00:00",
+          "category": "Peñas",
+          "title": "Actuación de la Charanga Os Mozés",
+          "location": "Centro de la ciudad"
+        },
+        {
+          "time": "00:00",
+          "category": "Electrónica",
+          "title": "Sesión de DJ Feel The Beat",
+          "location": "Plaza de los Fueros de Aragón"
         },
         {
           "time": "00:15",
           "category": "Concierto",
-          "title": "Fangoria + madrugada con DJ Berni Taberni (03:00–06:30)",
-          "location": "Palacio de Congresos (Exterior)"
+          "title": "Concierto de Fangoria",
+          "location": "Palacio de Congresos (escenario exterior)"
+        },
+        {
+          "time": "01:00",
+          "category": "Electrónica",
+          "title": "DJ Sessions con DJ Lori Larraz",
+          "location": "Plaza de Navarra (espacio peñista)"
+        },
+        {
+          "time": "03:00",
+          "category": "Electrónica",
+          "title": "DJ Sessions con DJ Berni Taberni",
+          "location": "Palacio de Congresos (escenario exterior)"
         }
       ]
     },
     {
       "dateLabel": "MAR 11 AGO",
-      "title": "Día de la Cofradía, Fiesta del Comercio, Reberde Fest y Nil Moliner",
+      "title": "Segunda corrida y Reberde Fest",
       "items": [
+        {
+          "time": "07:30",
+          "category": "Peñas",
+          "title": "Pasacalles matinal hasta la Plaza de Toros",
+          "location": "Hasta Plaza de Toros"
+        },
         {
           "time": "08:00",
           "category": "Toros",
-          "title": "Suelta de vaquillas matinales con la charanga de la Peña Zoiti",
+          "title": "Suelta de vaquillas, charanga de la Peña Zoiti",
           "location": "Plaza de Toros"
         },
         {
           "time": "09:30",
           "category": "Comercio",
-          "title": "Fiesta del Comercio Oscense, apertura del barril y Danzantes con la Banda de Música",
+          "title": "Fiesta tradicional del comercio oscense, con Danzantes y Banda de Música",
           "location": "Plaza Luis López Allué"
         },
         {
           "time": "11:00",
-          "category": "Religioso",
-          "title": "Misa de la Cofradía de San Lorenzo con la Agrupación Folclórica Santa Cecilia",
-          "location": "Basílica de San Lorenzo"
+          "category": "Deporte",
+          "title": "Gran simultánea de ajedrez, Club Jaque",
+          "location": "Parque Miguel Servet"
         },
         {
           "time": "11:00",
-          "category": "Deporte",
-          "title": "Gran Simultánea de Ajedrez San Lorenzo (11:00–13:00, Club Jaque) e hinchables en La Encarnación (11:00–14:00 y 17:30–19:30)",
-          "location": "Parque Miguel Servet y La Encarnación"
+          "category": "Gastronomía",
+          "title": "Reparto de melocotón con vino y ronda parrillera",
+          "location": "Plaza San Lorenzo"
+        },
+        {
+          "time": "11:30",
+          "category": "Infantil",
+          "title": "Animación infantil y actividades creativas “De Cartón”",
+          "location": "Parque del Encuentro"
+        },
+        {
+          "time": "11:30",
+          "category": "Infantil",
+          "title": "Encierro infantil con la Charanga Chilindrón",
+          "location": "Plaza Lizana, Coso Alto, Porches de Galicia y Plaza de Navarra"
         },
         {
           "time": "11:45",
           "category": "Folclore",
-          "title": "Actuaciones sociales de los Danzantes (11:45 Rey Ardid · 12:30 Cruz Blanca)",
-          "location": "Residencias de Huesca"
+          "title": "Actuación de los Danzantes y la Banda de Música",
+          "location": "Residencia de Mayores Rey Ardid"
         },
         {
           "time": "12:00",
           "category": "Peñas",
-          "title": "Mañanas peñistas (Zoiti, La Parrilla y Los Que Faltaban), Ronda Parrillera (Toño Julve) y charangas (Pintakoda, Os Mozés, La Unión, Plin Floid)",
-          "location": "Plaza de Navarra y San Lorenzo"
+          "title": "Pasacalles de la charanga de Tardienta",
+          "location": "Casco Viejo"
+        },
+        {
+          "time": "12:00",
+          "category": "Infantil",
+          "title": "Magia con Magic Rey, hinchables y pintacaras",
+          "location": "Plaza de Navarra"
+        },
+        {
+          "time": "12:00",
+          "category": "Infantil",
+          "title": "Espectáculo familiar “Maricastaña”, Titiriteros de Binéfar",
+          "location": "Palacio de Congresos"
+        },
+        {
+          "time": "12:00",
+          "category": "Peñas",
+          "title": "Pasacalles de la charanga Pintakoda",
+          "location": "Centro de la ciudad"
+        },
+        {
+          "time": "12:00",
+          "category": "Tradición",
+          "title": "Comparsa de gigantes, cabezudos y caballicos",
+          "location": "Barrios Perpetuo Socorro, Santo Domingo y San Martín"
+        },
+        {
+          "time": "12:30",
+          "category": "Infantil",
+          "title": "Títeres “Las Aventuras de Pelegrín”, Teatro Arbolé",
+          "location": "Parque Miguel Servet"
+        },
+        {
+          "time": "12:30",
+          "category": "Folclore",
+          "title": "Actuación de Dixie Four",
+          "location": "Residencia Avenida"
+        },
+        {
+          "time": "12:30",
+          "category": "Folclore",
+          "title": "Danzantes y Banda de Música",
+          "location": "Casa Familiar San Lorenzo de Cruz Blanca"
+        },
+        {
+          "time": "12:30",
+          "category": "Folclore",
+          "title": "Grupo Folclórico Santa Cecilia",
+          "location": "Residencia Santo Cristo de los Milagros"
+        },
+        {
+          "time": "17:00",
+          "category": "Folclore",
+          "title": "Actuación de Dixie Four",
+          "location": "Residencia de Mayores Ciudad de Huesca"
+        },
+        {
+          "time": "17:00",
+          "category": "Peñas",
+          "title": "Pasacalles con charangas de peñas",
+          "location": "Plaza de Navarra → Plaza de Toros"
+        },
+        {
+          "time": "18:00",
+          "category": "Tradición",
+          "title": "Pasacalles de la Banda de Música",
+          "location": "Plaza de Navarra → Plaza de Toros"
         },
         {
           "time": "18:30",
           "category": "Toros",
-          "title": "Corrida de El Pilar: Talavante, Emilio de Justo y puerta grande de Aarón Palacio (2 orejas)",
+          "title": "2.ª corrida de feria (ganadería El Pilar): Talavante, Emilio de Justo y Aarón Palacio",
           "location": "Plaza de Toros"
         },
         {
+          "time": "18:30",
+          "category": "Infantil",
+          "title": "“De Cartón” (2.ª sesión)",
+          "location": "Parque del Encuentro"
+        },
+        {
           "time": "19:00",
-          "category": "Festival",
-          "title": "Reberde Fest (Peña Albahaca Reberde): Ixeya, Radices y Bosnerau",
+          "category": "Concierto",
+          "title": "Reberde Fest: Ixeya, Radices y Bosnerau",
           "location": "Parque Universidad"
         },
         {
           "time": "20:00",
           "category": "Infantil",
-          "title": "Trotamundos: «Finito infinito»",
-          "location": "Solárium (Parque Miguel Servet)"
+          "title": "Espectáculo familiar “Finito infinito”, de Trotamundos",
+          "location": "Parque Miguel Servet (Solárium)"
+        },
+        {
+          "time": "20:00",
+          "category": "Folclore",
+          "title": "Actuación de la batucada Samba Norte",
+          "location": "Porches de Galicia"
         },
         {
           "time": "20:30",
           "category": "Verbena",
-          "title": "Orquesta Fórmula Show (pases 20:30 y 24:00)",
+          "title": "Verbena con la Orquesta Fórmula Show",
           "location": "Plaza Luis López Allué"
+        },
+        {
+          "time": "20:30",
+          "category": "Peñas",
+          "title": "Salida de la Banda de Música y charangas de peñas",
+          "location": "Desde la Plaza de Toros"
+        },
+        {
+          "time": "20:30",
+          "category": "Música",
+          "title": "Animación musical con Sonido 54 (hasta las 23:00)",
+          "location": "Coso Bajo y Plaza de Navarra"
         },
         {
           "time": "21:00",
           "category": "Folclore",
-          "title": "Ciclo «Suena la Jota»",
+          "title": "“Suena la Jota”, Asociación Folclórica Elenco",
           "location": "Parque Miguel Servet"
+        },
+        {
+          "time": "21:30",
+          "category": "Folclore",
+          "title": "Actuación de Dixie Four",
+          "location": "Plaza de la Inmaculada"
         },
         {
           "time": "22:30",
           "category": "Folk",
-          "title": "XXVI Iberi@huesca.folk: Aulaga Folk + Pere Romaní (trío)",
+          "title": "Festival iberi@huesca.folk: Romaní y Aulaga Folk",
           "location": "Plaza General Alsina"
         },
         {
+          "time": "23:00",
+          "category": "Folclore",
+          "title": "Actuación de la batucada Samba Norte",
+          "location": "Plaza del Justicia"
+        },
+        {
+          "time": "23:00",
+          "category": "Electrónica",
+          "title": "DJ sessions con DJ PMK y RAI",
+          "location": "Plaza de los Fueros de Aragón"
+        },
+        {
           "time": "23:30",
-          "category": "Música",
-          "title": "Fiesta Los 40 Classic + DJ Apolo White",
+          "category": "Concierto",
+          "title": "Fiesta ochentera con Los 40 Classic",
           "location": "Plaza de Navarra"
+        },
+        {
+          "time": "00:00",
+          "category": "Verbena",
+          "title": "Verbena con la Orquesta Fórmula Show",
+          "location": "Plaza Luis López Allué"
+        },
+        {
+          "time": "00:00",
+          "category": "Peñas",
+          "title": "Pasacalles de la charanga Os Mozés",
+          "location": "Centro de la ciudad"
         },
         {
           "time": "00:15",
           "category": "Concierto",
-          "title": "Nil Moliner + madrugada con DJ Javi Morata (03:00–06:30)",
-          "location": "Palacio de Congresos (Exterior)"
+          "title": "Concierto de Nil Moliner",
+          "location": "Palacio de Congresos"
+        },
+        {
+          "time": "01:00",
+          "category": "Electrónica",
+          "title": "DJ sessions con DJ Apolo White",
+          "location": "Plaza de Navarra (espacio peñista)"
+        },
+        {
+          "time": "03:00",
+          "category": "Electrónica",
+          "title": "DJ sessions con DJ Javi Morata",
+          "location": "Palacio de Congresos"
         }
       ]
     },
     {
-      "dateLabel": "MIÉ 12 AGO",
-      "title": "Presentación Infantil, Eclipse Total de Sol, Roca Rey y Big Lois",
+      "dateLabel": "MIE 12 AGO",
+      "title": "Tercera corrida y eclipse total en Walqa",
       "items": [
+        {
+          "time": "07:30",
+          "category": "Peñas",
+          "title": "Pasacalles matinal hasta la Plaza de Toros",
+          "location": "Hasta Plaza de Toros"
+        },
         {
           "time": "08:00",
           "category": "Toros",
-          "title": "Vaquillas matinales en la Plaza de Toros",
+          "title": "Suelta de vaquillas, charanga de la Peña 10 D'Agosto",
           "location": "Plaza de Toros"
         },
         {
-          "time": "11:45",
-          "category": "Tradición",
-          "title": "Presentación tradicional de los niños y niñas ante San Lorenzo",
-          "location": "Basílica de San Lorenzo"
+          "time": "10:00",
+          "category": "Deporte",
+          "title": "Finales de los Campeonatos de Hoyete y Tejo para Mayores",
+          "location": "Plaza Europa"
+        },
+        {
+          "time": "11:00",
+          "category": "Peñas",
+          "title": "Ronda charanguera con la Charanga La Unión",
+          "location": "Calle Lanuza"
+        },
+        {
+          "time": "11:00",
+          "category": "Folclore",
+          "title": "Actuación del grupo folclórico Estirpe de Aragonia",
+          "location": "Residencia Vitalia"
         },
         {
           "time": "12:00",
-          "category": "Barrios",
-          "title": "Gigantes y Cabezudos (12:00–13:30: Dr. Artero, Av. Paz, Las Flores y Plaza Cervantes) + hinchables",
-          "location": "María Auxiliadora y Santiago"
+          "category": "Infantil",
+          "title": "Pasacalles itinerante “Rum Rum Trasto Karts”, XIP XAP",
+          "location": "Barrio de San Lorenzo, Pasaje Arco Iris"
         },
         {
-          "time": "Día",
+          "time": "12:00",
+          "category": "Folclore",
+          "title": "Actuación de batucada con Baruca Drums",
+          "location": "Centro Manuel Artero (Valentia Huesca)"
+        },
+        {
+          "time": "12:00",
+          "category": "Peñas",
+          "title": "“Mañanas peñistas”: vermú charanguero",
+          "location": "Plaza de Navarra"
+        },
+        {
+          "time": "12:00",
+          "category": "Infantil",
+          "title": "Espectáculo familiar “Dragoncio”, Titiriteros de Binéfar",
+          "location": "Palacio de Congresos"
+        },
+        {
+          "time": "12:00",
+          "category": "Tradición",
+          "title": "Pasacalles de gigantes, cabezudos y caballicos",
+          "location": "Barrios de María Auxiliadora y Santiago"
+        },
+        {
+          "time": "12:30",
+          "category": "Folclore",
+          "title": "Actuación de Dixie Four",
+          "location": "Barrio de María Auxiliadora, Plaza Cruz Roja"
+        },
+        {
+          "time": "12:45",
+          "category": "Toros",
+          "title": "Homenaje taurino",
+          "location": "Palacio Consistorial, Salón del Justicia"
+        },
+        {
+          "time": "13:00",
+          "category": "Tradición",
+          "title": "Día de las Mairalesas, con Toño Julve",
+          "location": "Local de la Peña Zoiti"
+        },
+        {
+          "time": "17:00",
+          "category": "Folclore",
+          "title": "Actuación de batucada con Baruca Drums",
+          "location": "Residencia Santo Cristo de los Milagros"
+        },
+        {
+          "time": "17:00",
+          "category": "Peñas",
+          "title": "Pasacalles con charangas de peñas",
+          "location": "Plaza de Navarra → Plaza de Toros"
+        },
+        {
+          "time": "18:00",
+          "category": "Tradición",
+          "title": "Pasacalles de la Banda de Música",
+          "location": "Plaza de Navarra → Plaza de Toros"
+        },
+        {
+          "time": "18:15",
           "category": "Astronomía",
-          "title": "Eclipse Total de Sol: observación guiada y pantallas en directo",
-          "location": "Parque Tecnológico Walqa / Planetario"
+          "title": "Apertura del recinto para el eclipse, Planetario de Aragón (gratis)",
+          "location": "Parque Tecnológico Walqa"
         },
         {
           "time": "18:30",
           "category": "Toros",
-          "title": "Corrida de Luis Algarra: Castella y puerta grande de Roca Rey y Cristiano Torres",
+          "title": "3.ª corrida de feria (ganadería Luis Algarra): Sebastián Castella, Roca Rey y Cristiano Torres",
           "location": "Plaza de Toros"
         },
         {
           "time": "19:00",
-          "category": "Música",
-          "title": "Ciclo de conciertos: Lyfontan, Diana’s Rats y Dedito Finger",
+          "category": "Concierto",
+          "title": "Reberde Fest: Lyfontan, Diana's Rats y Dedito Finger",
           "location": "Parque Universidad"
         },
         {
-          "time": "19:00",
-          "category": "Inclusión",
-          "title": "Feria Inclusiva sin ruido ni luces intensas (19:00–20:30)",
-          "location": "Recinto Ferial"
+          "time": "19:30",
+          "category": "Astronomía",
+          "title": "Inicio del eclipse total de Sol, con divulgación y DJ Íñigo Perlez (gratis)",
+          "location": "Parque Tecnológico Walqa"
         },
         {
           "time": "20:30",
           "category": "Verbena",
-          "title": "Orquesta Nueva Alaska (pases 20:30 y 24:00)",
+          "title": "Verbena con la Orquesta Nueva Alaska",
           "location": "Plaza Luis López Allué"
+        },
+        {
+          "time": "20:30",
+          "category": "Peñas",
+          "title": "Salida de la Banda de Música y charangas de peñas",
+          "location": "Plaza de Toros → Plaza de Navarra"
+        },
+        {
+          "time": "20:30",
+          "category": "Música",
+          "title": "Animación musical con Sonido 54 (hasta las 23:00)",
+          "location": "Coso Bajo y Plaza de Navarra"
         },
         {
           "time": "21:00",
           "category": "Folclore",
-          "title": "Ciclo «Suena la Jota»",
+          "title": "Actuación de Dixie Four",
+          "location": "Plaza San Antonio"
+        },
+        {
+          "time": "21:00",
+          "category": "Folclore",
+          "title": "Jota con el grupo folclórico Estirpe de Aragón",
           "location": "Parque Miguel Servet"
+        },
+        {
+          "time": "22:00",
+          "category": "Peñas",
+          "title": "Concierto de la Charanga de Tardienta",
+          "location": "Restaurante La Olla de Huesca"
         },
         {
           "time": "22:30",
           "category": "Folk",
-          "title": "Clausura Iberi@huesca.folk: Olga y los Ministriles (50 años gaita de boto)",
+          "title": "Festival iberi@huesca.folk: Olga y Los Ministriles",
           "location": "Plaza General Alsina"
         },
         {
+          "time": "22:30",
+          "category": "Peñas",
+          "title": "Concierto de la Charanga de Tardienta",
+          "location": "Plaza de la Catedral"
+        },
+        {
+          "time": "22:30",
+          "category": "Folclore",
+          "title": "Actuación de Dixie Four",
+          "location": "Plaza Santo Domingo"
+        },
+        {
+          "time": "22:30",
+          "category": "Astronomía",
+          "title": "Observación de las Perseidas, Planetario de Aragón (gratis)",
+          "location": "Parque Tecnológico Walqa"
+        },
+        {
+          "time": "23:00",
+          "category": "Electrónica",
+          "title": "Sesión de DJ Rai",
+          "location": "Plaza de los Fueros de Aragón"
+        },
+        {
           "time": "23:30",
-          "category": "Música",
-          "title": "Deltó! (Tributo a Extremoduro) + JVX",
+          "category": "Concierto",
+          "title": "Concierto de Deltó, tributo a Extremoduro",
           "location": "Plaza de Navarra"
+        },
+        {
+          "time": "00:00",
+          "category": "Verbena",
+          "title": "Verbena con la Orquesta Nueva Alaska",
+          "location": "Plaza Luis López Allué"
         },
         {
           "time": "00:15",
           "category": "Concierto",
-          "title": "Big Lois + madrugada con DJ Iván Rico & Carlos Pérez (03:00–06:30)",
-          "location": "Palacio de Congresos (Exterior)"
+          "title": "Concierto de Big Lois",
+          "location": "Palacio de Congresos"
+        },
+        {
+          "time": "01:00",
+          "category": "Electrónica",
+          "title": "Sesión de DJ JVX",
+          "location": "Plaza de Navarra (espacio peñista)"
+        },
+        {
+          "time": "03:00",
+          "category": "Electrónica",
+          "title": "Sesión de DJs Iván Rico y Carlos Pérez",
+          "location": "Palacio de Congresos"
         }
       ]
     },
     {
       "dateLabel": "JUE 13 AGO",
-      "title": "Encierro Infantil, Victorino Martín, Circo en Catedral y Nacha Pop",
+      "title": "Cuarta corrida y circo Yûgen",
       "items": [
         {
           "time": "07:30",
           "category": "Peñas",
-          "title": "Pasacalles matinales de las peñas hacia el coso taurino",
-          "location": "Centro → Plaza de Toros"
+          "title": "Pasacalles matinal hasta la Plaza de Toros",
+          "location": "Hasta Plaza de Toros"
         },
         {
           "time": "08:00",
           "category": "Toros",
-          "title": "Suelta de vaquillas matinales amenizada por charangas",
+          "title": "Suelta de vaquillas, charanga de la Peña Alegría Laurentina",
           "location": "Plaza de Toros"
+        },
+        {
+          "time": "10:00",
+          "category": "Deporte",
+          "title": "Finales del Campeonato de Rana para Mayores",
+          "location": "Plaza Europa"
         },
         {
           "time": "11:00",
           "category": "Infantil",
-          "title": "Encierro infantil con minibueyes y carretones + parques refrescantes (Martínez de Velasco)",
-          "location": "Plaza de San Lorenzo → Plaza de Toros"
+          "title": "Encierro infantil con mini bueyes, luego encuentro con toreros",
+          "location": "Plaza San Lorenzo → Plaza de Toros"
+        },
+        {
+          "time": "11:00",
+          "category": "Infantil",
+          "title": "Gran parque infantil de hinchables",
+          "location": "Barrio de La Encarnación, av. Martínez de Velasco"
+        },
+        {
+          "time": "11:30",
+          "category": "Folclore",
+          "title": "Actuación de Dixie Four",
+          "location": "Residencia de Mayores Sagrada Familia"
+        },
+        {
+          "time": "12:00",
+          "category": "Música",
+          "title": "Concierto de la Banda de Música de Huesca",
+          "location": "Parque Miguel Servet (Paseo Central)"
+        },
+        {
+          "time": "12:00",
+          "category": "Infantil",
+          "title": "“Mañanas Peñistas”, actuación infantil de Al Ritmo de Sonrisas",
+          "location": "Plaza de Navarra"
+        },
+        {
+          "time": "12:00",
+          "category": "Peñas",
+          "title": "Actuación de la charanga Pintakoda",
+          "location": "Centro de la ciudad"
+        },
+        {
+          "time": "12:00",
+          "category": "Tradición",
+          "title": "Pasacalles de gigantes, cabezudos y caballicos",
+          "location": "Barrios de La Encarnación y San José"
+        },
+        {
+          "time": "12:30",
+          "category": "Folclore",
+          "title": "Actuación del grupo folclórico Roldán del Altoaragón",
+          "location": "Residencia Ntra. Sra. del Pilar"
+        },
+        {
+          "time": "16:00",
+          "category": "Peñas",
+          "title": "Actuación de la Charanga La Unión",
+          "location": "Bar-Restaurante Hervi"
+        },
+        {
+          "time": "17:00",
+          "category": "Folclore",
+          "title": "Actuación del grupo folclórico Elenco Aragonés",
+          "location": "Residencia Saturnino López Novoa"
+        },
+        {
+          "time": "17:00",
+          "category": "Peñas",
+          "title": "Pasacalles con charangas de peñas",
+          "location": "Plaza de Navarra → Plaza de Toros"
+        },
+        {
+          "time": "17:00",
+          "category": "Concierto",
+          "title": "Concierto de reggae: Panda meets Aboudikro",
+          "location": "Parque del Encuentro"
+        },
+        {
+          "time": "17:30",
+          "category": "Infantil",
+          "title": "Gran parque infantil de hinchables",
+          "location": "Barrio de La Encarnación"
+        },
+        {
+          "time": "18:00",
+          "category": "Tradición",
+          "title": "Pasacalles de la Banda de Música",
+          "location": "Plaza de Navarra → Plaza de Toros"
         },
         {
           "time": "18:30",
           "category": "Toros",
-          "title": "Regreso de Victorino Martín: El Cid, Escribano y Morenito de Aranda (puerta grande con el ganadero)",
+          "title": "4.ª corrida de feria (ganadería Victorino Martín): El Cid, Manuel Escribano y Morenito de Aranda",
           "location": "Plaza de Toros"
         },
         {
-          "time": "19:00",
-          "category": "Inclusión",
-          "title": "Segunda franja de Feria Inclusiva (19:00–20:30)",
-          "location": "Recinto Ferial"
+          "time": "18:30",
+          "category": "Toros",
+          "title": "Boloencierro, Peña Albahaca Reberde",
+          "location": "Calle Zarandia"
         },
         {
           "time": "20:00",
           "category": "Infantil",
-          "title": "Almozandia Teatro «Los Tropezantes» + concierto de la Banda de Música de Huesca",
-          "location": "Solárium (Parque Miguel Servet)"
+          "title": "Espectáculo familiar “Los Tropezantes”, de Almozandia Teatro",
+          "location": "Parque Miguel Servet (Solárium)"
         },
         {
           "time": "20:30",
           "category": "Verbena",
-          "title": "Orquesta Cimarrón (pases 20:30 y 24:00)",
+          "title": "Verbena con la Orquesta Cimarrón",
           "location": "Plaza Luis López Allué"
+        },
+        {
+          "time": "20:30",
+          "category": "Peñas",
+          "title": "Salida de la Banda de Música y charangas de peñas",
+          "location": "Desde la Plaza de Toros"
+        },
+        {
+          "time": "20:30",
+          "category": "Música",
+          "title": "Animación musical con Sonido 54 (hasta las 23:00)",
+          "location": "Coso Bajo y Plaza de Navarra"
         },
         {
           "time": "21:00",
           "category": "Folclore",
-          "title": "Ciclo «Suena la Jota»",
+          "title": "“Suena la Jota”, por Roldán del Altoaragón",
           "location": "Parque Miguel Servet"
         },
         {
           "time": "22:00",
           "category": "Circo",
-          "title": "Compañía La Banda: «Yûgen»",
+          "title": "Circo “Yûgen”, de La Banda (sin confirmar si es apto para público infantil)",
           "location": "Plaza de la Catedral"
         },
         {
           "time": "23:00",
           "category": "Pirotecnia",
-          "title": "Segunda colección de fuegos artificiales (suspendida por riesgo de incendios en Las Peñas de Riglos)",
-          "location": "Parque Universidad (Suspendido)"
+          "title": "Colección de fuegos artificiales (hora sujeta al tiempo)",
+          "location": "Parque Universidad"
+        },
+        {
+          "time": "23:00",
+          "category": "Gastronomía",
+          "title": "Melocotonada con la charanga Chilindrón",
+          "location": "Porches de Galicia"
+        },
+        {
+          "time": "23:00",
+          "category": "Electrónica",
+          "title": "Sesión de DJ Javi Sánchez",
+          "location": "Plaza de los Fueros de Aragón"
         },
         {
           "time": "23:30",
-          "category": "Música",
-          "title": "Huesca en Tránsito: Null, Zumo de Lepra y Fongo + DJ Álex Sodeto",
+          "category": "Concierto",
+          "title": "Concierto “Huesca en Tránsito”: Null, Zumo de Lepra y Fongo",
           "location": "Plaza de Navarra"
+        },
+        {
+          "time": "00:00",
+          "category": "Verbena",
+          "title": "Verbena con la Orquesta Cimarrón",
+          "location": "Plaza Luis López Allué"
+        },
+        {
+          "time": "00:00",
+          "category": "Peñas",
+          "title": "Actuación de la charanga Os Mozés",
+          "location": "Parque Bar"
         },
         {
           "time": "00:15",
           "category": "Concierto",
-          "title": "Nacha Pop + madrugada con DJ Aarón Torres & Coloma (03:00–06:30)",
-          "location": "Palacio de Congresos (Exterior)"
+          "title": "Concierto de Nacha Pop",
+          "location": "Palacio de Congresos"
+        },
+        {
+          "time": "01:00",
+          "category": "Electrónica",
+          "title": "DJ Sessions con DJ Álex Sodeto",
+          "location": "Plaza de Navarra (espacio peñista)"
+        },
+        {
+          "time": "03:00",
+          "category": "Electrónica",
+          "title": "DJ Sessions con DJ Aarón Torres & Coloma",
+          "location": "Palacio de Congresos"
         }
       ]
     },
     {
       "dateLabel": "VIE 14 AGO",
-      "title": "Barrios, Gaiteros, Rejones, Circo en Catedral y Andrés Campo",
+      "title": "Corrida de rejones y Trobada de Gaiteros de Aragón",
       "items": [
         {
+          "time": "07:30",
+          "category": "Peñas",
+          "title": "Pasacalles matinal hasta la Plaza de Toros",
+          "location": "Hasta Plaza de Toros"
+        },
+        {
+          "time": "08:00",
+          "category": "Toros",
+          "title": "Suelta de vaquillas, charanga de la Peña Los Que Faltaban",
+          "location": "Plaza de Toros"
+        },
+        {
+          "time": "08:30",
+          "category": "Deporte",
+          "title": "Final del Torneo de Petanca San Lorenzo para mayores",
+          "location": "Plaza Europa"
+        },
+        {
+          "time": "11:00",
+          "category": "Institucional",
+          "title": "Reconocimiento a los oscenses en el exterior (requiere inscripción)",
+          "location": "Palacio Consistorial"
+        },
+        {
+          "time": "11:00",
+          "category": "Infantil",
+          "title": "Parque infantil de hinchables",
+          "location": "Barrio de María Auxiliadora, c/ Alcalde Emilio Miravé"
+        },
+        {
+          "time": "11:00",
+          "category": "Folclore",
+          "title": "Actuación del Grupo Folclórico San Lorenzo",
+          "location": "Residencia Vitalia"
+        },
+        {
+          "time": "11:00",
+          "category": "Peñas",
+          "title": "Concierto de la Charanga de Tardienta",
+          "location": "Casa Aísa"
+        },
+        {
+          "time": "11:00",
+          "category": "Peñas",
+          "title": "Actuación de la Charanga La Unión",
+          "location": "Residencia de Mayores “Avenida”"
+        },
+        {
           "time": "12:00",
-          "category": "Barrios",
-          "title": "Gigantes, Cabezudos y Caballicos con gaiteros (12:00–13:30: Av. Danzantes, Santa Clara y Plaza San Antonio) + hinchables de agua",
-          "location": "Santo Domingo, San Martín y San Lorenzo"
+          "category": "Peñas",
+          "title": "Concierto de la Charanga Chilindrón",
+          "location": "Residencia Rey Ardid"
+        },
+        {
+          "time": "12:00",
+          "category": "Peñas",
+          "title": "Actuación de la Charanga Plin Floid",
+          "location": "Casa Familiar San Lorenzo de HHFF de Cruz Blanca"
+        },
+        {
+          "time": "12:00",
+          "category": "Peñas",
+          "title": "Actuación de la Charanga Pintakoda",
+          "location": "Residencia Ciudad de Huesca"
+        },
+        {
+          "time": "12:00",
+          "category": "Peñas",
+          "title": "Actuación de la Charanga Os Mozés",
+          "location": "Residencia Ntra. Sra. de la Merced"
+        },
+        {
+          "time": "12:00",
+          "category": "Tradición",
+          "title": "Pasacalles de gigantes, cabezudos y caballicos",
+          "location": "Barrios de Santo Domingo, San Martín y San Lorenzo"
+        },
+        {
+          "time": "12:30",
+          "category": "Peñas",
+          "title": "“Mañanas Peñistas”, con el mariachi Al Son de México",
+          "location": "Plaza de Navarra"
+        },
+        {
+          "time": "16:00",
+          "category": "Peñas",
+          "title": "Actuación de la Charanga La Unión",
+          "location": "Bar-Restaurante Hervi"
+        },
+        {
+          "time": "17:00",
+          "category": "Peñas",
+          "title": "Pasacalles con charangas de peñas",
+          "location": "Plaza de Navarra → Plaza de Toros"
+        },
+        {
+          "time": "17:00",
+          "category": "Concierto",
+          "title": "Concierto de Technakio",
+          "location": "Parque del Encuentro"
+        },
+        {
+          "time": "17:30",
+          "category": "Infantil",
+          "title": "Parque de hinchables (2.º turno)",
+          "location": "Barrio de María Auxiliadora"
+        },
+        {
+          "time": "18:00",
+          "category": "Tradición",
+          "title": "Pasacalles de la Banda de Música",
+          "location": "Plaza de Navarra → Plaza de Toros"
         },
         {
           "time": "18:30",
           "category": "Toros",
-          "title": "Corrida de rejones (Luis Albarrán): Leonardo Hernández, Lea Vicens y Sergio Pérez de Gregorio",
+          "title": "Corrida de rejones (ganadería Luis Albarrán): Leonardo Hernández, Lea Vicens y Sergio Pérez de Gregorio",
           "location": "Plaza de Toros"
         },
         {
           "time": "19:00",
           "category": "Folclore",
-          "title": "XIII Trobada de Gaiteros de Aragón (salidas simultáneas → 19:30 Las Cuatro Esquinas → Basílica; cierre conjunto 00:30)",
-          "location": "Coso Alto/Bajo, Catedral, San Antonio → Basílica"
+          "title": "XIII Trobada de Gaiteros de Aragón y XXVIII aniversario de los Gaiters de Tierra Plana",
+          "location": "Coso Alto, Coso Bajo, Plaza de la Catedral y Plaza San Antonio"
         },
         {
           "time": "20:00",
-          "category": "Infantil",
-          "title": "Animación familiar y juegos creativos en parques",
-          "location": "Parque Miguel Servet y Encuentro"
+          "category": "Festival",
+          "title": "“Chances. Segundas oportunidades”, de Piero Partigianoni (no indicado como infantil)",
+          "location": "Parque Miguel Servet (Solárium)"
         },
         {
           "time": "20:30",
           "category": "Verbena",
-          "title": "Orquesta Sabor Sabor (pases 20:30 y 24:00)",
+          "title": "Verbena con la Orquesta Sabor Sabor",
           "location": "Plaza Luis López Allué"
+        },
+        {
+          "time": "20:30",
+          "category": "Peñas",
+          "title": "Salida de la Banda de Música y charangas de peñas",
+          "location": "Desde la Plaza de Toros"
+        },
+        {
+          "time": "20:30",
+          "category": "Música",
+          "title": "Animación musical con Sonido 54 (hasta las 23:00)",
+          "location": "Coso Bajo y Plaza de Navarra"
         },
         {
           "time": "21:00",
           "category": "Folclore",
-          "title": "Clausura del ciclo «Suena la Jota»",
+          "title": "“Suena la Jota”, del Grupo Folclórico San Lorenzo",
           "location": "Parque Miguel Servet"
         },
         {
           "time": "22:00",
           "category": "Circo",
-          "title": "Eunoia Kolektiva: «Tenet»",
+          "title": "Circo Eunoia Kolektiva: “Tenet” (sin confirmar si es apto para público infantil)",
           "location": "Plaza de la Catedral"
         },
         {
+          "time": "23:00",
+          "category": "Electrónica",
+          "title": "Sesión de DJ Adrián Roche",
+          "location": "Plaza de los Fueros de Aragón"
+        },
+        {
           "time": "23:30",
-          "category": "Música",
-          "title": "The Salsa Punk Orkestra + DJ Latre",
+          "category": "Concierto",
+          "title": "Concierto de Salsa Punk Orkestra",
           "location": "Plaza de Navarra"
+        },
+        {
+          "time": "00:00",
+          "category": "Verbena",
+          "title": "Verbena con la Orquesta Sabor Sabor (2.º turno)",
+          "location": "Plaza Luis López Allué"
+        },
+        {
+          "time": "00:00",
+          "category": "Peñas",
+          "title": "Pasacalles de la Charanga Os Mozés",
+          "location": "Centro de la ciudad"
         },
         {
           "time": "00:15",
           "category": "Concierto",
-          "title": "Andrés Campo (concierto y cierre techno hasta las 06:30)",
-          "location": "Palacio de Congresos (Exterior)"
+          "title": "Concierto de Andrés Campo",
+          "location": "Palacio de Congresos"
+        },
+        {
+          "time": "00:30",
+          "category": "Folclore",
+          "title": "Actuación conjunta de la XIII Trobada de Gaiters de Aragón",
+          "location": "Plaza de San Antonio"
+        },
+        {
+          "time": "01:00",
+          "category": "Electrónica",
+          "title": "Sesión de DJ Latre",
+          "location": "Plaza de Navarra (espacio peñista)"
         }
       ]
     },
     {
-      "dateLabel": "SÁB 15 AGO",
-      "title": "Mayores, Ciclismo, Ofrenda de Flores y Despedida al Santo",
+      "dateLabel": "SAB 15 AGO",
+      "title": "Clausura: ciclismo, ofrenda y fuegos de despedida",
       "items": [
         {
           "time": "07:30",
           "category": "Peñas",
-          "title": "Últimos pasacalles matinales rumbo al coso taurino",
-          "location": "Centro → Plaza de Toros"
+          "title": "Pasacalles matinal hasta la Plaza de Toros",
+          "location": "Hasta Plaza de Toros"
         },
         {
           "time": "08:00",
           "category": "Toros",
-          "title": "Última suelta de vaquillas con la charanga de la Peña Los 30",
+          "title": "Suelta de vaquillas, charanga de la Peña Los 30",
           "location": "Plaza de Toros"
         },
         {
           "time": "09:30",
-          "category": "Social / Deporte",
-          "title": "Homenaje a Mayores (migas, melón y Eliseo Pérez «Sein»; misas 10:00, 12:00 y 20:00) · LXXIII Gran Premio Ciclismo (Beñat Garaiar) y III femenina (Nafosat Kozieva)",
-          "location": "Palacio de Congresos y Av. Monreal"
+          "category": "Institucional",
+          "title": "Fiesta homenaje a las personas mayores, almuerzo de migas",
+          "location": "Palacio de Congresos (Sala Polivalente)"
+        },
+        {
+          "time": "10:15",
+          "category": "Deporte",
+          "title": "3.er Gran Premio San Lorenzo femenino de Ciclismo",
+          "location": "Avenida Monreal"
+        },
+        {
+          "time": "11:00",
+          "category": "Infantil",
+          "title": "Gran parque infantil de hinchables",
+          "location": "Barrios de Santo Domingo y San Martín, Parque San Martín"
+        },
+        {
+          "time": "11:30",
+          "category": "Deporte",
+          "title": "73.º Gran Premio San Lorenzo masculino de Ciclismo",
+          "location": "Avenida Monreal"
+        },
+        {
+          "time": "12:00",
+          "category": "Peñas",
+          "title": "Pasacalles de la charanga Pintakoda",
+          "location": "Centro de la ciudad"
+        },
+        {
+          "time": "12:00",
+          "category": "Peñas",
+          "title": "Actuación de la charanga Plin Floid",
+          "location": "Calle Zaragoza"
+        },
+        {
+          "time": "12:30",
+          "category": "Peñas",
+          "title": "Pasacalles de la Charanga de Tardienta",
+          "location": "Avenida Juan XXIII"
         },
         {
           "time": "17:30",
           "category": "Infantil",
-          "title": "Última jornada de hinchables refrescantes (17:30–19:30)",
-          "location": "Parque San Martín y La Encarnación"
+          "title": "Gran parque infantil de hinchables (2.º turno)",
+          "location": "Barrios de Santo Domingo y San Martín, Parque San Martín"
         },
         {
           "time": "19:00",
-          "category": "Tradición",
-          "title": "Solemne Ofrenda de Flores y Frutos a San Lorenzo (Danzantes de Huesca y Apiés, Banda de Música)",
-          "location": "Av. Monreal → Coso → Basílica"
+          "category": "Religioso",
+          "title": "Ofrenda de Flores y Frutos a San Lorenzo, con danzantes y grupos folclóricos",
+          "location": "Lugar no especificado por la web"
+        },
+        {
+          "time": "21:00",
+          "category": "Religioso",
+          "title": "Ofrenda del laurel, por Fernando Loncán Albajar",
+          "location": "Basílica de San Lorenzo"
         },
         {
           "time": "22:45",
           "category": "Cabalgata",
-          "title": "Cabalgata Fin de Fiestas con las peñas recreativas y mairalesas",
-          "location": "Plaza Santo Domingo → San Lorenzo"
+          "title": "Cabalgata de fin de fiestas, con las peñas y sus mairalesas",
+          "location": "Plaza de Santo Domingo → Plaza San Lorenzo"
         },
         {
           "time": "23:30",
           "category": "Cierre",
-          "title": "Despedida al Santo («¡Adiós, San Lorenzo, adiós!») con las pañoletas en alto",
+          "title": "Despedida al santo, por las Peñas Recreativas Oscenses",
           "location": "Plaza de San Lorenzo"
+        },
+        {
+          "time": "23:30",
+          "category": "Religioso",
+          "title": "Última salida del santo, despedida en la Basílica",
+          "location": "Basílica de San Lorenzo"
+        },
+        {
+          "time": "23:45",
+          "category": "Peñas",
+          "title": "Pasacalles de despedida",
+          "location": "Plaza San Lorenzo → Plaza de Navarra"
         },
         {
           "time": "00:00",
           "category": "Pirotecnia",
-          "title": "Traca final de fiestas (fuegos de clausura suprimidos en solidaridad por los incendios)",
+          "title": "Fuegos artificiales y traca final de clausura",
           "location": "Plaza de Navarra"
         }
       ]
-    }
-  ],
-  "trophiesAndSports": [
-    {
-      "category": "Taurino · XXXV Albahaca de Plata",
-      "title": "Aarón Palacio, Triunfador y Mejor Torero",
-      "dateAndPlace": "11 ago · Plaza de Toros",
-      "detail": "Dos orejas y puerta grande con toros de El Pilar. Juan Sierra ganó Mejor Subalterno y Mejor Par de Banderillas."
-    },
-    {
-      "category": "Taurino · Hierro y Faena",
-      "title": "Victorino Martín, El Cid y Manuel Escribano",
-      "dateAndPlace": "13 ago · Plaza de Toros",
-      "detail": "Victorino Martín fue Mejor Ganadería y «Milhebras» Mejor Toro; El Cid logró Mejor Faena; Manuel Escribano recibió Mejor Estocada y Premio Extraordinario Albahaca de Plata."
-    },
-    {
-      "category": "Taurino · Cuadrillas",
-      "title": "Manuel José Bernal (Mejor Picador)",
-      "dateAndPlace": "12 ago · Plaza de Toros",
-      "detail": "Premiado por su puyazo al primer toro de Luis Algarra en la tarde de puerta grande de Roca Rey y Cristiano Torres."
-    },
-    {
-      "category": "Ciclismo · Av. Monreal",
-      "title": "LXXIII Gran Premio Masculino y III Femenino",
-      "dateAndPlace": "15 ago · Circuito 2,4 km",
-      "detail": "Victorias de Beñat Garaiar (72 km, élite/sub-23) y Nafosat Kozieva (36 km, féminas), con Luca Riverola como mejor corredor local."
-    },
-    {
-      "category": "Deportes tradicionales",
-      "title": "Ajedrez, Frontenis, Petanca y Tiro con Arco",
-      "dateAndPlace": "Pórtico y 11 ago · Varias sedes",
-      "detail": "XXXVI Open Internacional de Ajedrez y Simultánea (Parque Miguel Servet), XXXV Open de Frontenis (San Jorge), XXIX Trofeo Petanca (Plaza Europa) y XXXVI Tiro con Arco."
-    },
-    {
-      "category": "Infantil en barrios",
-      "title": "Hinchables refrescantes y juegos «De Cartón»",
-      "dateAndPlace": "09–15 ago · 4 grandes barrios",
-      "detail": "Despliegue matinal y de tarde en La Encarnación (Av. Martínez de Velasco), Santiago, María Auxiliadora (Emilio Miravé) y Parque San Martín."
-    }
-  ],
-  "cultureAndServices": [
-    {
-      "category": "Exposición · Centro Cultural M. Benito Moliner",
-      "title": "«Todos fuimos niños», de Víctor Ibáñez",
-      "dateAndPlace": "09 jul – 30 ago · Sala 1 (Antiguo Matadero)",
-      "detail": "70 fotografías impresas y cerca de 200 archivos proyectados sobre la infancia cotidiana y festiva de Huesca entre finales de los 80 y los 90."
-    },
-    {
-      "category": "Recinto Ferial · 16.383 m²",
-      "title": "30 atracciones, 17 casetas y Feria Inclusiva",
-      "dateAndPlace": "09–16 ago · Junto al Palacio de Congresos",
-      "detail": "17 atracciones infantiles y 13 de adultos —con el estreno en España de «Inverter 360 The King»—, 12 puestos de hostelería y franja inclusiva sin ruido el 12 y 13 ago (19:00–20:30)."
-    },
-    {
-      "category": "Prevención y movilidad urbana",
-      "title": "Punto Violeta, «¿Preguntas por Ángela?» y BúhoBus",
-      "dateAndPlace": "09–15 ago · Plaza Concepción Arenal y red Avanza",
-      "detail": "Atención psicológica en el Punto Violeta (9 ago 12:30–23:59; 10, 11 y 15 ago 00:00–05:00), servicio nocturno BúhoBus Laurentino y desvíos señalizados en Coso y Navarra."
-    },
-    {
-      "category": "Patrimonio y escena local",
-      "title": "LVI Certamen de Indumentaria, El Tubo y salas",
-      "dateAndPlace": "15 ago (Ofrenda) · El Tubo, Bendita Ruina y El Veintiuno",
-      "detail": "Valoración del traje popular aragonés durante la Ofrenda de Flores y Frutos junto al circuito de almuerzos, vermús y salas independientes del centro oscense."
     }
   ]
 };
