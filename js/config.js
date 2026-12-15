@@ -14,4 +14,4 @@ export const SUPABASE_ANON_KEY = 'TU-ANON-KEY';
 // propia consola, restringe la clave por "referentes HTTP" a tu dominio
 // (millansanlolo.github.io/san-lorenzo-app./*) para que nadie más pueda
 // usarla desde otra web.
-export const GOOGLE_MAPS_API_KEY = 'TU-GOOGLE-MAPS-API-KEY';
+export const GOOGLE_MAPS_API_KEY = 'AIzaSyCWGc_PvRSCn6UFC656vShTbszbFKB87-c';
