@@ -65,7 +65,11 @@ export async function render(root) {
     L.marker([a.lat, a.lng], { icon: icono }).addTo(mapa).bindPopup(`<strong>${a.title}</strong><br>${a.location || ''}`);
   });
 
-  root.querySelector('#leyenda').innerHTML = CATEGORIAS.filter((c) => c.id !== 'otro')
+  // Solo las categorías que de verdad tienen algún punto en el mapa ahora
+  // mismo — con 25 categorías en total, una leyenda fija las mostraría
+  // casi todas vacías.
+  const categoriasConPunto = new Set(conCoordenadas.map((a) => a.categoria));
+  root.querySelector('#leyenda').innerHTML = CATEGORIAS.filter((c) => categoriasConPunto.has(c.id))
     .map((c) => `<span><span class="punto" style="background:${c.color}"></span>${c.nombre}</span>`)
     .join('');
 }

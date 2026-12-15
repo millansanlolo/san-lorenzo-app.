@@ -10,6 +10,7 @@
 // js/sample-data.js, accesible desde Más → Borrador 2027.
 import { DIAS_2026 } from './data-2026.js';
 import { CATEGORIAS_2026 } from './categorias-2026.js';
+import { coordenadasDeLugar } from './lugares-2026.js';
 
 function pad2(n) {
   return String(n).padStart(2, '0');
@@ -35,12 +36,14 @@ export const ACTOS_2026 = DIAS_2026.flatMap((dia) =>
     const diaMes = pasaDeMedianoche ? Number(dia.fecha) + 1 : Number(dia.fecha);
     const hh = pad2(Math.floor(minutos / 60));
     const mm = pad2(minutos % 60);
+    const coords = coordenadasDeLugar(hito.lugar);
     return {
       id: `acto26-${dia.fecha}-${i}`,
       title: hito.texto,
       categoria: hito.categoria,
       start_time: `2026-08-${pad2(diaMes)}T${hh}:${mm}:00`,
       location: hito.lugar,
+      ...(coords ? { lat: coords.lat, lng: coords.lng } : {}),
       // "pendiente" es el valor que las pantallas ya tratan como "sin
       // insignia que mostrar" — aquí no son actos pendientes, son actos ya
       // celebrados, pero reutilizamos el mismo valor neutro para no sacar
