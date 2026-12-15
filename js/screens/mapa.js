@@ -1,5 +1,3 @@
-import { fetchActos, fetchPenas } from '../data.js';
-import { CATEGORIAS_2026_LISTA as CATEGORIAS, categoria2026 as categoria } from '../categorias-2026.js';
 import { cabeceraHTML, conectarCabecera, titular } from '../encabezados.js';
 import { GOOGLE_MAPS_API_KEY } from '../config.js';
 
@@ -38,7 +36,7 @@ export async function render(root) {
     return;
   }
 
-  const [cargado, actos] = await Promise.all([cargarGoogleMaps(), fetchActos(), fetchPenas()]);
+  const cargado = await cargarGoogleMaps();
 
   if (!cargado || !window.google?.maps) {
     root.innerHTML = `
@@ -52,43 +50,13 @@ export async function render(root) {
   root.innerHTML = `
     ${cabeceraHTML({ eyebrow: 'San Lorenzo 2026', nombre: 'Mapa' })}
     ${titular('Todo San Lorenzo,', 'en el mapa')}
-    <p class="subtitulo-pantalla">Actos y servicios geolocalizados</p>
-    <div id="mapa-lienzo"></div>
-    <div class="leyenda-mapa" id="leyenda"></div>`;
+    <div id="mapa-lienzo"></div>`;
   conectarCabecera(root);
-  // El SDK de Google Maps necesita que el contenedor exista en el DOM antes de iniciarse
-  const mapa = new google.maps.Map(root.querySelector('#mapa-lienzo'), {
+  // El SDK de Google Maps necesita que el contenedor exista en el DOM antes de iniciarse.
+  // shortcut: sin pines ni leyenda a propósito (de momento solo el mapa de Huesca);
+  // los actos ya traen lat/lng (ver js/lugares-2026.js) para cuando se quieran pintar.
+  new google.maps.Map(root.querySelector('#mapa-lienzo'), {
     center: HUESCA,
     zoom: 15,
   });
-  const infoWindow = new google.maps.InfoWindow();
-
-  const conCoordenadas = actos.filter((a) => a.lat && a.lng);
-  conCoordenadas.forEach((a) => {
-    const cat = categoria(a.categoria);
-    const marcador = new google.maps.Marker({
-      position: { lat: a.lat, lng: a.lng },
-      map: mapa,
-      icon: {
-        path: google.maps.SymbolPath.CIRCLE,
-        scale: 8,
-        fillColor: cat.color,
-        fillOpacity: 1,
-        strokeColor: '#fff',
-        strokeWeight: 2,
-      },
-    });
-    marcador.addListener('click', () => {
-      infoWindow.setContent(`<strong>${a.title}</strong><br>${a.location || ''}`);
-      infoWindow.open(mapa, marcador);
-    });
-  });
-
-  // Solo las categorías que de verdad tienen algún punto en el mapa ahora
-  // mismo — con 25 categorías en total, una leyenda fija las mostraría
-  // casi todas vacías.
-  const categoriasConPunto = new Set(conCoordenadas.map((a) => a.categoria));
-  root.querySelector('#leyenda').innerHTML = CATEGORIAS.filter((c) => categoriasConPunto.has(c.id))
-    .map((c) => `<span><span class="punto" style="background:${c.color}"></span>${c.nombre}</span>`)
-    .join('');
 }
