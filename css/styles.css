@@ -475,6 +475,53 @@ h1.titular .script {
   border-radius: 50%;
 }
 
+.herramientas-mapa {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+#form-punto input[type='text'],
+#form-punto select {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border: 1px solid var(--piedra);
+  border-radius: var(--r-sm);
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  color: var(--carbon);
+  background: var(--blanco);
+}
+
+.form-punto-acciones {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-primario {
+  padding: 10px 18px;
+  border-radius: var(--r-pill);
+  border: none;
+  background: var(--verde-laurentino);
+  color: var(--blanco);
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.btn-texto {
+  padding: 10px 14px;
+  border-radius: var(--r-pill);
+  border: none;
+  background: transparent;
+  color: var(--gris-texto);
+  font-family: var(--font-text);
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
 /* ---------- Navegación inferior (píldora flotante) ---------- */
 nav.pill-nav {
   position: fixed;
