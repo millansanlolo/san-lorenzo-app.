@@ -58,6 +58,9 @@ export async function render(root) {
   const mapa = new google.maps.Map(root.querySelector('#mapa-lienzo'), {
     center: HUESCA,
     zoom: 15,
+    // Quita los iconos y nombres de sitios que pone Google por defecto
+    // (bares, tiendas, museos...) para que no se solapen con los nuestros.
+    styles: [{ featureType: 'poi', elementType: 'labels', stylers: [{ visibility: 'off' }] }],
   });
 
   const infoWindow = new google.maps.InfoWindow();
@@ -68,8 +71,8 @@ export async function render(root) {
       title: sitio.nombre,
       icon: {
         url: sitio.icono,
-        scaledSize: new google.maps.Size(56, 56),
-        anchor: new google.maps.Point(28, 56),
+        scaledSize: new google.maps.Size(72, 72),
+        anchor: new google.maps.Point(36, 72),
       },
     });
     marcador.addListener('click', () => {
