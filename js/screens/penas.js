@@ -2,6 +2,7 @@ import { fetchPenas } from '../data.js';
 import { icon } from '../icons.js';
 import { skeletonTarjetas } from '../skeleton.js';
 import { GUIA_GENERAL_2026 } from '../fuente-2026.js';
+import { escapar } from '../util.js';
 
 // Las 6 peñas recreativas oficiales tienen ficha ampliada (identidad y rol
 // real en la fiesta, año tras año) en el bloque atemporal del paquete de
@@ -29,11 +30,11 @@ export async function render(root) {
       const perfil = PERFIL_POR_NOMBRE[sinPrefijo(p.name)];
       return `
       <div class="card">
-        <h3>${p.name}</h3>
+        <h3>${escapar(p.name)}</h3>
         ${perfil ? `<div class="hora" style="font-family:var(--font-mono);font-size:0.68rem;color:#1C8C7A;font-weight:700;text-transform:uppercase;margin-bottom:4px">${perfil.identity}</div>` : ''}
-        <div class="meta">${perfil ? perfil.roleInFestival : p.description}</div>
+        <div class="meta">${perfil ? perfil.roleInFestival : escapar(p.description)}</div>
         ${perfil ? `<div class="meta" style="margin-top:6px">${perfil.usualArea}</div>` : ''}
-        <div class="meta" style="margin-top:8px;font-size:0.76rem;color:#8a948b">${p.fundada ? `Fundada en ${p.fundada} · ` : ''}${p.sede || ''}</div>
+        <div class="meta" style="margin-top:8px;font-size:0.76rem;color:#8a948b">${p.fundada ? `Fundada en ${escapar(p.fundada)} · ` : ''}${escapar(p.sede || '')}</div>
       </div>`;
     })
     .join('');

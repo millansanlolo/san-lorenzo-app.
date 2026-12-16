@@ -4,6 +4,7 @@ import { categoria2026 as categoria } from '../categorias-2026.js';
 import { arteSVG } from '../arte.js';
 import { skeletonFilas } from '../skeleton.js';
 import { cabeceraHTML, conectarCabecera, titular } from '../encabezados.js';
+import { escapar } from '../util.js';
 
 export async function render(root) {
   root.innerHTML = `
@@ -45,10 +46,10 @@ function tarjeta(acto) {
       <div class="icono-cat">${arteSVG(acto.categoria, cat.color, 64)}</div>
       <div class="cuerpo">
         <div class="hora" style="--cat-color:${cat.color}">${dia} · ${hora}</div>
-        <h3>${acto.title}</h3>
-        <div class="meta">${acto.location ? `<span>${acto.location}</span>` : ''}</div>
+        <h3>${escapar(acto.title)}</h3>
+        <div class="meta">${acto.location ? `<span>${escapar(acto.location)}</span>` : ''}</div>
       </div>
-      <button class="accion-lateral activa" data-quitar="${acto.id}" aria-label="Quitar">
+      <button class="accion-lateral activa" data-quitar="${escapar(acto.id)}" aria-label="Quitar">
         ${icon('equis', { size: 16 })}
       </button>
     </div>

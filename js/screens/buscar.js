@@ -3,6 +3,7 @@ import { icon } from '../icons.js';
 import { categoria2026 as categoria } from '../categorias-2026.js';
 import { arteSVG } from '../arte.js';
 import { PRELAURENTIS_2026, FERIA_TAURINA_2026, sinAcentos } from '../data-2026.js';
+import { escapar } from '../util.js';
 
 // Búsqueda sin distinguir acentos — con tanto texto real ("chilindrón",
 // "pañoleta", "cofradía"...) es fácil escribir sin tilde y no encontrar
@@ -58,7 +59,7 @@ export async function render(root) {
     const nMas = prelaurentisMatch.length + taurinaMatch.length;
 
     if (!actosMatch.length && !penasMatch.length && !nMas) {
-      resultados.innerHTML = `<p class="estado-vacio">Sin resultados para "${input.value}".</p>`;
+      resultados.innerHTML = `<p class="estado-vacio">Sin resultados para "${escapar(input.value)}".</p>`;
       return;
     }
 
@@ -92,8 +93,8 @@ function filaActo(a) {
       <div class="icono-cat">${arteSVG(a.categoria, cat.color, 64)}</div>
       <div class="cuerpo">
         <div class="hora" style="--cat-color:${cat.color}">${dia} · ${hora}</div>
-        <h3>${a.title}</h3>
-        <div class="meta">${a.location ? `<span>${a.location}</span>` : ''}</div>
+        <h3>${escapar(a.title)}</h3>
+        <div class="meta">${a.location ? `<span>${escapar(a.location)}</span>` : ''}</div>
       </div>
     </div>`;
 }
@@ -101,8 +102,8 @@ function filaActo(a) {
 function filaPena(p) {
   return `
     <div class="card">
-      <h3>${p.name}</h3>
-      <div class="meta">${p.description}</div>
+      <h3>${escapar(p.name)}</h3>
+      <div class="meta">${escapar(p.description)}</div>
     </div>`;
 }
 
