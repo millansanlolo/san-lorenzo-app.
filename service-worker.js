@@ -1,7 +1,7 @@
 // Cache mínimo para que la app abra sin conexión una vez visitada.
 // No cachea llamadas a Supabase ni a los tiles del mapa — solo el
 // esqueleto de la propia app.
-const CACHE = 'san-lorenzo-v12';
+const CACHE = 'san-lorenzo-v13';
 const ARCHIVOS = [
   './',
   './index.html',
@@ -16,6 +16,8 @@ const ARCHIVOS = [
   './js/data-2026.js',
   './js/fuente-2026.js',
   './js/actos-2026.js',
+  './js/lugares-2026.js',
+  './js/sitios-interes-2026.js',
   './js/sample-data.js',
   './js/supabase-client.js',
   './js/icons.js',
@@ -41,6 +43,19 @@ const ARCHIVOS = [
   './images/archivo-2026-cabecera.jpg',
   './images/tradicion-danzantes.jpg',
   './images/gastronomia-chilindron.jpg',
+  './images/mapa/basilica-de-san-lorenzo.png',
+  './images/mapa/hospital-san-jorge.png',
+  './images/mapa/palacio-de-congresos.png',
+  './images/mapa/plaza-luis-lopez-allue.png',
+  './images/mapa/plaza-de-toros.png',
+  './images/mapa/plaza-de-navarra.png',
+  './images/mapa/estacion-intermodal.png',
+  './images/mapa/catedral-de-huesca.png',
+  './images/mapa/plaza-de-fueros.png',
+  './images/mapa/plaza-ntra-de-salas.png',
+  './images/mapa/policia-nacional.png',
+  './images/mapa/policia-local.png',
+  './images/mapa/parque-miguel-servet.png',
 ];
 
 self.addEventListener('install', (event) => {

@@ -1,5 +1,7 @@
 import { cabeceraHTML, conectarCabecera, titular } from '../encabezados.js';
 import { GOOGLE_MAPS_API_KEY } from '../config.js';
+import { SITIOS_INTERES_2026 } from '../sitios-interes-2026.js';
+import { escapar } from '../util.js';
 
 const HUESCA = { lat: 42.1401, lng: -0.4089 };
 const CONFIGURADO = GOOGLE_MAPS_API_KEY && !GOOGLE_MAPS_API_KEY.includes('TU-GOOGLE-MAPS-API-KEY');
@@ -53,10 +55,29 @@ export async function render(root) {
     <div id="mapa-lienzo"></div>`;
   conectarCabecera(root);
   // El SDK de Google Maps necesita que el contenedor exista en el DOM antes de iniciarse.
-  // shortcut: sin pines ni leyenda a propósito (de momento solo el mapa de Huesca);
-  // los actos ya traen lat/lng (ver js/lugares-2026.js) para cuando se quieran pintar.
-  new google.maps.Map(root.querySelector('#mapa-lienzo'), {
+  const mapa = new google.maps.Map(root.querySelector('#mapa-lienzo'), {
     center: HUESCA,
     zoom: 15,
   });
+
+  const infoWindow = new google.maps.InfoWindow();
+  SITIOS_INTERES_2026.forEach((sitio) => {
+    const marcador = new google.maps.Marker({
+      position: { lat: sitio.lat, lng: sitio.lng },
+      map: mapa,
+      title: sitio.nombre,
+      icon: {
+        url: sitio.icono,
+        scaledSize: new google.maps.Size(56, 56),
+        anchor: new google.maps.Point(28, 56),
+      },
+    });
+    marcador.addListener('click', () => {
+      infoWindow.setContent(`<strong>${escapar(sitio.nombre)}</strong>`);
+      infoWindow.open(mapa, marcador);
+    });
+  });
+
+  // shortcut: los actos del programa ya traen lat/lng (ver js/lugares-2026.js)
+  // para cuando se quieran pintar también en este mapa, aparte de estos sitios.
 }
