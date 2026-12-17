@@ -8,6 +8,21 @@ const HUESCA = { lat: 42.1401, lng: -0.4089 };
 const CONFIGURADO = GOOGLE_MAPS_API_KEY && !GOOGLE_MAPS_API_KEY.includes('TU-GOOGLE-MAPS-API-KEY');
 let googleMapsCargado = null;
 
+// Tamaño de los iconos según el zoom: con un tamaño fijo, cuanto más se
+// acerca el usuario más pequeño se ve el icono en comparación con las
+// calles. Lo vamos agrandando un poco en cada nivel de zoom (y
+// empequeñeciendo si se aleja), con un mínimo y un máximo para que no
+// desaparezca ni se solape con los de al lado.
+const ZOOM_BASE = 15;
+const TAMANO_BASE = 72;
+const TAMANO_MIN = 44;
+const TAMANO_MAX = 112;
+
+function tamanoIcono(zoom) {
+  const factor = 1.22 ** (zoom - ZOOM_BASE);
+  return Math.round(Math.max(TAMANO_MIN, Math.min(TAMANO_MAX, TAMANO_BASE * factor)));
+}
+
 // Tarjeta propia (sin el marco de Google, que siempre dejaba un borde
 // blanco de más alrededor del contenido): un overlay normal y corriente
 // posicionado a mano sobre el punto del sitio.
@@ -117,16 +132,11 @@ export async function render(root) {
   };
   mapa.addListener('click', cerrarTarjeta);
 
-  SITIOS_INTERES_2026.forEach((sitio) => {
+  const marcadores = SITIOS_INTERES_2026.map((sitio) => {
     const marcador = new google.maps.Marker({
       position: { lat: sitio.lat, lng: sitio.lng },
       map: mapa,
       title: sitio.nombre,
-      icon: {
-        url: sitio.icono,
-        scaledSize: new google.maps.Size(72, 72),
-        anchor: new google.maps.Point(36, 72),
-      },
     });
     marcador.addListener('click', () => {
       const yaAbierta = sitioAbierto === sitio;
@@ -137,7 +147,21 @@ export async function render(root) {
       marcador.setAnimation(google.maps.Animation.BOUNCE);
       setTimeout(() => marcador.setAnimation(null), 700);
     });
+    return { sitio, marcador };
   });
+
+  const ajustarIconos = () => {
+    const tam = tamanoIcono(mapa.getZoom());
+    marcadores.forEach(({ sitio, marcador }) => {
+      marcador.setIcon({
+        url: sitio.icono,
+        scaledSize: new google.maps.Size(tam, tam),
+        anchor: new google.maps.Point(tam / 2, tam),
+      });
+    });
+  };
+  ajustarIconos();
+  mapa.addListener('zoom_changed', ajustarIconos);
 
   // shortcut: los actos del programa ya traen lat/lng (ver js/lugares-2026.js)
   // para cuando se quieran pintar también en este mapa, aparte de estos sitios.
