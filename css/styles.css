@@ -475,6 +475,60 @@ h1.titular .script {
   border-radius: 50%;
 }
 
+/* Tarjetita que aparece al tocar un sitio del mapa: recortamos el marco
+   blanco que pone Google de más alrededor de nuestro contenido. */
+.gm-style-iw-c {
+  padding: 10px !important;
+  border-radius: var(--r-md) !important;
+  animation: entra-info-mapa 0.18s ease-out;
+}
+
+.gm-style-iw-d {
+  overflow: hidden !important;
+}
+
+@keyframes entra-info-mapa {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.info-mapa {
+  font-family: var(--font-text);
+  min-width: 150px;
+}
+
+.info-mapa h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--carbon);
+  line-height: 1.25;
+}
+
+.info-mapa .boton-como-llegar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--verde-laurentino);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: var(--r-pill);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.82rem;
+  transition: transform 0.12s ease;
+}
+
+.info-mapa .boton-como-llegar:active {
+  transform: scale(0.92);
+}
+
 /* ---------- Navegación inferior (píldora flotante) ---------- */
 nav.pill-nav {
   position: fixed;

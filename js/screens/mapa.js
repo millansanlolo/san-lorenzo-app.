@@ -11,9 +11,9 @@ let googleMapsCargado = null;
 function contenidoInfo(sitio) {
   const ruta = `https://www.google.com/maps/dir/?api=1&destination=${sitio.lat},${sitio.lng}`;
   return `
-    <div style="font-family:var(--font-text);min-width:188px;padding:2px 2px 4px">
-      <div style="font-weight:700;font-size:1rem;color:var(--carbon);line-height:1.25;margin-bottom:10px">${escapar(sitio.nombre)}</div>
-      <a href="${ruta}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:var(--verde-laurentino);color:#fff;padding:8px 16px;border-radius:var(--r-pill);text-decoration:none;font-weight:700;font-size:0.82rem">
+    <div class="info-mapa">
+      <h3>${escapar(sitio.nombre)}</h3>
+      <a href="${ruta}" target="_blank" rel="noopener" class="boton-como-llegar">
         ${icon('flecha', { size: 16 })}Cómo llegar
       </a>
     </div>`;
@@ -90,6 +90,8 @@ export async function render(root) {
     marcador.addListener('click', () => {
       infoWindow.setContent(contenidoInfo(sitio));
       infoWindow.open(mapa, marcador);
+      marcador.setAnimation(google.maps.Animation.BOUNCE);
+      setTimeout(() => marcador.setAnimation(null), 700);
     });
   });
 
