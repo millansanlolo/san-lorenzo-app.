@@ -1,7 +1,7 @@
 // Cache mínimo para que la app abra sin conexión una vez visitada.
 // No cachea llamadas a Supabase ni a los tiles del mapa — solo el
 // esqueleto de la propia app.
-const CACHE = 'san-lorenzo-v21';
+const CACHE = 'san-lorenzo-v22';
 const ARCHIVOS = [
   './',
   './index.html',
@@ -65,14 +65,31 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((claves) => Promise.all(claves.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+    caches
+      .keys()
+      .then((claves) => Promise.all(claves.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      // Toma el control de las pestañas ya abiertas sin que haga falta
+      // recargar dos veces para que se note una actualización.
+      .then(() => self.clients.claim())
   );
 });
 
+// Red primero, caché como respaldo si no hay conexión: así, en cuanto haya
+// internet, siempre se sirve la versión más reciente (antes, al ir primero
+// a caché, una actualización se quedaba "atascada" hasta que esa URL
+// concreta se borraba de la caché vieja). Solo cuando falla la red (sin
+// conexión) se usa lo que hubiera guardado de una visita anterior.
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== location.origin) return; // deja pasar Supabase, CDNs, tiles del mapa
+  if (event.request.method !== 'GET') return;
   event.respondWith(
-    caches.match(event.request).then((cacheada) => cacheada || fetch(event.request))
+    fetch(event.request)
+      .then((respuesta) => {
+        const copia = respuesta.clone();
+        caches.open(CACHE).then((cache) => cache.put(event.request, copia));
+        return respuesta;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
