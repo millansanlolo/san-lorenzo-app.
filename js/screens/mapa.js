@@ -73,6 +73,8 @@ export async function render(root) {
     // Quita los iconos y nombres de sitios que pone Google por defecto
     // (bares, tiendas, museos...) para que no se solapen con los nuestros.
     styles: [{ featureType: 'poi', elementType: 'labels', stylers: [{ visibility: 'off' }] }],
+    // Sin el botón "Mapa/Satélite" para que quede más limpio.
+    mapTypeControl: false,
   });
 
   const infoWindow = new google.maps.InfoWindow();
