@@ -23,46 +23,56 @@ function tamanoIcono(zoom) {
   return Math.round(Math.max(TAMANO_MIN, Math.min(TAMANO_MAX, TAMANO_BASE * factor)));
 }
 
-// Tarjeta propia (sin el marco de Google, que siempre dejaba un borde
-// blanco de más alrededor del contenido): un overlay normal y corriente
-// posicionado a mano sobre el punto del sitio.
-class TarjetaSitio extends google.maps.OverlayView {
-  constructor(sitio, mapa, alCerrar) {
-    super();
-    this.sitio = sitio;
-    this.alCerrar = alCerrar;
-    this.div = null;
-    this.setMap(mapa);
-  }
+// Fábrica de la tarjeta propia del mapa (sin el marco de Google, que
+// siempre dejaba un borde blanco de más): un overlay normal y corriente
+// posicionado a mano sobre el punto del sitio. "google.maps.OverlayView"
+// solo existe una vez cargado el SDK, así que la clase se construye bajo
+// demanda (no al cargar este archivo, que es antes de tener el SDK) y se
+// guarda en caché para no rehacerla cada vez que se abre el mapa.
+let ClaseTarjetaSitio = null;
+function obtenerClaseTarjetaSitio() {
+  if (ClaseTarjetaSitio) return ClaseTarjetaSitio;
 
-  onAdd() {
-    const ruta = `https://www.google.com/maps/dir/?api=1&destination=${this.sitio.lat},${this.sitio.lng}`;
-    const div = document.createElement('div');
-    div.className = 'tarjeta-sitio';
-    div.innerHTML = `
-      <button type="button" class="tarjeta-sitio-cerrar" aria-label="Cerrar">${icon('equis', { size: 14 })}</button>
-      <h3>${escapar(this.sitio.nombre)}</h3>
-      <a href="${ruta}" target="_blank" rel="noopener" class="boton-como-llegar">
-        ${icon('flecha', { size: 16 })}Cómo llegar
-      </a>`;
-    div.querySelector('.tarjeta-sitio-cerrar').addEventListener('click', () => this.alCerrar());
-    this.getPanes().floatPane.appendChild(div);
-    this.div = div;
-  }
-
-  draw() {
-    const proyeccion = this.getProjection();
-    const punto = this.div && proyeccion?.fromLatLngToDivPixel(new google.maps.LatLng(this.sitio.lat, this.sitio.lng));
-    if (punto) {
-      this.div.style.left = `${punto.x}px`;
-      this.div.style.top = `${punto.y}px`;
+  ClaseTarjetaSitio = class extends google.maps.OverlayView {
+    constructor(sitio, mapa, alCerrar) {
+      super();
+      this.sitio = sitio;
+      this.alCerrar = alCerrar;
+      this.div = null;
+      this.setMap(mapa);
     }
-  }
 
-  onRemove() {
-    this.div?.remove();
-    this.div = null;
-  }
+    onAdd() {
+      const ruta = `https://www.google.com/maps/dir/?api=1&destination=${this.sitio.lat},${this.sitio.lng}`;
+      const div = document.createElement('div');
+      div.className = 'tarjeta-sitio';
+      div.innerHTML = `
+        <button type="button" class="tarjeta-sitio-cerrar" aria-label="Cerrar">${icon('equis', { size: 14 })}</button>
+        <h3>${escapar(this.sitio.nombre)}</h3>
+        <a href="${ruta}" target="_blank" rel="noopener" class="boton-como-llegar">
+          ${icon('flecha', { size: 16 })}Cómo llegar
+        </a>`;
+      div.querySelector('.tarjeta-sitio-cerrar').addEventListener('click', () => this.alCerrar());
+      this.getPanes().floatPane.appendChild(div);
+      this.div = div;
+    }
+
+    draw() {
+      const proyeccion = this.getProjection();
+      const punto = this.div && proyeccion?.fromLatLngToDivPixel(new google.maps.LatLng(this.sitio.lat, this.sitio.lng));
+      if (punto) {
+        this.div.style.left = `${punto.x}px`;
+        this.div.style.top = `${punto.y}px`;
+      }
+    }
+
+    onRemove() {
+      this.div?.remove();
+      this.div = null;
+    }
+  };
+
+  return ClaseTarjetaSitio;
 }
 
 function cargarGoogleMaps() {
@@ -123,6 +133,7 @@ export async function render(root) {
     mapTypeControl: false,
   });
 
+  const TarjetaSitio = obtenerClaseTarjetaSitio();
   let tarjetaAbierta = null;
   let sitioAbierto = null;
   const cerrarTarjeta = () => {
