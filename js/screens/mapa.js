@@ -8,15 +8,46 @@ const HUESCA = { lat: 42.1401, lng: -0.4089 };
 const CONFIGURADO = GOOGLE_MAPS_API_KEY && !GOOGLE_MAPS_API_KEY.includes('TU-GOOGLE-MAPS-API-KEY');
 let googleMapsCargado = null;
 
-function contenidoInfo(sitio) {
-  const ruta = `https://www.google.com/maps/dir/?api=1&destination=${sitio.lat},${sitio.lng}`;
-  return `
-    <div class="info-mapa">
-      <h3>${escapar(sitio.nombre)}</h3>
+// Tarjeta propia (sin el marco de Google, que siempre dejaba un borde
+// blanco de más alrededor del contenido): un overlay normal y corriente
+// posicionado a mano sobre el punto del sitio.
+class TarjetaSitio extends google.maps.OverlayView {
+  constructor(sitio, mapa, alCerrar) {
+    super();
+    this.sitio = sitio;
+    this.alCerrar = alCerrar;
+    this.div = null;
+    this.setMap(mapa);
+  }
+
+  onAdd() {
+    const ruta = `https://www.google.com/maps/dir/?api=1&destination=${this.sitio.lat},${this.sitio.lng}`;
+    const div = document.createElement('div');
+    div.className = 'tarjeta-sitio';
+    div.innerHTML = `
+      <button type="button" class="tarjeta-sitio-cerrar" aria-label="Cerrar">${icon('equis', { size: 14 })}</button>
+      <h3>${escapar(this.sitio.nombre)}</h3>
       <a href="${ruta}" target="_blank" rel="noopener" class="boton-como-llegar">
         ${icon('flecha', { size: 16 })}Cómo llegar
-      </a>
-    </div>`;
+      </a>`;
+    div.querySelector('.tarjeta-sitio-cerrar').addEventListener('click', () => this.alCerrar());
+    this.getPanes().floatPane.appendChild(div);
+    this.div = div;
+  }
+
+  draw() {
+    const proyeccion = this.getProjection();
+    const punto = this.div && proyeccion?.fromLatLngToDivPixel(new google.maps.LatLng(this.sitio.lat, this.sitio.lng));
+    if (punto) {
+      this.div.style.left = `${punto.x}px`;
+      this.div.style.top = `${punto.y}px`;
+    }
+  }
+
+  onRemove() {
+    this.div?.remove();
+    this.div = null;
+  }
 }
 
 function cargarGoogleMaps() {
@@ -77,7 +108,15 @@ export async function render(root) {
     mapTypeControl: false,
   });
 
-  const infoWindow = new google.maps.InfoWindow();
+  let tarjetaAbierta = null;
+  let sitioAbierto = null;
+  const cerrarTarjeta = () => {
+    tarjetaAbierta?.setMap(null);
+    tarjetaAbierta = null;
+    sitioAbierto = null;
+  };
+  mapa.addListener('click', cerrarTarjeta);
+
   SITIOS_INTERES_2026.forEach((sitio) => {
     const marcador = new google.maps.Marker({
       position: { lat: sitio.lat, lng: sitio.lng },
@@ -90,8 +129,11 @@ export async function render(root) {
       },
     });
     marcador.addListener('click', () => {
-      infoWindow.setContent(contenidoInfo(sitio));
-      infoWindow.open(mapa, marcador);
+      const yaAbierta = sitioAbierto === sitio;
+      cerrarTarjeta();
+      if (yaAbierta) return;
+      tarjetaAbierta = new TarjetaSitio(sitio, mapa, cerrarTarjeta);
+      sitioAbierto = sitio;
       marcador.setAnimation(google.maps.Animation.BOUNCE);
       setTimeout(() => marcador.setAnimation(null), 700);
     });
