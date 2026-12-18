@@ -174,6 +174,21 @@ export async function render(root) {
   ajustarIconos();
   mapa.addListener('zoom_changed', ajustarIconos);
 
+  // Dentro de Street View (al arrastrar el muñeco amarillo) nuestros iconos
+  // grandes se veían descomunales de lejos, porque Google los pinta ahí tal
+  // cual, a su tamaño real. Un marcador SIN icono propio, en cambio, Google
+  // lo pinta en Street View como una banderita con el nombre y la distancia
+  // — justo lo que hace falta — así que al entrar le quitamos el icono (y
+  // al salir se lo devolvemos).
+  const streetView = mapa.getStreetView();
+  streetView.addListener('visible_changed', () => {
+    if (streetView.getVisible()) {
+      marcadores.forEach(({ marcador }) => marcador.setIcon(null));
+    } else {
+      ajustarIconos();
+    }
+  });
+
   // shortcut: los actos del programa ya traen lat/lng (ver js/lugares-2026.js)
   // para cuando se quieran pintar también en este mapa, aparte de estos sitios.
 }
