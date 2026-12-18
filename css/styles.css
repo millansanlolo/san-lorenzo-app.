@@ -454,27 +454,6 @@ h1.titular .script {
   color: #2b3a2e;
 }
 
-.leyenda-mapa {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.leyenda-mapa span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.76rem;
-  color: var(--gris-texto);
-}
-
-.leyenda-mapa .punto {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-}
-
 /* Tarjetita propia que aparece al tocar un sitio del mapa (overlay nuestro,
    ya no el InfoWindow de Google, que siempre dejaba un marco blanco de más
    alrededor del contenido). Se posiciona en JS (mapa.js) sobre el punto. */

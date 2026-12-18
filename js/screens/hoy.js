@@ -4,6 +4,7 @@ import { CATEGORIAS_2026_LISTA as CATEGORIAS, categoria2026 as categoria } from 
 import { arteSVG } from '../arte.js';
 import { skeletonFilas } from '../skeleton.js';
 import { cabeceraHTML, conectarCabecera, titular } from '../encabezados.js';
+import { escapar } from '../util.js';
 
 let filtro = null;
 
@@ -119,11 +120,11 @@ function tarjetaHero(acto, esFavorito) {
       <div class="arte">${arteSVG(acto.categoria, cat.color, 390)}</div>
       <div class="capa"></div>
       <div class="etiqueta"><span class="punto-ico">${icon(cat.icono, { size: 11 })}</span>${cat.nombre}</div>
-      <button class="fav" data-fav="${acto.id}" aria-label="Guardar">${icon('estrella', { size: 17, relleno: esFavorito })}</button>
+      <button class="fav" data-fav="${escapar(acto.id)}" aria-label="Guardar">${icon('estrella', { size: 17, relleno: esFavorito })}</button>
       <div class="info">
         <div>
-          <h3>${acto.title}</h3>
-          <p>${acto.location || ''}</p>
+          <h3>${escapar(acto.title)}</h3>
+          <p>${escapar(acto.location || '')}</p>
         </div>
         <div style="display:flex;align-items:center;gap:10px">
           <div class="hora-grande">${hora}</div>
@@ -143,13 +144,13 @@ function filaMini(acto, esFavorito) {
       <div class="icono-cat">${arteSVG(acto.categoria, cat.color, 64)}</div>
       <div class="cuerpo">
         <div class="hora" style="--cat-color:${cat.color}">${hora} · ${cat.nombre}</div>
-        <h3>${acto.title}</h3>
+        <h3>${escapar(acto.title)}</h3>
         <div class="meta">
           ${estado !== 'pendiente' ? `<span class="badge ${estado}">${estado}</span>` : ''}
-          ${acto.location ? `<span>${acto.location}</span>` : ''}
+          ${acto.location ? `<span>${escapar(acto.location)}</span>` : ''}
         </div>
       </div>
-      <button class="accion-lateral ${esFavorito ? 'activa' : ''}" data-fav="${acto.id}" aria-label="Guardar">
+      <button class="accion-lateral ${esFavorito ? 'activa' : ''}" data-fav="${escapar(acto.id)}" aria-label="Guardar">
         ${icon('estrella', { size: 17, relleno: esFavorito })}
       </button>
     </div>

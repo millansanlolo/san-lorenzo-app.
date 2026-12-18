@@ -5,6 +5,7 @@ import { arteSVG } from '../arte.js';
 import { skeletonFilas } from '../skeleton.js';
 import { cabeceraHTML, conectarCabecera, titular } from '../encabezados.js';
 import { DIAS_2026 } from '../data-2026.js';
+import { escapar } from '../util.js';
 
 const DIAS = ['09', '10', '11', '12', '13', '14', '15'];
 const LETRAS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
@@ -81,10 +82,10 @@ function tarjeta(acto, esFavorito) {
       <div class="icono-cat">${arteSVG(acto.categoria, cat.color, 64)}</div>
       <div class="cuerpo">
         <div class="hora" style="--cat-color:${cat.color}">${hora} · ${cat.nombre}</div>
-        <h3>${acto.title}</h3>
-        <div class="meta">${acto.location ? `<span>${acto.location}</span>` : ''}</div>
+        <h3>${escapar(acto.title)}</h3>
+        <div class="meta">${acto.location ? `<span>${escapar(acto.location)}</span>` : ''}</div>
       </div>
-      <button class="accion-lateral ${esFavorito ? 'activa' : ''}" data-fav="${acto.id}" aria-label="Guardar">
+      <button class="accion-lateral ${esFavorito ? 'activa' : ''}" data-fav="${escapar(acto.id)}" aria-label="Guardar">
         ${icon('estrella', { size: 17, relleno: esFavorito })}
       </button>
     </div>
