@@ -19,6 +19,7 @@ const SECUNDARIAS = {
   ajustes: { modulo: () => import('./screens/ajustes.js') },
   archivo2026: { modulo: () => import('./screens/archivo-2026.js') },
   borrador2027: { modulo: () => import('./screens/borrador-2027.js') },
+  bienvenida: { modulo: () => import('./screens/bienvenida.js') },
 };
 
 const TODAS = { ...PESTANAS, ...SECUNDARIAS };
@@ -38,7 +39,21 @@ const TITULOS = {
   ajustes: 'Notificaciones',
   archivo2026: 'San Lorenzo 2026',
   borrador2027: 'Borrador 2027',
+  bienvenida: 'Tu perfil',
 };
+
+// La primera vez que se abre la app (sin nombre guardado) no se puede
+// entrar a ninguna pantalla sin pasar antes por la de bienvenida.
+function tienePerfil() {
+  try {
+    // Lectura directa (no el helper de util.js, que ante un fallo de
+    // almacenamiento devuelve "sin nombre" — aquí, al revés, un fallo no
+    // debe bloquear la app entera en un bucle de bienvenida sin salida).
+    return !!localStorage.getItem('san-lorenzo:nombre');
+  } catch {
+    return true;
+  }
+}
 
 const app = document.getElementById('app');
 const nav = document.getElementById('nav');
@@ -58,6 +73,11 @@ nav.innerHTML = Object.entries(PESTANAS)
 
 export async function mostrar(pantalla) {
   if (!TODAS[pantalla]) pantalla = 'hoy';
+  const primeraVez = pantalla !== 'bienvenida' && !tienePerfil();
+  if (primeraVez) pantalla = 'bienvenida';
+  // Durante la bienvenida forzada (primera vez) no tiene sentido mostrar la
+  // barra inferior — no hay a dónde ir todavía.
+  nav.style.display = primeraVez ? 'none' : '';
   // Las pantallas secundarias (Buscar, Peñas, Guía...) no tienen pestaña
   // propia — se cuelgan visualmente de "Más", que es de donde se llega a
   // casi todas ellas, para que la barra inferior no se quede sin ninguna

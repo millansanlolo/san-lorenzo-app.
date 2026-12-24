@@ -1,5 +1,6 @@
 import { icon } from '../icons.js';
 import { cabeceraHTML, conectarCabecera, titular } from '../encabezados.js';
+import { escapar, obtenerPerfil } from '../util.js';
 
 const ACCESOS = [
   { ruta: 'penas', icono: 'globo', nombre: 'Peñas', detalle: 'Quiénes son y qué organizan', color: '#1C8C7A' },
@@ -20,6 +21,11 @@ export async function render(root) {
     <div class="grid-mas" id="grid"></div>
 
     <div class="seccion-titulo">Ajustes</div>
+    <button class="fila-enlace" id="ir-perfil">
+      <span class="icono-circulo">${icon('gente', { size: 18 })}</span>
+      <span class="texto"><span class="nombre">Tu perfil</span><span class="detalle">${escapar(obtenerPerfil().nombre) || 'Nombre y edad'}</span></span>
+      <span class="chevron">${icon('chevron', { size: 18 })}</span>
+    </button>
     <button class="fila-enlace" id="ir-ajustes">
       <span class="icono-circulo">${icon('campana', { size: 18 })}</span>
       <span class="texto"><span class="nombre">Notificaciones</span><span class="detalle">Avisos de actos guardados</span></span>
@@ -46,5 +52,8 @@ export async function render(root) {
 
   root.querySelector('#ir-ajustes').addEventListener('click', () => {
     location.hash = '#ajustes';
+  });
+  root.querySelector('#ir-perfil').addEventListener('click', () => {
+    location.hash = '#bienvenida';
   });
 }

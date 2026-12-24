@@ -4,16 +4,19 @@ import { CATEGORIAS_2026_LISTA as CATEGORIAS, categoria2026 as categoria } from 
 import { arteSVG } from '../arte.js';
 import { skeletonFilas } from '../skeleton.js';
 import { cabeceraHTML, conectarCabecera, titular } from '../encabezados.js';
-import { escapar } from '../util.js';
+import { escapar, obtenerPerfil } from '../util.js';
 
 let filtro = null;
 
 function saludoSegunHora() {
   const h = new Date().getHours();
-  if (h < 6) return 'Buenas noches';
-  if (h < 13) return 'Buenos días';
-  if (h < 20) return 'Buenas tardes';
-  return 'Buenas noches';
+  let saludo;
+  if (h < 6) saludo = 'Buenas noches';
+  else if (h < 13) saludo = 'Buenos días';
+  else if (h < 20) saludo = 'Buenas tardes';
+  else saludo = 'Buenas noches';
+  const { nombre } = obtenerPerfil();
+  return nombre ? `${saludo}, ${escapar(nombre)}` : saludo;
 }
 
 export async function render(root) {
